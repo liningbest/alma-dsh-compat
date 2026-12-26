@@ -33,6 +33,10 @@ https://github.com/liningbest/alma-dsh-compat
 
 > 请实际调用一次 convert，把 37 英里（mi）换成公里（km），保留六位小数。
 
+| ① 搜索已实测的插件 | ② 核对来源并确认 | ③ 查看换算示例 |
+| :---: | :---: | :---: |
+| <img src="docs/v082-find-zh.png" width="275" alt="① 搜索已实测的插件"> | <img src="docs/v082-approve-zh.png" width="275" alt="② 核对来源并确认"> | <img src="docs/v082-ready-zh.png" width="275" alt="③ 查看换算示例"> |
+
 还可以下载 [示例 CSV](https://raw.githubusercontent.com/liningbest/alma-dsh-compat/main/examples/routes.csv)，用 `dsh-table-ingest` 读取表头和前两行。预期表头是「线路、英里」，第二行的「海,风」应保留在同一个单元格里。工具要能访问文件的本地路径。
 
 ## 哪些插件可以用？

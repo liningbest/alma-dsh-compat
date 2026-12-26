@@ -35,6 +35,10 @@ Alma's Installed tab lists the center as one plugin. The center has its own Mark
 
 > Call convert once to convert 37 miles (mi) to kilometers (km). Show six decimal places.
 
+| 1. Find the tested package | 2. Review the source | 3. Try the example |
+| :---: | :---: | :---: |
+| <img src="docs/v082-find-en.png" width="275" alt="1. Find the tested package"> | <img src="docs/v082-approve-en.png" width="275" alt="2. Review the source"> | <img src="docs/v082-ready-en.png" width="275" alt="3. Try the example"> |
+
 For a file example, save [routes.csv](https://raw.githubusercontent.com/liningbest/alma-dsh-compat/main/examples/routes.csv) locally and enable `dsh-table-ingest`. Give the tool a readable local path and ask it to show the headers and first two rows. The headers are `线路` and `英里`. The comma inside `海,风` belongs in one cell. Respond to any macOS file access prompt before the call times out.
 
 ## Pick a compatible package
