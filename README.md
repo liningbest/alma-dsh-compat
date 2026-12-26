@@ -1,87 +1,81 @@
 # DSH 插件中心 · DSH Plugin Center for Alma
 
-**[English guide](README.en.md) · [中文进阶手册](GUIDE.zh-CN.md) · [下载 v0.8.2](https://github.com/liningbest/alma-dsh-compat/releases/tag/v0.8.2) · [反馈问题](https://github.com/liningbest/alma-dsh-compat/issues)**
+[English documentation](README.en.md) · [配置与兼容性手册](GUIDE.zh-CN.md) · [版本下载](https://github.com/liningbest/alma-dsh-compat/releases) · [问题反馈](https://github.com/liningbest/alma-dsh-compat/issues)
 
-在 **Alma Desktop** 里找、装、用 **DeepSeek Harness（DSH）** 插件。可以给普通 API 模型添加工具和技能，也能把指定工具共享给 Codex、Antigravity 等本机 ACP Agent。常用工具无需安装 `dsh`。
+DSH 插件中心用于在 Alma Desktop 中检索、安装和管理 DeepSeek Harness（DSH）插件。支持普通 API 模型、本机 ACP Agent 和专用 DSH Agent。
 
-Find and install DeepSeek Harness plugins in Alma Desktop. Use tools and skills in regular chats, share selected tools with local ACP agents, or run event plugins in a dedicated DSH profile. [Read the illustrated English walkthrough →](README.en.md)
+**全新安装仅包含插件中心和市场索引。** 第三方 DSH 插件由用户自行选择、安装和启用。向 Agent 共享工具需要单独授权。
 
-## 复制这条链接安装 · Install by URL
+## 安装与入口
+
+**URL 安装**　在 Alma「设置 → Plugins → ＋ 安装 → URL」中填写以下仓库地址，确认安装后核对权限并启用插件中心。
 
 ```text
 https://github.com/liningbest/alma-dsh-compat
 ```
 
-**Alma → 设置 Settings → Plugins → ＋ 安装 Install → URL**。粘贴上面的仓库地址，确认安装，检查权限并启用。打开任意聊天，点击工具栏的**三层叠片图标**，或在命令面板搜索「打开 DSH 插件中心」/ `Open DSH Plugin Center`。
+**本地安装**　下载 [v0.8.2 安装包](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.2/alma-dsh-compat-0.8.2.zip) 和 [SHA-256 校验文件](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.2/alma-dsh-compat-0.8.2.zip.sha256)。校验、解压后，在「设置 → Plugins → ＋ 安装 → 本地」选择直接包含 `manifest.json` 的文件夹。URL 安装获取当前 `main` 分支，固定版本使用对应的安装包。
 
-> 在 Alma 的「已安装」里只会看到一个 DSH 插件中心。下图的插件市场在聊天侧栏内。进入这里才能安装各个 DSH 插件。
+**面板入口**　Alma 会话工具栏 → 三层叠片图标，或命令面板 →「打开 DSH 插件中心」。Alma 的「设置 → Plugins」管理插件中心本身，第三方 DSH 插件在中心面板内管理。
 
-| 按用途找插件 | 安装后看使用指南 | 用中文查内置技能 |
+| 插件市场 | 已安装 | 运行环境 |
 | :---: | :---: | :---: |
-| <img src="docs/v082-design-zh.png" alt="按设计用途筛选 UI、Blender 和网页设计插件" width="275"> | <img src="docs/v082-guide-zh.png" alt="表格读取工具及可复制的 CSV 示例" width="275"> | <img src="docs/v082-skills-zh.png" alt="用截图检索 Alma 内置 screenshot 技能" width="275"> |
+| <img src="docs/v082-empty-market-zh.png" width="275" alt="市场目录和用途、能力、兼容模式筛选项"> | <img src="docs/v082-empty-installed-zh.png" width="275" alt="全新配置下已安装的 DSH 插件数量为零"> | <img src="docs/v082-empty-agent-zh.png" width="275" alt="运行环境与 ACP 工具联动设置"> |
 
-这是独立社区插件，无需修改 Alma 本体。最低声明版本为 Alma 0.4.2985，实测环境为 macOS Apple Silicon、Alma 0.4.3089。其他系统尚未验收。安装中心无需 Git、npm 或命令行。
+## 插件管理
 
-**下载失败或需要固定版本？** 下载 [v0.8.2 安装 ZIP](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.2/alma-dsh-compat-0.8.2.zip) 和 [SHA-256](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.2/alma-dsh-compat-0.8.2.zip.sha256)。解压后，在「安装 → 本地」选择直接包含 `manifest.json` 的 `alma-dsh-compat` 文件夹。URL 输入框只填仓库地址，ZIP 留给本地安装。
+以下路径均以 DSH 插件中心为起点。
 
-## 第一次使用，先做一次单位换算
-
-1. 在 Alma 打开一个支持工具调用的普通 API 模型会话，进入插件中心。
-2. 点击「插件市场 → 已实测」，搜索 `dsh-unitverse`。点「安装」，核对包名、来源和版本。信任作者后选择「安装并启用」。
-3. 在自动展开的「使用指南」里找到 `convert`。如果会话使用自定义工具列表，点「在本会话使用」并确认。自动选择模式下工具可能已经可用。
-4. 回到聊天框，发送下面的消息。**检查工具调用记录**，确认实际调用了 `convert`，结果应为 **59.545728 km**。只看到正确答案不能证明插件被调用。
-
-> 请实际调用一次 convert，把 37 英里（mi）换成公里（km），保留六位小数。
-
-| ① 搜索已实测的插件 | ② 核对来源并确认 | ③ 查看换算示例 |
-| :---: | :---: | :---: |
-| <img src="docs/v082-find-zh.png" width="275" alt="① 搜索已实测的插件"> | <img src="docs/v082-approve-zh.png" width="275" alt="② 核对来源并确认"> | <img src="docs/v082-ready-zh.png" width="275" alt="③ 查看换算示例"> |
-
-还可以下载 [示例 CSV](https://raw.githubusercontent.com/liningbest/alma-dsh-compat/main/examples/routes.csv)，用 `dsh-table-ingest` 读取表头和前两行。预期表头是「线路、英里」，第二行的「海,风」应保留在同一个单元格里。工具要能访问文件的本地路径。
-
-## 哪些插件可以用？
-
-市场可以先选设计、产品、开发、办公、数据分析等**用途**，再选工具、技能、命令、事件等**能力**。最后看兼容模式，确认当前模型能使用哪部分功能。
-
-| 模式 | 候选数 | 可以做什么 | 起步示例 |
-| --- | ---: | --- | --- |
-| 原生兼容 | 1,024 | 在 Alma 聊天中调用工具或按需加载技能 | `dsh-table-ingest`、`dsh-research-skills` |
-| 转换兼容 | 148 | 运行可移植的后端能力，原客户端界面可能缺失 | `dsh-unitverse`、`dsh-suggest-actions` |
-| 专用 Agent | 369 | 通过独立 DSH 配置处理事件、消息生命周期等 | `dsh-answer-timing`、`dsh-message-datetime` |
-| 仅收录 | 16,008 | 可查来源和未通过初筛的原因，不能从中心直接安装 | 打开「详情」查看限制 |
-
-数据来自 [Awesome DSH Plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 的 2026-12-25 离线快照。共 **17,549 条记录，1,541 个安装候选**。实际验收覆盖 [9 个指定版本](test/fixtures.json)。候选数不等于通过完整测试的数量。安装和检查上游更新需要联网。
-
-## 按使用方式配置
-
-| 你的会话 | 操作 |
+| 操作 | 路径与说明 |
 | --- | --- |
-| 普通 API 模型 | 在「已安装 → 使用指南」添加需要的工具或技能。选择器中工具名可能带 `plugin--alma-dsh-compat--` 前缀。 |
-| Codex、Antigravity 等本机 ACP | 确认 Agent 本身可用。在工具卡片点「共享给 Agent」，只授权需要的提供方，然后打开该提供方的新会话。模型看到的服务名是 `alma_dsh`。 |
-| 需要按聊天勾选 ACP 工具 | 在「运行环境」开启「ACP 原生工具联动」，再新建一次会话。之后可在「工具与技能 → MCP 服务器 → dsh-pick」里切换。共享授权和会话勾选分别控制范围。 |
-| DSH 事件插件 | 安装 `dsh`，在「运行环境」添加专用 Agent，配置自己的模型凭据，在专用 ACP 会话中使用。已有的 DeepSeek Harness 提供方使用另一套配置。 |
+| 检索与筛选 | 「插件市场」支持按名称、用途、能力和兼容模式筛选。「详情」显示来源、版本及兼容限制。 |
+| 从市场安装 | 「插件市场 → 所选插件 → 安装」。核对来源、版本、运行方式与权限风险。确认信任该来源后，可选择「仅安装」保留停用状态，或「安装并启用」。 |
+| 本地导入 | 「＋ 本地导入 → 检查插件」。支持 `.tgz`、`.tar.gz` 和包含 `package.json` 的已构建目录。检查结果展示后由用户确认安装。 |
+| 启用或停用 | 「已安装 → 所选插件 → 启用 / 停用」。停用后保留安装记录。 |
+| 查看使用方法 | 「已安装 → 所选插件 → 使用指南」。查看可用工具、必填参数、技能及当前模式的限制。 |
+| 添加到会话 | 「已安装 → 使用指南 → 目标工具或技能 → 在本会话使用」。核对当前会话并确认。自动选择模式下，无需重复添加已可用的能力。 |
+| 调整会话选择 | Alma 会话「更多选项 → 工具与技能」。自定义模式下按项勾选或取消。会话切换后可在「已安装」点击「重新检测」。 |
+| 卸载 | 「已安装 → 所选插件 → 管理 → 卸载 → 确认卸载」。 |
 
-本机 Agent 需支持会话级 stdio MCP。外部 Agent 如何加载技能取决于自身实现。默认关闭 ACP 原生工具联动、首轮兼容和重启后恢复内存。日常桌面聊天通常无需开启首轮兼容。[查看接入步骤、会话隔离和撤销方法](GUIDE.zh-CN.md)
+## 会话与运行环境
 
-## 语言、更新与安全
+| 使用范围 | 配置方式 |
+| --- | --- |
+| 普通 API 模型 | 在支持工具调用的会话中选择已启用的工具或技能。原生兼容与转换兼容模式无需安装 `dsh`。 |
+| Codex、Antigravity 等本机 ACP Agent | 「已安装 → 所选插件 → 共享给 Agent」中选择并保存授权的提供方。建立连接后，新建该提供方的会话。工具由 `alma_dsh` 服务提供。 |
+| 按会话控制 ACP 工具 | 「运行环境 → ACP 原生工具联动 → 开启」。新建会话后，通过「工具与技能 → MCP 服务器 → dsh-pick」调整选择。会话选择受提供方授权范围限制。 |
+| DSH 事件插件 | 需要安装 `dsh`。在「运行环境」添加专用 Agent，配置模型凭据后，在对应的 ACP 会话中使用。专用配置与原有 DeepSeek Harness 提供方相互独立。 |
 
-- **语言**　顶部选择「跟随 Alma」「简体中文」或「English」。提供 52 项内置技能速查和常用插件摘要。没有译文的上游内容保留原文。可编辑托管技能的中文说明，原始技能正文保持不变。
-- **子插件更新**　在「已安装 → 自动检查」选择每天或每周，默认关闭。中心检查已安装的 npm 包并汇总提醒，逐项确认后才安装。升级工具后检查是否需要重新授权。[查看更新流程](docs/live-0.8.1.md)
-- **插件中心升级**　先看 [GitHub Releases](https://github.com/liningbest/alma-dsh-compat/releases)。重复粘贴地址可能只返回已安装的版本。先备份插件目录、全局存储和自定义技能，再停用中心，用新版 ZIP 替换中心程序文件，刷新、启用并核对版本。保留原有存储。
-- **信任边界**　中心需要读写聊天、管理本地文件和提供方、联网下载与通知等[权限](manifest.json)。第三方包可以在本机执行代码，Worker 无法提供安全隔离。只安装可信来源，授权前核对工具、参数和文件范围。
-- **卸载**　先停止专用 Agent，关闭并恢复「ACP 原生工具联动」和已开启的首轮兼容，断开各提供方，卸载子插件，再删除专用提供方和插件中心。这样可避免启动命令指向已删除的文件。历史消息和个人配置不会自动清空。
+本机 ACP Agent 需支持会话级 stdio MCP。外部 Agent 对技能的支持取决于其实现。ACP 原生工具联动、ACP 首轮兼容和重启后恢复会话内存默认关闭。[配置条件与撤销方法](GUIDE.zh-CN.md)
 
-## 常见问题
+## 市场目录与兼容性
 
-**找不到入口？** 在 Alma「设置 → Plugins」确认已启用，点刷新后打开聊天。中心市场和 Alma 自带市场是两个入口。
+市场索引来自 [Awesome DSH Plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 的 2026-12-25 离线快照，共 17,549 条记录。其中 1,541 个版本通过安装初筛，[9 个指定版本](test/fixtures.json)参与集成验收。初筛结果不保证完整兼容或代码安全。
 
-**已启用却看不到工具？** 先在「已安装」点「重新检测」，核对当前会话、模型和勾选项。ACP 再确认共享范围，首次接入或更改启动命令后新建会话。旧版 REST 发送接口可能复用旧清单，详见[进阶手册](GUIDE.zh-CN.md)。
+| 兼容模式 | 条目数 | 支持范围 |
+| --- | ---: | --- |
+| 原生兼容 | 1,024 | Alma 工具、按需加载的技能和受支持的静态提示词 |
+| 转换兼容 | 148 | 可移植的后端功能，原客户端界面可能不可用 |
+| 专用 Agent | 369 | 依赖 DSH 事件或消息生命周期的功能 |
+| 仅收录 | 16,008 | 提供来源和初筛信息，无法从中心直接安装 |
 
-**如何报错？** [新建 Issue](https://github.com/liningbest/alma-dsh-compat/issues/new)，写明操作系统、Alma 版本、中心版本、插件包名与版本、会话类型、操作步骤及预期结果。请隐去密钥、个人路径和聊天内容。
+## 语言与更新
 
-## 版本与开发
+- **界面语言**　面板顶部提供「跟随 Alma」「简体中文」和「English」。默认跟随 Alma，手动选择在重启后保留。上游内容缺少译文时显示原文。
+- **技能说明**　「技能」提供托管技能说明和 52 项 Alma 内置技能的双语速查。修改托管技能的中文摘要不会改动技能正文或 Alma 内置文件。
+- **子插件更新**　安装子插件后，「已安装 → 自动检查」可选择关闭、每天或每周，默认关闭。「检查全部更新」可手动查询已安装的 npm 包。更新需逐项确认。其他来源需按原安装方式更新。
+- **插件中心升级**　通过 [GitHub Releases](https://github.com/liningbest/alma-dsh-compat/releases) 获取版本。重复提交仓库地址可能返回已安装的版本。升级前备份程序目录、全局存储与自定义技能。停用中心，在原目录替换程序文件后刷新、启用并核对版本。
 
-- [v0.8.2 实测与限制](docs/live-0.8.2.md) · [四类模型逐轮记录](docs/live-0.8.2.json) · [版本校验值](STABLE.json)
-- [构建与发布验证 / Build & verify](DEVELOPMENT.md) · [核心代码](src/) · [界面与语言包](ui/) · [第三方声明](NOTICE.txt)
+## 权限与移除
 
-仓库根目录提供 Alma 直接安装所需的预构建文件。开发者请使用 `git clone`，或在 Release 下载带 `-source` 的源码包。
+插件中心使用[清单声明的权限](manifest.json)注册工具、读取会话上下文、写入经确认的选择、管理文件和提供方、下载插件及发送通知。第三方插件可在本机执行代码。工作线程不提供安全隔离，校验值仅用于核对文件完整性。
+
+移动或移除中心前，停止专用 Agent，关闭并恢复已启用的 ACP 联动与首轮兼容，断开已接入的提供方。卸载子插件后，再从 Alma 设置中移除专用提供方和插件中心。历史会话、个人凭据和生成文件可能保留在本机。
+
+## 版本与技术资料
+
+独立社区插件，无需修改 Alma 本体。清单要求 Alma 0.4.2985 或更高版本。v0.8.2 已在 Apple Silicon Mac、Alma 0.4.3089 上验收，其他平台尚未验证。
+
+[验收报告](docs/live-0.8.2.md) · [版本与校验值](STABLE.json) · [构建与复测](DEVELOPMENT.md) · [源代码](src/) · [第三方声明](NOTICE.txt)
+
+提交问题时请注明操作系统、Alma 与插件中心版本、插件包名及版本、会话类型和复现步骤，并移除凭据、个人路径及会话内容。
