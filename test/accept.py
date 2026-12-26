@@ -368,7 +368,23 @@ def install():
         print("installed parent", info["id"], info["version"])
         if not info.get("enabled"):
             api("plugins/alma-dsh-compat/enable", {})
-        print("commands", str(api("plugins/commands"))[:180])
+        if from_url:
+            # Only the URL installation needs HTTPS. The UI suite below checks
+            # the offline update error, so reopen the same profile without it.
+            stop(proc)
+            proc = start("offline-after-url")
+            active = api("plugins/alma-dsh-compat")
+            assert active["enabled"] and active["version"] == stable["version"]
+            assert not active.get("error")
+        # The host serves /plugins before onStartup handlers finish.
+        for _ in range(120):
+            commands = api("plugins/commands")
+            if any(c["id"] == "alma-dsh-compat.open" for c in commands):
+                break
+            time.sleep(0.1)
+        else:
+            raise TimeoutError("Plugin did not register its open command")
+        print("commands", str(commands)[:180])
         api("plugins/execute-command", dict(commandId="alma-dsh-compat.open"))
         panel("ui")
         state = panel("install")

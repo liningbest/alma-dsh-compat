@@ -53,3 +53,11 @@
 通过浏览器连接各自的 Alma 插件面板，搜索并从线上市场安装 dsh-unitverse 2.0.0，查看并确认来源，再检查使用指南。在本地模拟模型的请求下，真实 convert 工具把 37 mi 换算为 59.545728 km。此项从安装接口开始，未自动点击原生桌面设置窗口。
 
 [中文安装过程](../README.md) · [English walkthrough](../README.en.md) · [复测命令](../DEVELOPMENT.md)
+
+### 正式发布后复查 / Post-release verification
+
+- 从 GitHub Latest 匿名下载两份 ZIP 和各自校验文件。插件和源码包 SHA-256 均匹配，源码包中的 184 个文件与 v0.8.2 标签一致。页面、两份语言指南的 15 张插图和 CSV 示例均可公开读取。
+- 用空白配置通过公开 URL 安装。联网安装完成后，以断网模式重启同一隔离实例，等待宿主注册插件命令，再执行离线更新错误、面板、工具、技能、ACP、重启和卸载用例。9 个真实包和 84 次模拟请求通过。另在没有 dsh 命令的隔离实例中通过市场下载、启用并调用真实单位换算工具，结果一致。
+- 开发者复测请使用 main 分支的[测试脚本](../test/accept.py)。发布后调整了测试环境，把在线安装与断网场景拆开。v0.8.2 的插件文件没有变化。
+
+The published ZIPs matched both SHA-256 checksums. A clean Alma instance installed the center using the public URL, then passed integration tests with nine real packages and 84 simulated model requests. A second profile without the dsh command downloaded and ran the real unit converter. For the URL regression, use the main branch test harness, which separates online installation from the offline update test.

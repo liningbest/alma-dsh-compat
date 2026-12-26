@@ -28,11 +28,12 @@ The integration suite requires macOS, `/Applications/Alma.app`, Chrome, Python 3
 npm run accept
 ```
 
-For a public URL test of the current stable version, use the official plugin ZIP as a reference. The test sends the **repository URL** to a fresh Alma server and compares the installed files against the reference ZIP. Run from the repository root on the matching stable checkout.
+For a public URL test of the current stable version, use the official plugin ZIP as a reference. The test sends the **repository URL** to a fresh Alma server and compares the installed files against the reference ZIP. Use the current test harness on main. It restarts the isolated server without internet after the GitHub download, so the offline update test still exercises a network failure.
 
-以下测试用官方 ZIP 校验安装结果。实际安装源是公开仓库 URL。若仓库已更新，请切换到新的稳定版并使用相应的校验值。
+以下测试用官方 ZIP 校验安装结果。实际安装源是公开仓库 URL。请使用 main 分支的测试脚本，安装成功后它会以断网模式重启隔离服务，单独验证更新失败时的行为。若仓库已更新，请切换到新的稳定版并使用相应的校验值。
 
 ```sh
+git switch main
 mkdir -p release
 (
   cd release
