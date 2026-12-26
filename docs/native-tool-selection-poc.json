@@ -1,0 +1,353 @@
+{
+  "codex-toggle": {
+    "model": "gpt-6.2-sol",
+    "selectionChanges": [
+      [
+        "Glob",
+        "Read",
+        "dsh-pick__enable_convert"
+      ],
+      [
+        "Glob",
+        "Read"
+      ],
+      [
+        "Glob",
+        "Read",
+        "dsh-pick__enable_convert"
+      ]
+    ],
+    "turns": [
+      {
+        "source": "app",
+        "tools": [
+          {
+            "tool": "alma_dsh: convert",
+            "state": "output-available",
+            "hasError": false
+          },
+          {
+            "tool": "Guardian Review",
+            "state": "output-available",
+            "hasError": false
+          }
+        ],
+        "noSuchToolError": false,
+        "unavailable": false
+      },
+      {
+        "source": "app",
+        "tools": [
+          {
+            "tool": "alma_dsh: convert",
+            "state": "output-error",
+            "hasError": true
+          }
+        ],
+        "noSuchToolError": false,
+        "unavailable": true
+      },
+      {
+        "source": "thread-send",
+        "tools": [
+          {
+            "tool": "alma_dsh: convert",
+            "state": "output-available",
+            "hasError": true
+          },
+          {
+            "tool": "Guardian Review",
+            "state": "output-available",
+            "hasError": true
+          }
+        ],
+        "noSuchToolError": true,
+        "unavailable": false
+      },
+      {
+        "source": "app",
+        "tools": [
+          {
+            "tool": "alma_dsh: convert",
+            "state": "output-available",
+            "hasError": false
+          },
+          {
+            "tool": "Guardian Review",
+            "state": "output-available",
+            "hasError": false
+          }
+        ],
+        "noSuchToolError": false,
+        "unavailable": false
+      }
+    ]
+  },
+  "antigravity-toggle": {
+    "model": "gemini-4-neon-high",
+    "selectionChanges": [
+      [
+        "Glob",
+        "Read",
+        "dsh-pick__enable_convert"
+      ],
+      [
+        "Glob",
+        "Read"
+      ],
+      [
+        "Glob",
+        "Read",
+        "dsh-pick__enable_convert"
+      ]
+    ],
+    "turns": [
+      {
+        "source": "app",
+        "tools": [
+          {
+            "tool": "definition",
+            "state": "output-available",
+            "hasError": false
+          },
+          {
+            "tool": "MCP Tool convert",
+            "state": "output-available",
+            "hasError": false
+          }
+        ],
+        "noSuchToolError": false,
+        "unavailable": false
+      },
+      {
+        "source": "app",
+        "tools": [
+          {
+            "tool": "MCP Tool convert",
+            "state": "output-error",
+            "hasError": true
+          }
+        ],
+        "noSuchToolError": false,
+        "unavailable": true
+      },
+      {
+        "source": "thread-send",
+        "tools": [
+          {
+            "tool": "MCP Tool convert",
+            "state": "output-available",
+            "hasError": true
+          }
+        ],
+        "noSuchToolError": true,
+        "unavailable": false
+      },
+      {
+        "source": "app",
+        "tools": [
+          {
+            "tool": "MCP Tool convert",
+            "state": "output-available",
+            "hasError": false
+          }
+        ],
+        "noSuchToolError": false,
+        "unavailable": false
+      }
+    ]
+  },
+  "dsh-initial": {
+    "model": "deepseek-flash",
+    "selectionChanges": [
+      [
+        "Glob",
+        "Read",
+        "dsh-pick__enable_timing_report"
+      ],
+      [
+        "Glob",
+        "Read"
+      ]
+    ],
+    "turns": [
+      {
+        "source": "app",
+        "tools": [
+          {
+            "tool": "timing_report",
+            "state": "output-available",
+            "hasError": false
+          }
+        ],
+        "noSuchToolError": false,
+        "unavailable": false
+      },
+      {
+        "source": "app",
+        "tools": [],
+        "noSuchToolError": false,
+        "unavailable": false
+      }
+    ]
+  },
+  "dsh-deny": {
+    "model": "deepseek-flash",
+    "selectionChanges": [
+      [
+        "Glob",
+        "Read"
+      ]
+    ],
+    "turns": [
+      {
+        "source": "thread-send",
+        "tools": [],
+        "noSuchToolError": false,
+        "unavailable": true
+      }
+    ]
+  },
+  "antigravity-deny": {
+    "model": "gemini-4-neon-high",
+    "selectionChanges": [
+      [
+        "Glob",
+        "Read"
+      ]
+    ],
+    "turns": [
+      {
+        "source": "thread-send",
+        "tools": [],
+        "noSuchToolError": false,
+        "unavailable": true
+      }
+    ]
+  },
+  "codex-deny": {
+    "model": "gpt-6.2-sol",
+    "selectionChanges": [
+      [
+        "Glob",
+        "Read"
+      ]
+    ],
+    "turns": [
+      {
+        "source": "thread-send",
+        "tools": [],
+        "noSuchToolError": false,
+        "unavailable": true
+      }
+    ]
+  },
+  "dsh-resume-minimal": {
+    "model": "deepseek-flash",
+    "selectionChanges": [
+      [
+        "Glob",
+        "Read",
+        "dsh-pick__enable_timing_report"
+      ],
+      [
+        "Glob",
+        "Read"
+      ],
+      [
+        "Glob",
+        "Read",
+        "dsh-pick__enable_timing_report"
+      ]
+    ],
+    "turns": [
+      {
+        "source": "thread-send",
+        "tools": [
+          {
+            "tool": "timing_report",
+            "state": "output-available",
+            "hasError": false
+          }
+        ],
+        "noSuchToolError": false,
+        "unavailable": false
+      },
+      {
+        "source": "thread-send",
+        "tools": [],
+        "noSuchToolError": false,
+        "unavailable": true
+      },
+      {
+        "source": "thread-send",
+        "tools": [
+          {
+            "tool": "timing_report",
+            "state": "output-available",
+            "hasError": false
+          }
+        ],
+        "noSuchToolError": false,
+        "unavailable": false
+      }
+    ]
+  },
+  "dsh-resume-preserve": {
+    "model": "deepseek-flash",
+    "selectionChanges": [
+      [
+        "Glob",
+        "Read",
+        "dsh-pick__enable_timing_report"
+      ],
+      [
+        "Glob",
+        "Read"
+      ],
+      [
+        "Glob",
+        "Read",
+        "dsh-pick__enable_timing_report"
+      ]
+    ],
+    "turns": [
+      {
+        "source": "thread-send",
+        "tools": [
+          {
+            "tool": "timing_report",
+            "state": "output-available",
+            "hasError": false
+          }
+        ],
+        "noSuchToolError": false,
+        "unavailable": false
+      },
+      {
+        "source": "thread-send",
+        "tools": [],
+        "noSuchToolError": false,
+        "unavailable": true
+      },
+      {
+        "source": "thread-send",
+        "tools": [],
+        "noSuchToolError": false,
+        "unavailable": true
+      },
+      {
+        "source": "thread-send",
+        "tools": [],
+        "noSuchToolError": false,
+        "unavailable": true
+      },
+      {
+        "source": "thread-send",
+        "tools": [],
+        "noSuchToolError": false,
+        "unavailable": true
+      }
+    ]
+  }
+}

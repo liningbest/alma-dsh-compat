@@ -1,0 +1,138 @@
+{
+  "version": "0.7.1",
+  "host": "Alma 0.4.3082",
+  "source": "thread-send",
+  "providerType": "custom",
+  "model": "deepseek-flash",
+  "rounds": [
+    {
+      "round": 1,
+      "overlappingRuns": true,
+      "A": {
+        "selected": [
+          "plugin--alma-dsh-compat--memory_check",
+          "plugin--alma-dsh-compat--converted_check"
+        ],
+        "calls": [
+          {
+            "tool": "plugin--alma-dsh-compat--memory_check",
+            "state": "output-available",
+            "result": "instance=62c710e0-19d,calls=1"
+          },
+          {
+            "tool": "plugin--alma-dsh-compat--converted_check",
+            "state": "output-available",
+            "result": "instance=25712da1-005,calls=1"
+          }
+        ]
+      },
+      "B": {
+        "selected": [
+          "plugin--alma-dsh-compat--memory_check",
+          "plugin--alma-dsh-compat--converted_check"
+        ],
+        "calls": [
+          {
+            "tool": "plugin--alma-dsh-compat--memory_check",
+            "state": "output-available",
+            "result": "instance=ee1571b6-9ab,calls=1"
+          },
+          {
+            "tool": "plugin--alma-dsh-compat--converted_check",
+            "state": "output-available",
+            "result": "instance=6c3c29a3-3c1,calls=1"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "overlappingRuns": true,
+      "A": {
+        "selected": [
+          "plugin--alma-dsh-compat--convert"
+        ],
+        "calls": [
+          {
+            "tool": "plugin--alma-dsh-compat--memory_check",
+            "state": "output-error",
+            "result": "本会话未勾选此工具，未执行插件。请勿重试。"
+          },
+          {
+            "tool": "plugin--alma-dsh-compat--converted_check",
+            "state": "output-error",
+            "result": "本会话未勾选此工具，未执行插件。请勿重试。"
+          }
+        ]
+      },
+      "B": {
+        "selected": [
+          "plugin--alma-dsh-compat--memory_check",
+          "plugin--alma-dsh-compat--converted_check"
+        ],
+        "calls": [
+          {
+            "tool": "plugin--alma-dsh-compat--memory_check",
+            "state": "output-available",
+            "result": "instance=ee1571b6-9ab,calls=2"
+          },
+          {
+            "tool": "plugin--alma-dsh-compat--converted_check",
+            "state": "output-available",
+            "result": "instance=6c3c29a3-3c1,calls=2"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "overlappingRuns": true,
+      "A": {
+        "selected": [
+          "plugin--alma-dsh-compat--memory_check",
+          "plugin--alma-dsh-compat--converted_check"
+        ],
+        "calls": [
+          {
+            "tool": "plugin--alma-dsh-compat--memory_check",
+            "state": "output-available",
+            "result": "instance=62c710e0-19d,calls=2"
+          },
+          {
+            "tool": "plugin--alma-dsh-compat--converted_check",
+            "state": "output-available",
+            "result": "instance=25712da1-005,calls=2"
+          }
+        ]
+      },
+      "B": {
+        "selected": [
+          "plugin--alma-dsh-compat--memory_check",
+          "plugin--alma-dsh-compat--converted_check"
+        ],
+        "calls": [
+          {
+            "tool": "plugin--alma-dsh-compat--memory_check",
+            "state": "output-available",
+            "result": "instance=ee1571b6-9ab,calls=3"
+          },
+          {
+            "tool": "plugin--alma-dsh-compat--converted_check",
+            "state": "output-available",
+            "result": "instance=6c3c29a3-3c1,calls=3"
+          }
+        ]
+      }
+    }
+  ],
+  "postCleanup": {
+    "tool": "plugin--alma-dsh-compat--convert",
+    "input": {
+      "value": 2.375,
+      "from": "mi",
+      "to": "km"
+    },
+    "state": "output-available",
+    "result": "2.375 mi = 3.822192 km (长度)"
+  }
+}

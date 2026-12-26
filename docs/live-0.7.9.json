@@ -1,0 +1,1115 @@
+{
+  "host": "0.4.3089",
+  "version": "0.7.9",
+  "source": "API via /ws/threads, ACP turns 1-3 via thread-send and 4+ via /ws/threads",
+  "results": [
+    {
+      "thread": "APA",
+      "model": "deepseek-flash",
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "plugin--alma-dsh-compat--memory_check",
+              "result": "instance=ded069d6-2fb,calls=1"
+            },
+            {
+              "tool": "plugin--alma-dsh-compat--converted_check",
+              "result": "instance=8f31c432-f43,calls=1"
+            }
+          ],
+          "launch": 1,
+          "plugin": "0.7.7"
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "calls": [
+            {
+              "tool": "plugin--alma-dsh-compat--memory_check",
+              "error": "AI_NoSuchToolError"
+            },
+            {
+              "tool": "plugin--alma-dsh-compat--converted_check",
+              "error": "AI_NoSuchToolError"
+            }
+          ],
+          "launch": 2,
+          "plugin": "0.7.7",
+          "hostRejectedUnknown": true
+        },
+        {
+          "turn": 3,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "plugin--alma-dsh-compat--memory_check",
+              "result": "instance=ded069d6-2fb,calls=2"
+            },
+            {
+              "tool": "plugin--alma-dsh-compat--converted_check",
+              "result": "instance=8f31c432-f43,calls=2"
+            }
+          ],
+          "launch": 2,
+          "plugin": "0.7.7"
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "calls": [
+            {
+              "tool": "plugin--alma-dsh-compat--memory_check",
+              "error": "AI_NoSuchToolError"
+            },
+            {
+              "tool": "plugin--alma-dsh-compat--converted_check",
+              "error": "AI_NoSuchToolError"
+            }
+          ],
+          "launch": 2,
+          "plugin": "0.7.7",
+          "hostRejectedUnknown": true
+        },
+        {
+          "turn": 5,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "plugin--alma-dsh-compat--memory_check",
+              "result": "instance=ded069d6-2fb,calls=3"
+            },
+            {
+              "tool": "plugin--alma-dsh-compat--converted_check",
+              "result": "instance=8f31c432-f43,calls=3"
+            }
+          ],
+          "launch": 2,
+          "plugin": "0.7.7"
+        },
+        {
+          "turn": 6,
+          "selected": false,
+          "calls": [
+            {
+              "tool": "plugin--alma-dsh-compat--memory_check",
+              "error": "AI_NoSuchToolError"
+            },
+            {
+              "tool": "plugin--alma-dsh-compat--converted_check",
+              "error": "AI_NoSuchToolError"
+            }
+          ],
+          "launch": 3,
+          "plugin": "0.7.8",
+          "hostRejectedUnknown": true
+        },
+        {
+          "turn": 7,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "plugin--alma-dsh-compat--memory_check",
+              "result": "instance=ded069d6-2fb,calls=4"
+            },
+            {
+              "tool": "plugin--alma-dsh-compat--converted_check",
+              "result": "instance=8f31c432-f43,calls=4"
+            }
+          ],
+          "launch": 3,
+          "plugin": "0.7.8"
+        },
+        {
+          "turn": 8,
+          "selected": false,
+          "calls": [
+            {
+              "tool": "plugin--alma-dsh-compat--memory_check",
+              "error": "AI_NoSuchToolError"
+            },
+            {
+              "tool": "plugin--alma-dsh-compat--converted_check",
+              "error": "AI_NoSuchToolError"
+            }
+          ],
+          "launch": 5,
+          "plugin": "0.7.9",
+          "hostRejectedUnknown": true
+        },
+        {
+          "turn": 9,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "plugin--alma-dsh-compat--memory_check",
+              "result": "instance=ded069d6-2fb,calls=5"
+            },
+            {
+              "tool": "plugin--alma-dsh-compat--converted_check",
+              "result": "instance=8f31c432-f43,calls=5"
+            }
+          ],
+          "launch": 5,
+          "plugin": "0.7.9"
+        }
+      ]
+    },
+    {
+      "thread": "APB",
+      "model": "deepseek-flash",
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "plugin--alma-dsh-compat--memory_check",
+              "result": "instance=0c7ff1ae-210,calls=1"
+            },
+            {
+              "tool": "plugin--alma-dsh-compat--converted_check",
+              "result": "instance=419892a9-ac4,calls=1"
+            }
+          ],
+          "launch": 1,
+          "plugin": "0.7.7"
+        },
+        {
+          "turn": 2,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "plugin--alma-dsh-compat--memory_check",
+              "result": "instance=0c7ff1ae-210,calls=2"
+            },
+            {
+              "tool": "plugin--alma-dsh-compat--converted_check",
+              "result": "instance=419892a9-ac4,calls=2"
+            }
+          ],
+          "launch": 2,
+          "plugin": "0.7.7"
+        },
+        {
+          "turn": 3,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "plugin--alma-dsh-compat--memory_check",
+              "result": "instance=0c7ff1ae-210,calls=3"
+            },
+            {
+              "tool": "plugin--alma-dsh-compat--converted_check",
+              "result": "instance=419892a9-ac4,calls=3"
+            }
+          ],
+          "launch": 2,
+          "plugin": "0.7.7"
+        },
+        {
+          "turn": 4,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "plugin--alma-dsh-compat--memory_check",
+              "result": "instance=0c7ff1ae-210,calls=4"
+            },
+            {
+              "tool": "plugin--alma-dsh-compat--converted_check",
+              "result": "instance=419892a9-ac4,calls=4"
+            }
+          ],
+          "launch": 3,
+          "plugin": "0.7.8"
+        },
+        {
+          "turn": 5,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "plugin--alma-dsh-compat--memory_check",
+              "result": "instance=0c7ff1ae-210,calls=5"
+            },
+            {
+              "tool": "plugin--alma-dsh-compat--converted_check",
+              "result": "instance=419892a9-ac4,calls=5"
+            }
+          ],
+          "launch": 5,
+          "plugin": "0.7.9"
+        }
+      ]
+    },
+    {
+      "thread": "CXA",
+      "model": "gpt-6.2-sol",
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "alma_dsh: memory_check",
+              "result": "instance=791e696f-2f1,calls=1"
+            }
+          ],
+          "launch": 1,
+          "plugin": "0.7.7"
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "calls": [],
+          "launch": 2,
+          "plugin": "0.7.7",
+          "status": "no call"
+        },
+        {
+          "turn": 3,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "alma_dsh: memory_check",
+              "result": "instance=791e696f-2f1,calls=2"
+            }
+          ],
+          "launch": 2,
+          "plugin": "0.7.7"
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "calls": [],
+          "launch": 2,
+          "plugin": "0.7.7",
+          "status": "no call"
+        },
+        {
+          "turn": 5,
+          "selected": true,
+          "calls": [],
+          "launch": 2,
+          "plugin": "0.7.7",
+          "status": "refresh failed before prompt"
+        },
+        {
+          "turn": 6,
+          "selected": true,
+          "calls": [],
+          "launch": 2,
+          "plugin": "0.7.7",
+          "status": "refresh failed before prompt"
+        },
+        {
+          "turn": 7,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "alma_dsh: memory_check",
+              "result": "instance=791e696f-2f1,calls=3"
+            }
+          ],
+          "launch": 3,
+          "plugin": "0.7.8"
+        },
+        {
+          "turn": 8,
+          "selected": false,
+          "calls": [
+            {
+              "tool": "alma_dsh: memory_check",
+              "error": "MCP tool `alma_dsh/memory_check` is not available to the model"
+            }
+          ],
+          "launch": 3,
+          "plugin": "0.7.8"
+        },
+        {
+          "turn": 9,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "alma_dsh: memory_check",
+              "result": "instance=791e696f-2f1,calls=4"
+            }
+          ],
+          "launch": 3,
+          "plugin": "0.7.8"
+        },
+        {
+          "turn": 10,
+          "selected": false,
+          "calls": [],
+          "launch": 3,
+          "plugin": "0.7.8",
+          "status": "killed test relay, ACP connection closed"
+        },
+        {
+          "turn": 11,
+          "selected": false,
+          "calls": [],
+          "launch": 3,
+          "plugin": "0.7.8",
+          "status": "killed test relay, ACP connection closed"
+        },
+        {
+          "turn": 12,
+          "selected": false,
+          "calls": [],
+          "launch": 4,
+          "plugin": "0.7.8",
+          "status": "no call"
+        },
+        {
+          "turn": 13,
+          "selected": true,
+          "calls": [],
+          "launch": 4,
+          "plugin": "0.7.8",
+          "status": "refresh failed before prompt"
+        },
+        {
+          "turn": 14,
+          "selected": false,
+          "calls": [],
+          "launch": 5,
+          "plugin": "0.7.9",
+          "status": "no call"
+        },
+        {
+          "turn": 15,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "alma_dsh: memory_check",
+              "result": "instance=791e696f-2f1,calls=5"
+            }
+          ],
+          "launch": 5,
+          "plugin": "0.7.9"
+        },
+        {
+          "turn": 16,
+          "selected": false,
+          "calls": [
+            {
+              "tool": "alma_dsh: memory_check",
+              "error": "Tool failed with no output"
+            }
+          ],
+          "launch": 5,
+          "plugin": "0.7.9"
+        },
+        {
+          "turn": 17,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "alma_dsh: memory_check",
+              "result": "instance=791e696f-2f1,calls=6"
+            }
+          ],
+          "launch": 5,
+          "plugin": "0.7.9"
+        }
+      ],
+      "relays": 6
+    },
+    {
+      "thread": "CXB",
+      "model": "gpt-6.2-sol",
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "alma_dsh: memory_check",
+              "result": "instance=e8e8ee13-a26,calls=1"
+            }
+          ],
+          "launch": 1,
+          "plugin": "0.7.7"
+        },
+        {
+          "turn": 2,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "alma_dsh: memory_check",
+              "result": "instance=e8e8ee13-a26,calls=2"
+            }
+          ],
+          "launch": 2,
+          "plugin": "0.7.7"
+        },
+        {
+          "turn": 3,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "alma_dsh: memory_check",
+              "result": "instance=e8e8ee13-a26,calls=3"
+            }
+          ],
+          "launch": 2,
+          "plugin": "0.7.7"
+        },
+        {
+          "turn": 4,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "alma_dsh: memory_check",
+              "result": "instance=e8e8ee13-a26,calls=4"
+            }
+          ],
+          "launch": 3,
+          "plugin": "0.7.8"
+        },
+        {
+          "turn": 5,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "alma_dsh: memory_check",
+              "result": "instance=e8e8ee13-a26,calls=5"
+            }
+          ],
+          "launch": 5,
+          "plugin": "0.7.9"
+        }
+      ],
+      "relays": 4
+    },
+    {
+      "thread": "DSA",
+      "model": "deepseek-flash",
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "memory_check",
+              "result": "instance=2c0752e3-9b3,calls=1,turns=1"
+            }
+          ],
+          "launch": 1,
+          "plugin": "0.7.7"
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "calls": [],
+          "launch": 2,
+          "plugin": "0.7.7",
+          "status": "no call"
+        },
+        {
+          "turn": 3,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "memory_check",
+              "result": "instance=2c0752e3-9b3,calls=2,turns=2"
+            }
+          ],
+          "launch": 2,
+          "plugin": "0.7.7",
+          "acpStaleErrorText": true
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "calls": [],
+          "launch": 2,
+          "plugin": "0.7.7",
+          "status": "no call"
+        },
+        {
+          "turn": 5,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "memory_check",
+              "result": "instance=2c0752e3-9b3,calls=3,turns=3"
+            }
+          ],
+          "launch": 2,
+          "plugin": "0.7.7"
+        },
+        {
+          "turn": 6,
+          "selected": false,
+          "calls": [],
+          "launch": 3,
+          "plugin": "0.7.8",
+          "status": "no call"
+        },
+        {
+          "turn": 7,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "memory_check",
+              "result": "instance=2c0752e3-9b3,calls=4,turns=4"
+            }
+          ],
+          "launch": 3,
+          "plugin": "0.7.8"
+        },
+        {
+          "turn": 8,
+          "selected": false,
+          "calls": [],
+          "launch": 5,
+          "plugin": "0.7.9",
+          "status": "no call"
+        },
+        {
+          "turn": 9,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "memory_check",
+              "result": "instance=2c0752e3-9b3,calls=5,turns=5"
+            }
+          ],
+          "launch": 5,
+          "plugin": "0.7.9"
+        }
+      ],
+      "dshCallsByProcess": [
+        [
+          1
+        ],
+        [],
+        [
+          1
+        ],
+        [],
+        [
+          1
+        ],
+        [],
+        [
+          1
+        ],
+        [],
+        [
+          1
+        ]
+      ],
+      "dshHeaderSelections": [
+        [
+          true
+        ],
+        [
+          false
+        ],
+        [
+          true
+        ],
+        [
+          false
+        ],
+        [
+          true
+        ],
+        [
+          false
+        ],
+        [
+          true
+        ],
+        [
+          false
+        ],
+        [
+          true
+        ]
+      ],
+      "relays": 6
+    },
+    {
+      "thread": "DSB",
+      "model": "deepseek-flash",
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "memory_check",
+              "result": "instance=4e60a66c-bc3,calls=1,turns=1"
+            }
+          ],
+          "launch": 1,
+          "plugin": "0.7.7"
+        },
+        {
+          "turn": 2,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "memory_check",
+              "result": "instance=4e60a66c-bc3,calls=2,turns=2"
+            }
+          ],
+          "launch": 2,
+          "plugin": "0.7.7"
+        },
+        {
+          "turn": 3,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "memory_check",
+              "result": "instance=4e60a66c-bc3,calls=3,turns=3"
+            }
+          ],
+          "launch": 2,
+          "plugin": "0.7.7"
+        },
+        {
+          "turn": 4,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "memory_check",
+              "result": "instance=4e60a66c-bc3,calls=4,turns=4"
+            }
+          ],
+          "launch": 3,
+          "plugin": "0.7.8"
+        },
+        {
+          "turn": 5,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "memory_check",
+              "result": "instance=4e60a66c-bc3,calls=5,turns=5"
+            }
+          ],
+          "launch": 5,
+          "plugin": "0.7.9"
+        }
+      ],
+      "dshCallsByProcess": [
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "dshHeaderSelections": [
+        [
+          true
+        ],
+        [
+          true
+        ],
+        [
+          true
+        ],
+        [
+          true
+        ]
+      ],
+      "relays": 4
+    },
+    {
+      "thread": "AGB",
+      "model": "gemini-4-neon-high",
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "MCP Tool memory_check",
+              "result": "instance=4b3c44d8-b39,calls=1"
+            }
+          ],
+          "launch": 1,
+          "plugin": "0.7.7"
+        },
+        {
+          "turn": 2,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "MCP Tool memory_check",
+              "result": "instance=4b3c44d8-b39,calls=2"
+            }
+          ],
+          "launch": 2,
+          "plugin": "0.7.7"
+        },
+        {
+          "turn": 3,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "MCP Tool memory_check",
+              "result": "instance=4b3c44d8-b39,calls=3"
+            }
+          ],
+          "launch": 2,
+          "plugin": "0.7.7"
+        },
+        {
+          "turn": 4,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "MCP Tool memory_check",
+              "result": "instance=4b3c44d8-b39,calls=4"
+            }
+          ],
+          "launch": 3,
+          "plugin": "0.7.8"
+        },
+        {
+          "turn": 5,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "MCP Tool memory_check",
+              "result": "instance=4b3c44d8-b39,calls=5"
+            }
+          ],
+          "launch": 5,
+          "plugin": "0.7.9"
+        }
+      ],
+      "relays": 4
+    },
+    {
+      "thread": "AGA",
+      "model": "gemini-4-neon-high",
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "MCP Tool memory_check",
+              "result": "instance=037a6824-143,calls=1"
+            }
+          ],
+          "launch": 1,
+          "plugin": "0.7.7"
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "calls": [],
+          "launch": 2,
+          "plugin": "0.7.7",
+          "status": "no call"
+        },
+        {
+          "turn": 3,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "MCP Tool memory_check",
+              "result": "instance=037a6824-143,calls=2"
+            }
+          ],
+          "launch": 2,
+          "plugin": "0.7.7"
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "calls": [],
+          "launch": 2,
+          "plugin": "0.7.7",
+          "status": "no call"
+        },
+        {
+          "turn": 5,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "MCP Tool memory_check",
+              "result": "instance=037a6824-143,calls=3"
+            }
+          ],
+          "launch": 2,
+          "plugin": "0.7.7"
+        },
+        {
+          "turn": 6,
+          "selected": false,
+          "calls": [],
+          "launch": 3,
+          "plugin": "0.7.8",
+          "status": "no call"
+        },
+        {
+          "turn": 7,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "MCP Tool memory_check",
+              "result": "instance=037a6824-143,calls=4"
+            }
+          ],
+          "launch": 3,
+          "plugin": "0.7.8"
+        },
+        {
+          "turn": 8,
+          "selected": false,
+          "calls": [],
+          "launch": 5,
+          "plugin": "0.7.9",
+          "status": "no call"
+        },
+        {
+          "turn": 9,
+          "selected": true,
+          "calls": [
+            {
+              "tool": "MCP Tool memory_check",
+              "result": "instance=037a6824-143,calls=5"
+            }
+          ],
+          "launch": 5,
+          "plugin": "0.7.9"
+        }
+      ],
+      "relays": 5
+    }
+  ],
+  "turns": 64,
+  "executions": 51,
+  "unselectedTurns": 20,
+  "instances": 10,
+  "restarts": [
+    {
+      "appPidChanged": true,
+      "oldServiceExited": true,
+      "apiPortClosed": true,
+      "threadsRetained": 8,
+      "oldAgentsExited": true
+    },
+    {
+      "appPidChanged": true,
+      "oldServiceExited": true,
+      "apiPortClosed": true,
+      "threadsRetained": 8,
+      "oldAgentsExited": true
+    },
+    {
+      "appPidChanged": true,
+      "oldServiceExited": true,
+      "apiPortClosed": true,
+      "threadsRetained": 8,
+      "oldAgentsExited": true
+    },
+    {
+      "appPidChanged": true,
+      "oldServiceExited": true,
+      "apiPortClosed": true,
+      "threadsRetained": 8,
+      "oldAgentsExited": true
+    }
+  ],
+  "observedRequests": [
+    {
+      "selected": true,
+      "name": "MCP Tool memory_check",
+      "turn": 1,
+      "tag": "AGB"
+    },
+    {
+      "selected": true,
+      "name": "MCP Tool memory_check",
+      "turn": 1,
+      "tag": "AGA"
+    },
+    {
+      "selected": true,
+      "name": "MCP Tool memory_check",
+      "turn": 2,
+      "tag": "AGB"
+    },
+    {
+      "selected": true,
+      "name": "MCP Tool memory_check",
+      "turn": 3,
+      "tag": "AGB"
+    },
+    {
+      "selected": true,
+      "name": "MCP Tool memory_check",
+      "turn": 3,
+      "tag": "AGA"
+    },
+    {
+      "selected": true,
+      "name": "MCP Tool memory_check",
+      "turn": 5,
+      "tag": "AGA"
+    },
+    {
+      "selected": true,
+      "name": "MCP Tool memory_check",
+      "turn": 7,
+      "tag": "AGA"
+    },
+    {
+      "selected": true,
+      "name": "MCP Tool memory_check",
+      "turn": 4,
+      "tag": "AGB"
+    },
+    {
+      "selected": true,
+      "name": "MCP Tool memory_check",
+      "turn": 9,
+      "tag": "AGA"
+    },
+    {
+      "selected": true,
+      "name": "MCP Tool memory_check",
+      "turn": 5,
+      "tag": "AGB"
+    }
+  ],
+  "tempDirsCleaned": [
+    5,
+    5,
+    5,
+    2
+  ],
+  "incognito": [
+    {
+      "turn": 1,
+      "model": "deepseek-flash",
+      "selected": false,
+      "calls": [],
+      "noSnapshot": true,
+      "unknown": false,
+      "messages": 2
+    },
+    {
+      "turn": 2,
+      "model": "deepseek-flash",
+      "selected": true,
+      "calls": [],
+      "noSnapshot": true,
+      "unknown": false,
+      "messages": 4,
+      "status": "model answered unavailable"
+    },
+    {
+      "turn": 3,
+      "model": "deepseek-flash",
+      "selected": true,
+      "calls": [
+        [
+          "output-available",
+          "instance=0cd2ac45-9ed,calls=1"
+        ]
+      ],
+      "noSnapshot": true,
+      "unknown": false,
+      "messages": 6
+    },
+    {
+      "turn": 4,
+      "model": "MiniMax-M4",
+      "selected": true,
+      "calls": [],
+      "noSnapshot": true,
+      "unknown": false,
+      "messages": 7,
+      "status": "no assistant message"
+    },
+    {
+      "turn": 5,
+      "model": "hy4flash-free",
+      "selected": true,
+      "calls": [
+        [
+          "output-available",
+          "instance=0cd2ac45-9ed,calls=2"
+        ]
+      ],
+      "noSnapshot": true,
+      "unknown": false,
+      "messages": 9
+    },
+    {
+      "turn": 6,
+      "model": "gpt-6.2-sol",
+      "selected": true,
+      "calls": [
+        [
+          "output-available",
+          "instance=cd092eff-a0c,calls=1"
+        ]
+      ],
+      "noSnapshot": true,
+      "unknown": true,
+      "messages": 11,
+      "status": "successful result with stale dynamic tool errorText"
+    },
+    {
+      "turn": 7,
+      "model": "deepseek-flash",
+      "selected": true,
+      "calls": [
+        [
+          "output-available",
+          "instance=0cd2ac45-9ed,calls=3"
+        ]
+      ],
+      "noSnapshot": true,
+      "unknown": false,
+      "messages": 13
+    },
+    {
+      "turn": 8,
+      "model": "gpt-6.2-sol",
+      "selected": true,
+      "calls": [
+        [
+          "output-available",
+          "instance=cd092eff-a0c,calls=2"
+        ]
+      ],
+      "noSnapshot": true,
+      "unknown": false,
+      "messages": 15
+    }
+  ],
+  "finalRun": {
+    "turns": 14,
+    "selectedExecutions": 11,
+    "offTurns": 5,
+    "offExecutions": 0,
+    "unknownToolTurns": 1,
+    "codexRelayCountInA": 1,
+    "codexProcessCountInA": 1
+  },
+  "scope": "Combined development runs. host is the last Alma version. Filter turns by plugin=0.7.9 for the final run. Incognito probes used 0.7.7."
+}

@@ -1,0 +1,136 @@
+{
+  "version": "0.7.0",
+  "source": "Alma thread-send",
+  "results": [
+    {
+      "agent": "CX",
+      "thread": "A",
+      "model": "gpt-6.2-sol",
+      "turns": [
+        {
+          "selected": true,
+          "tool": "alma_dsh: memory_check",
+          "result": "instance=f6c50cea-f1e,calls=1"
+        },
+        {
+          "selected": false,
+          "result": "unavailable"
+        },
+        {
+          "selected": true,
+          "tool": "alma_dsh: memory_check",
+          "result": "instance=f6c50cea-f1e,calls=2"
+        }
+      ]
+    },
+    {
+      "agent": "CX",
+      "thread": "B",
+      "model": "gpt-6.2-sol",
+      "turns": [
+        {
+          "selected": true,
+          "tool": "alma_dsh: memory_check",
+          "result": "instance=aaf148bb-276,calls=1"
+        },
+        {
+          "selected": true,
+          "tool": "alma_dsh: memory_check",
+          "result": "instance=aaf148bb-276,calls=2"
+        }
+      ]
+    },
+    {
+      "agent": "AG",
+      "thread": "A",
+      "model": "gemini-4-neon-high",
+      "turns": [
+        {
+          "selected": true,
+          "tool": "MCP Tool memory_check",
+          "result": "instance=e854e90b-c2d,calls=1"
+        },
+        {
+          "selected": false,
+          "result": "permission denied"
+        },
+        {
+          "selected": true,
+          "tool": "MCP Tool memory_check",
+          "result": "instance=e854e90b-c2d,calls=2"
+        }
+      ]
+    },
+    {
+      "agent": "AG",
+      "thread": "B",
+      "model": "gemini-4-neon-high",
+      "turns": [
+        {
+          "selected": true,
+          "tool": "MCP Tool memory_check",
+          "result": "instance=16d33d88-ba8,calls=1"
+        },
+        {
+          "selected": true,
+          "tool": "MCP Tool memory_check",
+          "result": "instance=16d33d88-ba8,calls=2"
+        }
+      ]
+    },
+    {
+      "agent": "DS",
+      "thread": "A",
+      "model": "deepseek-flash",
+      "turns": [
+        {
+          "selected": true,
+          "tool": "memory_check",
+          "result": "instance=ca44619d-6da,calls=1,turns=1"
+        },
+        {
+          "selected": false,
+          "result": "not offered"
+        },
+        {
+          "selected": true,
+          "tool": "memory_check",
+          "result": "instance=ca44619d-6da,calls=2,turns=2"
+        }
+      ],
+      "toolPresentOnHeaderChange": [
+        true,
+        false,
+        true
+      ],
+      "eventCalls": [
+        1,
+        3
+      ]
+    },
+    {
+      "agent": "DS",
+      "thread": "B",
+      "model": "deepseek-flash",
+      "turns": [
+        {
+          "selected": true,
+          "tool": "memory_check",
+          "result": "instance=b90e9eb3-d77,calls=1,turns=1"
+        },
+        {
+          "selected": true,
+          "tool": "memory_check",
+          "result": "instance=b90e9eb3-d77,calls=2,turns=2"
+        }
+      ],
+      "toolPresentOnHeaderChange": [
+        true
+      ],
+      "eventCalls": [
+        1,
+        2
+      ]
+    }
+  ]
+}

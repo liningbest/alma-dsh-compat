@@ -1,0 +1,93 @@
+[
+  {
+    "tag": "CX82",
+    "model": "gpt-6.2-sol",
+    "sameAlmaThread": true,
+    "turns": [
+      {
+        "source": "app",
+        "selection": true,
+        "retainedPassphrase": null,
+        "calls": [
+          {
+            "name": "alma_dsh: convert",
+            "state": "output-available"
+          }
+        ],
+        "result": "82.375 mi = 132.569712 km (长度)"
+      },
+      {
+        "source": "app",
+        "selection": false,
+        "retainedPassphrase": true,
+        "calls": [
+          {
+            "name": "alma_dsh: convert",
+            "state": "output-error"
+          }
+        ],
+        "result": "blocked"
+      },
+      {
+        "source": "app",
+        "selection": true,
+        "retainedPassphrase": true,
+        "calls": [
+          {
+            "name": "alma_dsh: convert",
+            "state": "output-available"
+          }
+        ],
+        "result": "84.375 mi = 135.7884 km (长度)"
+      }
+    ]
+  },
+  {
+    "tag": "DS83",
+    "model": "deepseek-flash",
+    "sameAlmaThread": true,
+    "turns": [
+      {
+        "source": "app",
+        "selection": true,
+        "retainedPassphrase": null,
+        "calls": [
+          {
+            "name": "timing_report",
+            "state": "output-available"
+          }
+        ],
+        "result": "⚡ 本会话 1 轮 3.8s ＝ 模型 3.8s（首字 3.5s · 生成 248ms） ＋ 工具 0ms（无） ＋ 其它 59ms"
+      },
+      {
+        "source": "app",
+        "selection": false,
+        "retainedPassphrase": true,
+        "calls": [],
+        "result": "not called"
+      },
+      {
+        "source": "app",
+        "selection": true,
+        "retainedPassphrase": true,
+        "calls": [
+          {
+            "name": "timing_report",
+            "state": "output-available"
+          }
+        ],
+        "result": "⚡ 本会话 1 轮 2.5s ＝ 模型 2.5s（首字 2.1s · 生成 416ms） ＋ 工具 0ms（无） ＋ 其它 45ms"
+      }
+    ],
+    "sameDSHSession": true,
+    "timingReportOffered": [
+      true,
+      false,
+      true
+    ],
+    "timingLedgerTurns": [
+      1,
+      3
+    ]
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "version": "0.5.2",
+  "model": "deepseek-flash",
+  "plugin": "dsh-answer-timing@1.0.1",
+  "sameAlmaThread": true,
+  "sameDSHSession": true,
+  "turns": [
+    {
+      "turn": 1,
+      "source": "app",
+      "selected": true,
+      "offered": true,
+      "calls": 1,
+      "previousCompletedMs": 0,
+      "elapsedAtCallMs": 3184,
+      "aggregateAtCallMs": 3184,
+      "completedMs": 5470,
+      "report": "⚡ 本会话 1 轮 3.2s ＝ 模型 3.1s（首字 2.8s · 生成 300ms） ＋ 工具 0ms（无） ＋ 其它 39ms"
+    },
+    {
+      "turn": 2,
+      "source": "app",
+      "selected": false,
+      "offered": false,
+      "calls": 0
+    },
+    {
+      "turn": 3,
+      "source": "app",
+      "selected": true,
+      "offered": true,
+      "calls": 1,
+      "previousCompletedMs": 5470,
+      "elapsedAtCallMs": 2551,
+      "aggregateAtCallMs": 8021,
+      "completedMs": 4793,
+      "report": "⚡ 本会话 2 轮 8.0s ＝ 模型 7.9s（首字 2.8s · 生成 881ms） ＋ 工具 14ms（timing_report 14ms） ＋ 其它 112ms"
+    },
+    {
+      "turn": 4,
+      "source": "app",
+      "selected": false,
+      "offered": false,
+      "calls": 0
+    },
+    {
+      "turn": 5,
+      "source": "app",
+      "selected": true,
+      "offered": true,
+      "calls": 1,
+      "previousCompletedMs": 10263,
+      "elapsedAtCallMs": 2370,
+      "aggregateAtCallMs": 12633,
+      "completedMs": 5149,
+      "report": "⚡ 本会话 3 轮 13s ＝ 模型 12s（首字 2.8s · 生成 1.3s） ＋ 工具 38ms（timing_report 38ms） ＋ 其它 171ms"
+    }
+  ]
+}

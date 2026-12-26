@@ -1,0 +1,246 @@
+{
+  "version": "0.7.1",
+  "source": "Alma thread-send",
+  "firstTurn": false,
+  "selection": true,
+  "antigravityBlockedPermissions": [
+    0,
+    1,
+    1
+  ],
+  "results": [
+    {
+      "agent": "Codex",
+      "thread": "A",
+      "model": "gpt-6.2-sol",
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "result": "instance=edb1df1f-d8d,calls=1",
+          "tool": "alma_dsh: memory_check"
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "result": "unavailable"
+        },
+        {
+          "turn": 3,
+          "selected": true,
+          "result": "instance=edb1df1f-d8d,calls=2",
+          "tool": "alma_dsh: memory_check"
+        }
+      ],
+      "sameRelay": true
+    },
+    {
+      "agent": "Codex",
+      "thread": "B",
+      "model": "gpt-6.2-sol",
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "result": "instance=64688c54-395,calls=1",
+          "tool": "alma_dsh: memory_check"
+        },
+        {
+          "turn": 2,
+          "selected": true,
+          "result": "instance=64688c54-395,calls=2",
+          "tool": "alma_dsh: memory_check"
+        },
+        {
+          "turn": 3,
+          "selected": true,
+          "result": "instance=64688c54-395,calls=3",
+          "tool": "alma_dsh: memory_check"
+        }
+      ],
+      "sameRelay": true
+    },
+    {
+      "agent": "Antigravity",
+      "thread": "A",
+      "model": "gemini-4-neon-high",
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "result": "instance=0a7d5e89-63c,calls=1",
+          "tool": "MCP Tool memory_check"
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "result": "blocked before approval"
+        },
+        {
+          "turn": 3,
+          "selected": true,
+          "result": "instance=0a7d5e89-63c,calls=2",
+          "tool": "MCP Tool memory_check"
+        }
+      ],
+      "sameRelay": true
+    },
+    {
+      "agent": "Antigravity",
+      "thread": "B",
+      "model": "gemini-4-neon-high",
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "result": "instance=e5c41af1-658,calls=1",
+          "tool": "MCP Tool memory_check"
+        },
+        {
+          "turn": 2,
+          "selected": true,
+          "result": "instance=e5c41af1-658,calls=2",
+          "tool": "MCP Tool memory_check"
+        },
+        {
+          "turn": 3,
+          "selected": true,
+          "result": "instance=e5c41af1-658,calls=3",
+          "tool": "MCP Tool memory_check"
+        }
+      ],
+      "sameRelay": true
+    },
+    {
+      "agent": "DSH",
+      "thread": "A",
+      "model": "deepseek-flash",
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "result": "instance=000542d3-3ce,calls=1,turns=1",
+          "tool": "memory_check"
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "result": "not offered"
+        },
+        {
+          "turn": 3,
+          "selected": true,
+          "result": "instance=000542d3-3ce,calls=2,turns=2",
+          "tool": "memory_check"
+        },
+        {
+          "turn": 4,
+          "selected": true,
+          "result": "instance=000542d3-3ce,calls=3,turns=3",
+          "tool": "memory_check"
+        }
+      ],
+      "headerChanges": [
+        true,
+        false,
+        true
+      ],
+      "eventCalls": [
+        1,
+        3,
+        4
+      ],
+      "sameRelay": true
+    },
+    {
+      "agent": "DSH",
+      "thread": "B",
+      "model": "deepseek-flash",
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "result": "offered, no call"
+        },
+        {
+          "turn": 2,
+          "selected": true,
+          "result": "offered, no call"
+        },
+        {
+          "turn": 3,
+          "selected": true,
+          "result": "offered, no call"
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "result": "not offered"
+        },
+        {
+          "turn": 5,
+          "selected": true,
+          "result": "instance=e6923d10-d51,calls=1,turns=4",
+          "tool": "memory_check"
+        },
+        {
+          "turn": 6,
+          "selected": false,
+          "result": "not offered"
+        },
+        {
+          "turn": 7,
+          "selected": true,
+          "result": "instance=e6923d10-d51,calls=2,turns=5",
+          "tool": "memory_check"
+        }
+      ],
+      "headerChanges": [
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "eventCalls": [
+        5,
+        7
+      ],
+      "sameRelay": true
+    },
+    {
+      "agent": "DSH",
+      "thread": "C",
+      "model": "deepseek-flash",
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "result": "instance=7fe66b6c-187,calls=1,turns=1",
+          "tool": "memory_check"
+        },
+        {
+          "turn": 2,
+          "selected": true,
+          "result": "instance=7fe66b6c-187,calls=2,turns=2",
+          "tool": "memory_check"
+        },
+        {
+          "turn": 3,
+          "selected": true,
+          "result": "instance=7fe66b6c-187,calls=3,turns=3",
+          "tool": "memory_check"
+        }
+      ],
+      "headerChanges": [
+        true
+      ],
+      "eventCalls": [
+        1,
+        2,
+        3
+      ],
+      "sameRelay": true
+    }
+  ]
+}

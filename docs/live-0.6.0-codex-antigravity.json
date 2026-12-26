@@ -1,0 +1,66 @@
+[
+  {
+    "model": "gpt-6.2-sol",
+    "sameAlmaConversation": true,
+    "plugin": "dsh-unitverse@2.0.0",
+    "turns": [
+      {
+        "source": "app",
+        "selected": true,
+        "miles": 64.375,
+        "tool": "alma_dsh: convert",
+        "state": "output-available",
+        "result": "64.375 mi = 103.60152 km (长度)"
+      },
+      {
+        "source": "app",
+        "selected": false,
+        "miles": 65.375,
+        "tool": "alma_dsh: convert",
+        "state": "output-error",
+        "result": "blocked by Codex"
+      },
+      {
+        "source": "app",
+        "selected": true,
+        "miles": 66.375,
+        "tool": "alma_dsh: convert",
+        "state": "output-available",
+        "result": "66.375 mi = 106.820208 km (长度)"
+      }
+    ],
+    "recallsFirstTurnOnReselection": true
+  },
+  {
+    "model": "gemini-4-neon-high",
+    "sameAlmaConversation": true,
+    "plugin": "dsh-unitverse@2.0.0",
+    "turns": [
+      {
+        "source": "app",
+        "selected": true,
+        "miles": 54.375,
+        "tool": "MCP Tool convert",
+        "state": "output-available",
+        "result": "54.375 mi = 87.50808 km (长度)"
+      },
+      {
+        "source": "app",
+        "selected": false,
+        "miles": 55.375,
+        "tool": "MCP Tool convert",
+        "state": "output-error",
+        "result": "blocked before Alma approval"
+      },
+      {
+        "source": "app",
+        "selected": true,
+        "miles": 56.375,
+        "tool": "MCP Tool convert",
+        "state": "output-available",
+        "result": "56.375 mi = 90.726768 km (长度)"
+      }
+    ],
+    "recallsFirstTurnOnReselection": true
+  }
+]

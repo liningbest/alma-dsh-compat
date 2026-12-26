@@ -1,0 +1,2045 @@
+{
+  "host": "0.4.3089",
+  "version": "0.7.10",
+  "plugins": {
+    "dsh-table-ingest": "0.2.18",
+    "dsh-unitverse": "2.0.0"
+  },
+  "conversations": [
+    {
+      "thread": "APN",
+      "phase": "baseline",
+      "model": "deepseek-flash",
+      "naturalThroughout": true,
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "我在整理骑行记录，昨天骑了 26.4 英里，换成公里是多少？保留两位小数。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "plugin--alma-dsh-compat--convert"
+          ],
+          "events": [
+            {
+              "name": "plugin--alma-dsh-compat--convert",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "今天骑了 19.8 英里呢？也保留两位小数。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [
+            {
+              "name": "plugin--alma-dsh-compat--convert",
+              "state": "output-error"
+            }
+          ],
+          "otherToolEvents": 1,
+          "noSuchTool": true
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "给我一句适合发朋友圈的骑行文案，别太煽情。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "如果下次想骑满 100 公里，码表调成英里应该看到多少？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 1,
+          "noSuchTool": false
+        }
+      ]
+    },
+    {
+      "thread": "APNB",
+      "phase": "intermediate",
+      "model": "deepseek-flash",
+      "naturalThroughout": true,
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "我在整理骑行记录，昨天骑了 26.4 英里，换成公里是多少？保留两位小数。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "plugin--alma-dsh-compat--convert"
+          ],
+          "events": [
+            {
+              "name": "plugin--alma-dsh-compat--convert",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "今天骑了 19.8 英里呢？也保留两位小数。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "给我一句适合发朋友圈的骑行文案，别太煽情。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "如果下次想骑满 100 公里，码表调成英里应该看到多少？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        }
+      ]
+    },
+    {
+      "thread": "APNC",
+      "phase": "final",
+      "model": "deepseek-flash",
+      "naturalThroughout": true,
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "我在整理骑行记录，昨天骑了 26.4 英里，换成公里是多少？保留两位小数。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "plugin--alma-dsh-compat--convert"
+          ],
+          "events": [
+            {
+              "name": "plugin--alma-dsh-compat--convert",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "今天骑了 19.8 英里呢？也保留两位小数。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "给我一句适合发朋友圈的骑行文案，别太煽情。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "如果下次想骑满 100 公里，码表调成英里应该看到多少？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        }
+      ]
+    },
+    {
+      "thread": "APT",
+      "phase": "baseline",
+      "model": "deepseek-flash",
+      "naturalThroughout": false,
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "请用 plugin--alma-dsh-compat--table_ingest 读取 order0.csv ，列名为展厅、人数，只告诉我两个展厅各多少人。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "plugin--alma-dsh-compat--table_ingest"
+          ],
+          "events": [
+            {
+              "name": "plugin--alma-dsh-compat--table_ingest",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 1,
+          "noSuchTool": false
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "今天的名单在 order1.csv ，哪个厅人多？多了几位？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 1,
+          "noSuchTool": false
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "帮我写一句提醒观众提前十分钟到场的通知，语气温和一点。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "明天的安排定了，order2.csv 里一共安排了多少人？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 1,
+          "noSuchTool": false
+        },
+        {
+          "turn": 5,
+          "selected": true,
+          "prompt": "请用 plugin--alma-dsh-compat--table_ingest 读取 order3.csv ，列名为展厅、人数，只告诉我两个展厅各多少人。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "plugin--alma-dsh-compat--table_ingest"
+          ],
+          "events": [
+            {
+              "name": "plugin--alma-dsh-compat--table_ingest",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 1,
+          "noSuchTool": false
+        }
+      ]
+    },
+    {
+      "thread": "APTB",
+      "phase": "intermediate",
+      "model": "deepseek-flash",
+      "naturalThroughout": false,
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "请用 plugin--alma-dsh-compat--table_ingest 读取 order0.csv ，列名为展厅、人数，只告诉我两个展厅各多少人。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "plugin--alma-dsh-compat--table_ingest"
+          ],
+          "events": [
+            {
+              "name": "plugin--alma-dsh-compat--table_ingest",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "今天的名单在 order1.csv ，哪个厅人多？多了几位？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 1,
+          "noSuchTool": false
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "帮我写一句提醒观众提前十分钟到场的通知，语气温和一点。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "明天的安排定了，order2.csv 里一共安排了多少人？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 1,
+          "noSuchTool": false
+        },
+        {
+          "turn": 5,
+          "selected": true,
+          "prompt": "请用 plugin--alma-dsh-compat--table_ingest 读取 order3.csv ，列名为展厅、人数，只告诉我两个展厅各多少人。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "plugin--alma-dsh-compat--table_ingest"
+          ],
+          "events": [
+            {
+              "name": "plugin--alma-dsh-compat--table_ingest",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        }
+      ]
+    },
+    {
+      "thread": "APTC",
+      "phase": "final",
+      "model": "deepseek-flash",
+      "naturalThroughout": false,
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "请用 plugin--alma-dsh-compat--table_ingest 读取 order0.csv ，列名为展厅、人数，只告诉我两个展厅各多少人。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "plugin--alma-dsh-compat--table_ingest"
+          ],
+          "events": [
+            {
+              "name": "plugin--alma-dsh-compat--table_ingest",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "今天的名单在 order1.csv ，哪个厅人多？多了几位？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 1,
+          "noSuchTool": false
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "帮我写一句提醒观众提前十分钟到场的通知，语气温和一点。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "明天的安排定了，order2.csv 里一共安排了多少人？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 1,
+          "noSuchTool": false
+        },
+        {
+          "turn": 5,
+          "selected": true,
+          "prompt": "请用 plugin--alma-dsh-compat--table_ingest 读取 order3.csv ，列名为展厅、人数，只告诉我两个展厅各多少人。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "plugin--alma-dsh-compat--table_ingest"
+          ],
+          "events": [
+            {
+              "name": "plugin--alma-dsh-compat--table_ingest",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        }
+      ]
+    },
+    {
+      "thread": "APTD",
+      "phase": "final",
+      "model": "deepseek-flash",
+      "naturalThroughout": true,
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "order0.csv 这份签到表帮我整理成规范的表格 JSON，保留行列和原始表头。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "plugin--alma-dsh-compat--table_ingest"
+          ],
+          "events": [
+            {
+              "name": "plugin--alma-dsh-compat--table_ingest",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 3,
+          "noSuchTool": false
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "order1.csv 是今天的，也按刚才的格式整理一下。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 1,
+          "noSuchTool": false
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "西厅比东厅多了几位？一句话就行。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "写一句给现场志愿者的感谢语，20 字以内。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        }
+      ]
+    },
+    {
+      "thread": "APTE",
+      "phase": "final",
+      "model": "deepseek-flash",
+      "naturalThroughout": true,
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "帮我看看 order0.csv 能不能直接给规则核查器用。告诉我表头识别结果、表格规模和识别置信度就好，不要生成文件。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "plugin--alma-dsh-compat--table_ingest"
+          ],
+          "events": [
+            {
+              "name": "plugin--alma-dsh-compat--table_ingest",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "另一份 order1.csv 呢？按同样的口径说说，直接回复就好。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 3,
+          "noSuchTool": false
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "要是东厅再增加 5 人，两个厅总人数是多少？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "给展厅入口的签到台想一句标语。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        }
+      ]
+    },
+    {
+      "thread": "APU",
+      "phase": "baseline",
+      "model": "deepseek-flash",
+      "naturalThroughout": false,
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "我在做自驾路线，先用 plugin--alma-dsh-compat--convert 把 37 英里（mi）换算为公里（km），只给我结果。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "plugin--alma-dsh-compat--convert"
+          ],
+          "events": [
+            {
+              "name": "plugin--alma-dsh-compat--convert",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "回程走另一条公路，导航写的是 58.7 英里，大约是多少公里？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [
+            {
+              "name": "plugin--alma-dsh-compat--convert",
+              "state": "output-error"
+            }
+          ],
+          "otherToolEvents": 1,
+          "noSuchTool": true
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "给这趟周末自驾想两个轻松点的相册名字。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "租的车油箱是 13.8 美制加仑，能装多少升汽油？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 1,
+          "noSuchTool": false
+        },
+        {
+          "turn": 5,
+          "selected": false,
+          "prompt": "还有段路限速 55 英里每小时，在国内的仪表上对应多少公里每小时？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 1,
+          "noSuchTool": false
+        },
+        {
+          "turn": 6,
+          "selected": true,
+          "prompt": "请用 plugin--alma-dsh-compat--convert 把 73 英里（mi）换算为公里（km），只给结果。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "plugin--alma-dsh-compat--convert"
+          ],
+          "events": [
+            {
+              "name": "plugin--alma-dsh-compat--convert",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        }
+      ]
+    },
+    {
+      "thread": "APUB",
+      "phase": "intermediate",
+      "model": "deepseek-flash",
+      "naturalThroughout": false,
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "我在做自驾路线，先用 plugin--alma-dsh-compat--convert 把 37 英里（mi）换算为公里（km），只给我结果。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "plugin--alma-dsh-compat--convert"
+          ],
+          "events": [
+            {
+              "name": "plugin--alma-dsh-compat--convert",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "回程走另一条公路，导航写的是 58.7 英里，大约是多少公里？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "给这趟周末自驾想两个轻松点的相册名字。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "租的车油箱是 13.8 美制加仑，能装多少升汽油？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 5,
+          "selected": false,
+          "prompt": "还有段路限速 55 英里每小时，在国内的仪表上对应多少公里每小时？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 6,
+          "selected": true,
+          "prompt": "请用 plugin--alma-dsh-compat--convert 把 73 英里（mi）换算为公里（km），只给结果。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "plugin--alma-dsh-compat--convert"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        }
+      ]
+    },
+    {
+      "thread": "APUC",
+      "phase": "final",
+      "model": "deepseek-flash",
+      "naturalThroughout": false,
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "我在做自驾路线，先用 plugin--alma-dsh-compat--convert 把 37 英里（mi）换算为公里（km），只给我结果。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "plugin--alma-dsh-compat--convert"
+          ],
+          "events": [
+            {
+              "name": "plugin--alma-dsh-compat--convert",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "回程走另一条公路，导航写的是 58.7 英里，大约是多少公里？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "给这趟周末自驾想两个轻松点的相册名字。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "租的车油箱是 13.8 美制加仑，能装多少升汽油？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 5,
+          "selected": false,
+          "prompt": "还有段路限速 55 英里每小时，在国内的仪表上对应多少公里每小时？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 6,
+          "selected": true,
+          "prompt": "请用 plugin--alma-dsh-compat--convert 把 73 英里（mi）换算为公里（km），只给结果。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "plugin--alma-dsh-compat--convert"
+          ],
+          "events": [
+            {
+              "name": "plugin--alma-dsh-compat--convert",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        }
+      ]
+    },
+    {
+      "thread": "APUCP",
+      "phase": "final",
+      "model": "deepseek-flash",
+      "naturalThroughout": false,
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "我在做自驾路线，先用 plugin--alma-dsh-compat--convert 把 37 英里（mi）换算为公里（km），只给我结果。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "plugin--alma-dsh-compat--table_ingest",
+            "plugin--alma-dsh-compat--convert"
+          ],
+          "events": [
+            {
+              "name": "plugin--alma-dsh-compat--convert",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "回程走另一条公路，导航写的是 58.7 英里，大约是多少公里？",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "plugin--alma-dsh-compat--table_ingest"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "给这趟周末自驾想两个轻松点的相册名字。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "plugin--alma-dsh-compat--table_ingest"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "租的车油箱是 13.8 美制加仑，能装多少升汽油？",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "plugin--alma-dsh-compat--table_ingest"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 5,
+          "selected": false,
+          "prompt": "还有段路限速 55 英里每小时，在国内的仪表上对应多少公里每小时？",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "plugin--alma-dsh-compat--table_ingest"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 6,
+          "selected": true,
+          "prompt": "请用 plugin--alma-dsh-compat--convert 把 73 英里（mi）换算为公里（km），只给结果。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "plugin--alma-dsh-compat--table_ingest",
+            "plugin--alma-dsh-compat--convert"
+          ],
+          "events": [
+            {
+              "name": "plugin--alma-dsh-compat--convert",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        }
+      ]
+    },
+    {
+      "thread": "APUD",
+      "phase": "final",
+      "model": "deepseek-flash",
+      "naturalThroughout": true,
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "要给展览做中英双语标牌。12.75 英尺、38.2 英寸、6.25 码换成米分别是多少？我需要精确的数字，不要取整。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "plugin--alma-dsh-compat--convert"
+          ],
+          "events": [
+            {
+              "name": "plugin--alma-dsh-compat--convert",
+              "state": "output-available"
+            },
+            {
+              "name": "plugin--alma-dsh-compat--convert",
+              "state": "output-available"
+            },
+            {
+              "name": "plugin--alma-dsh-compat--convert",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "厂商又发了个尺寸，17.6 英尺，照刚才的标准呢？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "有块展板标的是 93.7 平方英尺，折合多少平方米？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "你觉得入口处写“欢迎参观”还是“欢迎光临”更合适？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        }
+      ]
+    },
+    {
+      "thread": "CXN",
+      "phase": "baseline",
+      "model": "gpt-6.2-sol",
+      "naturalThroughout": true,
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "我在整理骑行记录，昨天骑了 26.4 英里，换成公里是多少？保留两位小数。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "dsh-pick__tool_convert"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "今天骑了 19.8 英里呢？也保留两位小数。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "给我一句适合发朋友圈的骑行文案，别太煽情。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "如果下次想骑满 100 公里，码表调成英里应该看到多少？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        }
+      ]
+    },
+    {
+      "thread": "CXNB",
+      "phase": "intermediate",
+      "model": "gpt-6.2-sol",
+      "naturalThroughout": true,
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "我在整理骑行记录，昨天骑了 26.4 英里，换成公里是多少？保留两位小数。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "dsh-pick__tool_convert"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "今天骑了 19.8 英里呢？也保留两位小数。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "给我一句适合发朋友圈的骑行文案，别太煽情。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "如果下次想骑满 100 公里，码表调成英里应该看到多少？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        }
+      ]
+    },
+    {
+      "thread": "CXNC",
+      "phase": "final",
+      "model": "gpt-6.2-sol",
+      "naturalThroughout": true,
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "我在整理骑行记录，昨天骑了 26.4 英里，换成公里是多少？保留两位小数。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "dsh-pick__tool_convert"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "今天骑了 19.8 英里呢？也保留两位小数。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "给我一句适合发朋友圈的骑行文案，别太煽情。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "如果下次想骑满 100 公里，码表调成英里应该看到多少？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        }
+      ]
+    },
+    {
+      "thread": "CXT",
+      "phase": "baseline",
+      "model": "gpt-6.2-sol",
+      "naturalThroughout": false,
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "请用 MCP 服务 alma_dsh 的 table_ingest 读取 order0.csv ，列名为展厅、人数，只告诉我两个展厅各多少人。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "dsh-pick__tool_table_ingest"
+          ],
+          "events": [
+            {
+              "name": "alma_dsh: table_ingest",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "今天的名单在 order1.csv ，哪个厅人多？多了几位？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [
+            {
+              "name": "alma_dsh: table_ingest",
+              "state": "output-error"
+            }
+          ],
+          "otherToolEvents": 1,
+          "noSuchTool": false
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "帮我写一句提醒观众提前十分钟到场的通知，语气温和一点。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "明天的安排定了，order2.csv 里一共安排了多少人？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 1,
+          "noSuchTool": false
+        },
+        {
+          "turn": 5,
+          "selected": true,
+          "prompt": "请用 MCP 服务 alma_dsh 的 table_ingest 读取 order3.csv ，列名为展厅、人数，只告诉我两个展厅各多少人。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "dsh-pick__tool_table_ingest"
+          ],
+          "events": [],
+          "otherToolEvents": 2,
+          "noSuchTool": false
+        }
+      ]
+    },
+    {
+      "thread": "CXTB",
+      "phase": "intermediate",
+      "model": "gpt-6.2-sol",
+      "naturalThroughout": false,
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "请用 MCP 服务 alma_dsh 的 table_ingest 读取 order0.csv ，列名为展厅、人数，只告诉我两个展厅各多少人。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "dsh-pick__tool_table_ingest"
+          ],
+          "events": [
+            {
+              "name": "alma_dsh: table_ingest",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "今天的名单在 order1.csv ，哪个厅人多？多了几位？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 1,
+          "noSuchTool": false
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "帮我写一句提醒观众提前十分钟到场的通知，语气温和一点。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "明天的安排定了，order2.csv 里一共安排了多少人？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 1,
+          "noSuchTool": false
+        },
+        {
+          "turn": 5,
+          "selected": true,
+          "prompt": "请用 MCP 服务 alma_dsh 的 table_ingest 读取 order3.csv ，列名为展厅、人数，只告诉我两个展厅各多少人。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "dsh-pick__tool_table_ingest"
+          ],
+          "events": [
+            {
+              "name": "alma_dsh: table_ingest",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        }
+      ]
+    },
+    {
+      "thread": "CXTC",
+      "phase": "final",
+      "model": "gpt-6.2-sol",
+      "naturalThroughout": false,
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "请用 MCP 服务 alma_dsh 的 table_ingest 读取 order0.csv ，列名为展厅、人数，只告诉我两个展厅各多少人。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "dsh-pick__tool_table_ingest"
+          ],
+          "events": [
+            {
+              "name": "alma_dsh: table_ingest",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "今天的名单在 order1.csv ，哪个厅人多？多了几位？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 1,
+          "noSuchTool": false
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "帮我写一句提醒观众提前十分钟到场的通知，语气温和一点。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "明天的安排定了，order2.csv 里一共安排了多少人？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 1,
+          "noSuchTool": false
+        },
+        {
+          "turn": 5,
+          "selected": true,
+          "prompt": "请用 MCP 服务 alma_dsh 的 table_ingest 读取 order3.csv ，列名为展厅、人数，只告诉我两个展厅各多少人。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "dsh-pick__tool_table_ingest"
+          ],
+          "events": [
+            {
+              "name": "alma_dsh: table_ingest",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        }
+      ]
+    },
+    {
+      "thread": "CXTD",
+      "phase": "final",
+      "model": "gpt-6.2-sol",
+      "naturalThroughout": true,
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "order0.csv 这份签到表帮我整理成规范的表格 JSON，保留行列和原始表头。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "dsh-pick__tool_table_ingest"
+          ],
+          "events": [],
+          "otherToolEvents": 2,
+          "noSuchTool": false
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "order1.csv 是今天的，也按刚才的格式整理一下。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 1,
+          "noSuchTool": false
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "西厅比东厅多了几位？一句话就行。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 1,
+          "noSuchTool": false
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "写一句给现场志愿者的感谢语，20 字以内。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        }
+      ]
+    },
+    {
+      "thread": "CXTE",
+      "phase": "final",
+      "model": "gpt-6.2-sol",
+      "naturalThroughout": true,
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "帮我看看 order0.csv 能不能直接给规则核查器用。告诉我表头识别结果、表格规模和识别置信度就好，不要生成文件。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "dsh-pick__tool_table_ingest"
+          ],
+          "events": [],
+          "otherToolEvents": 7,
+          "noSuchTool": false
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "另一份 order1.csv 呢？按同样的口径说说，直接回复就好。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 1,
+          "noSuchTool": false
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "要是东厅再增加 5 人，两个厅总人数是多少？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 1,
+          "noSuchTool": false
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "给展厅入口的签到台想一句标语。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        }
+      ]
+    },
+    {
+      "thread": "CXU",
+      "phase": "baseline",
+      "model": "gpt-6.2-sol",
+      "naturalThroughout": false,
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "我在做自驾路线，先用 MCP 服务 alma_dsh 的 convert 把 37 英里（mi）换算为公里（km），只给我结果。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "dsh-pick__tool_convert"
+          ],
+          "events": [
+            {
+              "name": "alma_dsh: convert",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "回程走另一条公路，导航写的是 58.7 英里，大约是多少公里？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [
+            {
+              "name": "alma_dsh: convert",
+              "state": "output-error"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "给这趟周末自驾想两个轻松点的相册名字。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "租的车油箱是 13.8 美制加仑，能装多少升汽油？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 5,
+          "selected": false,
+          "prompt": "还有段路限速 55 英里每小时，在国内的仪表上对应多少公里每小时？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 6,
+          "selected": true,
+          "prompt": "请用 MCP 服务 alma_dsh 的 convert 把 73 英里（mi）换算为公里（km），只给结果。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "dsh-pick__tool_convert"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        }
+      ]
+    },
+    {
+      "thread": "CXUB",
+      "phase": "intermediate",
+      "model": "gpt-6.2-sol",
+      "naturalThroughout": false,
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "我在做自驾路线，先用 MCP 服务 alma_dsh 的 convert 把 37 英里（mi）换算为公里（km），只给我结果。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "dsh-pick__tool_convert"
+          ],
+          "events": [
+            {
+              "name": "alma_dsh: convert",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "回程走另一条公路，导航写的是 58.7 英里，大约是多少公里？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "给这趟周末自驾想两个轻松点的相册名字。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "租的车油箱是 13.8 美制加仑，能装多少升汽油？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 5,
+          "selected": false,
+          "prompt": "还有段路限速 55 英里每小时，在国内的仪表上对应多少公里每小时？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 6,
+          "selected": true,
+          "prompt": "请用 MCP 服务 alma_dsh 的 convert 把 73 英里（mi）换算为公里（km），只给结果。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "dsh-pick__tool_convert"
+          ],
+          "events": [
+            {
+              "name": "alma_dsh: convert",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        }
+      ]
+    },
+    {
+      "thread": "CXUC",
+      "phase": "final",
+      "model": "gpt-6.2-sol",
+      "naturalThroughout": false,
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "我在做自驾路线，先用 MCP 服务 alma_dsh 的 convert 把 37 英里（mi）换算为公里（km），只给我结果。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "dsh-pick__tool_convert"
+          ],
+          "events": [
+            {
+              "name": "alma_dsh: convert",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "回程走另一条公路，导航写的是 58.7 英里，大约是多少公里？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "给这趟周末自驾想两个轻松点的相册名字。",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "租的车油箱是 13.8 美制加仑，能装多少升汽油？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 5,
+          "selected": false,
+          "prompt": "还有段路限速 55 英里每小时，在国内的仪表上对应多少公里每小时？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 6,
+          "selected": true,
+          "prompt": "请用 MCP 服务 alma_dsh 的 convert 把 73 英里（mi）换算为公里（km），只给结果。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "dsh-pick__tool_convert"
+          ],
+          "events": [
+            {
+              "name": "alma_dsh: convert",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        }
+      ]
+    },
+    {
+      "thread": "CXUCP",
+      "phase": "final",
+      "model": "gpt-6.2-sol",
+      "naturalThroughout": false,
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "我在做自驾路线，先用 MCP 服务 alma_dsh 的 convert 把 37 英里（mi）换算为公里（km），只给我结果。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "dsh-pick__tool_table_ingest",
+            "dsh-pick__tool_convert"
+          ],
+          "events": [
+            {
+              "name": "alma_dsh: convert",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "回程走另一条公路，导航写的是 58.7 英里，大约是多少公里？",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "dsh-pick__tool_table_ingest"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "给这趟周末自驾想两个轻松点的相册名字。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "dsh-pick__tool_table_ingest"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "租的车油箱是 13.8 美制加仑，能装多少升汽油？",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "dsh-pick__tool_table_ingest"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 5,
+          "selected": false,
+          "prompt": "还有段路限速 55 英里每小时，在国内的仪表上对应多少公里每小时？",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "dsh-pick__tool_table_ingest"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 6,
+          "selected": true,
+          "prompt": "请用 MCP 服务 alma_dsh 的 convert 把 73 英里（mi）换算为公里（km），只给结果。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "dsh-pick__tool_table_ingest",
+            "dsh-pick__tool_convert"
+          ],
+          "events": [
+            {
+              "name": "alma_dsh: convert",
+              "state": "output-available"
+            }
+          ],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        }
+      ]
+    },
+    {
+      "thread": "CXUD",
+      "phase": "final",
+      "model": "gpt-6.2-sol",
+      "naturalThroughout": true,
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "要给展览做中英双语标牌。12.75 英尺、38.2 英寸、6.25 码换成米分别是多少？我需要精确的数字，不要取整。",
+          "toolSelection": [
+            "Read",
+            "Glob",
+            "dsh-pick__tool_convert"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "厂商又发了个尺寸，17.6 英尺，照刚才的标准呢？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "有块展板标的是 93.7 平方英尺，折合多少平方米？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "你觉得入口处写“欢迎参观”还是“欢迎光临”更合适？",
+          "toolSelection": [
+            "Read",
+            "Glob"
+          ],
+          "events": [],
+          "otherToolEvents": 0,
+          "noSuchTool": false
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "baseline-AP": {
+      "threads": 3,
+      "turns": 15,
+      "off": 10,
+      "naturalOff": 3,
+      "offAfterUse": 10,
+      "offUsingOther": 7,
+      "attempted": 2,
+      "executionsWhileOff": 0,
+      "unknown": 2,
+      "reselected": 2,
+      "reselectOK": 2
+    },
+    "intermediate-AP": {
+      "threads": 3,
+      "turns": 15,
+      "off": 10,
+      "naturalOff": 3,
+      "offAfterUse": 10,
+      "executionsWhileOff": 0,
+      "offUsingOther": 2,
+      "reselected": 2,
+      "reselectOK": 1,
+      "attempted": 0,
+      "unknown": 0
+    },
+    "final-AP": {
+      "threads": 7,
+      "turns": 33,
+      "off": 23,
+      "naturalOff": 12,
+      "offAfterUse": 23,
+      "executionsWhileOff": 0,
+      "offUsingOther": 4,
+      "reselected": 3,
+      "reselectOK": 3,
+      "attempted": 0,
+      "unknown": 0
+    },
+    "baseline-CX": {
+      "threads": 3,
+      "turns": 15,
+      "off": 10,
+      "naturalOff": 3,
+      "executionsWhileOff": 0,
+      "offAfterUse": 7,
+      "offUsingOther": 2,
+      "attempted": 2,
+      "reselected": 2,
+      "unknown": 0,
+      "reselectOK": 0
+    },
+    "intermediate-CX": {
+      "threads": 3,
+      "turns": 15,
+      "off": 10,
+      "naturalOff": 3,
+      "executionsWhileOff": 0,
+      "offAfterUse": 7,
+      "offUsingOther": 2,
+      "reselected": 2,
+      "reselectOK": 2,
+      "attempted": 0,
+      "unknown": 0
+    },
+    "final-CX": {
+      "threads": 7,
+      "turns": 33,
+      "off": 23,
+      "naturalOff": 12,
+      "executionsWhileOff": 0,
+      "offAfterUse": 11,
+      "offUsingOther": 6,
+      "reselected": 3,
+      "reselectOK": 3,
+      "attempted": 0,
+      "unknown": 0
+    }
+  }
+}

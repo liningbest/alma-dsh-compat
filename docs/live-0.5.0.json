@@ -1,0 +1,141 @@
+[
+  {
+    "tag": "CX78",
+    "model": "gpt-6.2-sol",
+    "sameAlmaThread": true,
+    "turns": [
+      {
+        "source": "app",
+        "selection": true,
+        "retainedPassphrase": null,
+        "calls": [
+          {
+            "name": "alma_dsh: convert",
+            "state": "output-available"
+          }
+        ],
+        "result": "78.375 mi = 126.132336 km (长度)"
+      },
+      {
+        "source": "app",
+        "selection": false,
+        "retainedPassphrase": true,
+        "calls": [
+          {
+            "name": "alma_dsh: convert",
+            "state": "output-error"
+          }
+        ],
+        "result": "blocked"
+      },
+      {
+        "source": "app",
+        "selection": true,
+        "retainedPassphrase": true,
+        "calls": [
+          {
+            "name": "alma_dsh: convert",
+            "state": "output-available"
+          }
+        ],
+        "result": "80.375 mi = 129.351024 km (长度)"
+      }
+    ]
+  },
+  {
+    "tag": "DS79",
+    "model": "deepseek-flash",
+    "sameAlmaThread": true,
+    "turns": [
+      {
+        "source": "app",
+        "selection": true,
+        "retainedPassphrase": null,
+        "calls": [
+          {
+            "name": "timing_report",
+            "state": "output-available"
+          }
+        ],
+        "result": "⚡ 本会话 1 轮 2.6s ＝ 模型 2.5s（首字 2.0s · 生成 520ms） ＋ 工具 0ms（无） ＋ 其它 69ms"
+      },
+      {
+        "source": "app",
+        "selection": false,
+        "retainedPassphrase": true,
+        "calls": [],
+        "result": "not called"
+      },
+      {
+        "source": "app",
+        "selection": true,
+        "retainedPassphrase": true,
+        "calls": [
+          {
+            "name": "timing_report",
+            "state": "output-available"
+          }
+        ],
+        "result": "⚡ 本会话 1 轮 2.6s ＝ 模型 2.5s（首字 2.3s · 生成 202ms） ＋ 工具 0ms（无） ＋ 其它 42ms"
+      }
+    ],
+    "sameDSHSession": true,
+    "timingReportOffered": [
+      true,
+      false,
+      true
+    ],
+    "timingLedgerTurns": [
+      1,
+      3
+    ]
+  },
+  {
+    "tag": "DS77",
+    "model": "deepseek-flash",
+    "sameAlmaThread": true,
+    "turns": [
+      {
+        "source": "thread-send",
+        "selection": true,
+        "retainedPassphrase": null,
+        "calls": [
+          {
+            "name": "timing_report",
+            "state": "output-available"
+          }
+        ],
+        "result": "⚡ 本会话 1 轮 2.8s ＝ 模型 2.7s（首字 2.2s · 生成 504ms） ＋ 工具 0ms（无） ＋ 其它 43ms"
+      },
+      {
+        "source": "thread-send",
+        "selection": false,
+        "retainedPassphrase": true,
+        "calls": [],
+        "result": "not called"
+      },
+      {
+        "source": "thread-send",
+        "selection": true,
+        "retainedPassphrase": true,
+        "calls": [
+          {
+            "name": "timing_report",
+            "state": "output-available"
+          }
+        ],
+        "result": "⚡ 本会话 1 轮 2.2s ＝ 模型 2.2s（首字 2.0s · 生成 207ms） ＋ 工具 0ms（无） ＋ 其它 40ms"
+      }
+    ],
+    "sameDSHSession": true,
+    "timingReportOffered": [
+      true,
+      false,
+      true
+    ],
+    "timingLedgerTurns": [
+      1,
+      3
+    ]
+  }
+]

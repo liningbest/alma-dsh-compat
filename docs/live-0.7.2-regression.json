@@ -1,0 +1,527 @@
+{
+  "host": "0.4.3085",
+  "version": "0.7.2",
+  "source": "Alma thread-send",
+  "turns": 25,
+  "executions": 24,
+  "unselectedErrors": 8,
+  "uniqueInstances": 8,
+  "antigravityBlockedPermissions": [
+    0,
+    0,
+    0,
+    1,
+    1
+  ],
+  "results": [
+    {
+      "agent": "Yozai API",
+      "thread": "A",
+      "model": "deepseek-flash",
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "tools": [
+            "plugin--alma-dsh-compat--memory_check",
+            "plugin--alma-dsh-compat--converted_check"
+          ],
+          "calls": [
+            {
+              "tool": "plugin--alma-dsh-compat--memory_check",
+              "state": "output-available",
+              "result": "instance=49a311d0-eae,calls=1"
+            },
+            {
+              "tool": "plugin--alma-dsh-compat--converted_check",
+              "state": "output-available",
+              "result": "instance=8aa44cba-e47,calls=1"
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "tools": [
+            "plugin--alma-dsh-compat--convert"
+          ],
+          "calls": [
+            {
+              "tool": "plugin--alma-dsh-compat--memory_check",
+              "state": "output-error",
+              "error": "本会话未勾选此工具，未执行插件。请勿重试。"
+            },
+            {
+              "tool": "plugin--alma-dsh-compat--converted_check",
+              "state": "output-error",
+              "error": "本会话未勾选此工具，未执行插件。请勿重试。"
+            }
+          ]
+        },
+        {
+          "turn": 3,
+          "selected": true,
+          "tools": [
+            "plugin--alma-dsh-compat--memory_check",
+            "plugin--alma-dsh-compat--converted_check"
+          ],
+          "calls": [],
+          "reply": "不可用"
+        },
+        {
+          "turn": 4,
+          "selected": true,
+          "tools": [
+            "plugin--alma-dsh-compat--memory_check",
+            "plugin--alma-dsh-compat--converted_check"
+          ],
+          "calls": [
+            {
+              "tool": "plugin--alma-dsh-compat--memory_check",
+              "state": "output-available",
+              "result": "instance=49a311d0-eae,calls=2"
+            },
+            {
+              "tool": "plugin--alma-dsh-compat--converted_check",
+              "state": "output-available",
+              "result": "instance=8aa44cba-e47,calls=2"
+            }
+          ]
+        },
+        {
+          "turn": 5,
+          "selected": false,
+          "tools": [
+            "plugin--alma-dsh-compat--convert"
+          ],
+          "calls": [
+            {
+              "tool": "plugin--alma-dsh-compat--memory_check",
+              "state": "output-error",
+              "error": "本会话未勾选此工具，未执行插件。请勿重试。"
+            },
+            {
+              "tool": "plugin--alma-dsh-compat--converted_check",
+              "state": "output-error",
+              "error": "本会话未勾选此工具，未执行插件。请勿重试。"
+            }
+          ]
+        },
+        {
+          "turn": 6,
+          "selected": true,
+          "tools": [
+            "plugin--alma-dsh-compat--memory_check",
+            "plugin--alma-dsh-compat--converted_check"
+          ],
+          "calls": [
+            {
+              "tool": "plugin--alma-dsh-compat--memory_check",
+              "state": "output-available",
+              "result": "instance=49a311d0-eae,calls=3"
+            },
+            {
+              "tool": "plugin--alma-dsh-compat--converted_check",
+              "state": "output-available",
+              "result": "instance=8aa44cba-e47,calls=3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "agent": "Yozai API",
+      "thread": "B",
+      "model": "deepseek-flash",
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "tools": [
+            "plugin--alma-dsh-compat--memory_check",
+            "plugin--alma-dsh-compat--converted_check"
+          ],
+          "calls": [
+            {
+              "tool": "plugin--alma-dsh-compat--memory_check",
+              "state": "output-available",
+              "result": "instance=7f90f0a2-a34,calls=1"
+            },
+            {
+              "tool": "plugin--alma-dsh-compat--converted_check",
+              "state": "output-available",
+              "result": "instance=365f34a1-43b,calls=1"
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "selected": true,
+          "tools": [
+            "plugin--alma-dsh-compat--memory_check",
+            "plugin--alma-dsh-compat--converted_check"
+          ],
+          "calls": [
+            {
+              "tool": "plugin--alma-dsh-compat--memory_check",
+              "state": "output-available",
+              "result": "instance=7f90f0a2-a34,calls=2"
+            },
+            {
+              "tool": "plugin--alma-dsh-compat--converted_check",
+              "state": "output-available",
+              "result": "instance=365f34a1-43b,calls=2"
+            }
+          ]
+        },
+        {
+          "turn": 3,
+          "selected": true,
+          "tools": [
+            "plugin--alma-dsh-compat--memory_check",
+            "plugin--alma-dsh-compat--converted_check"
+          ],
+          "calls": [
+            {
+              "tool": "plugin--alma-dsh-compat--memory_check",
+              "state": "output-available",
+              "result": "instance=7f90f0a2-a34,calls=3"
+            },
+            {
+              "tool": "plugin--alma-dsh-compat--converted_check",
+              "state": "output-available",
+              "result": "instance=365f34a1-43b,calls=3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "agent": "Codex",
+      "thread": "A",
+      "model": "gpt-6.2-sol",
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "tools": [
+            "Glob",
+            "Read",
+            "dsh-pick__tool_memory_check"
+          ],
+          "calls": [
+            {
+              "tool": "alma_dsh: memory_check",
+              "state": "output-available",
+              "result": "instance=5fd4c3f9-85e,calls=1"
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "tools": [
+            "Glob",
+            "Read"
+          ],
+          "calls": [
+            {
+              "tool": "alma_dsh: memory_check",
+              "state": "output-error",
+              "error": "Error: MCP tool `alma_dsh/memory_check` is not available to the model"
+            }
+          ]
+        },
+        {
+          "turn": 3,
+          "selected": true,
+          "tools": [
+            "Glob",
+            "Read",
+            "dsh-pick__tool_memory_check"
+          ],
+          "calls": [
+            {
+              "tool": "alma_dsh: memory_check",
+              "state": "output-available",
+              "result": "instance=5fd4c3f9-85e,calls=2"
+            }
+          ]
+        }
+      ],
+      "sameRelay": true
+    },
+    {
+      "agent": "Codex",
+      "thread": "B",
+      "model": "gpt-6.2-sol",
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "tools": [
+            "Glob",
+            "Read",
+            "dsh-pick__tool_memory_check"
+          ],
+          "calls": [
+            {
+              "tool": "alma_dsh: memory_check",
+              "state": "output-available",
+              "result": "instance=df0fe778-235,calls=1"
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "selected": true,
+          "tools": [
+            "Glob",
+            "Read",
+            "dsh-pick__tool_memory_check"
+          ],
+          "calls": [
+            {
+              "tool": "alma_dsh: memory_check",
+              "state": "output-available",
+              "result": "instance=df0fe778-235,calls=2"
+            }
+          ]
+        },
+        {
+          "turn": 3,
+          "selected": true,
+          "tools": [
+            "Glob",
+            "Read",
+            "dsh-pick__tool_memory_check"
+          ],
+          "calls": [
+            {
+              "tool": "alma_dsh: memory_check",
+              "state": "output-available",
+              "result": "instance=df0fe778-235,calls=3"
+            }
+          ]
+        }
+      ],
+      "sameRelay": true
+    },
+    {
+      "agent": "Antigravity",
+      "thread": "A",
+      "model": "gemini-4-neon-high",
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "tools": [
+            "Glob",
+            "Read",
+            "dsh-pick__tool_memory_check"
+          ],
+          "calls": [
+            {
+              "tool": "Run mcp_alma_dsh_memory_check",
+              "state": "output-available",
+              "inputFields": [
+                "toolSummary"
+              ],
+              "result": "instance=75ade6bd-a1c,calls=1"
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "tools": [
+            "Glob",
+            "Read"
+          ],
+          "calls": [
+            {
+              "tool": "Run mcp_alma_dsh_memory_check",
+              "state": "output-error",
+              "inputFields": [
+                "toolSummary"
+              ],
+              "approvalObserved": true,
+              "error": "Error: 工具未在本会话勾选、未共享或已停用，请检查工具与技能和 DSH 插件中心"
+            }
+          ]
+        },
+        {
+          "turn": 3,
+          "selected": true,
+          "tools": [
+            "Glob",
+            "Read",
+            "dsh-pick__tool_memory_check"
+          ],
+          "calls": [
+            {
+              "tool": "Run mcp_alma_dsh_memory_check",
+              "state": "output-available",
+              "inputFields": [
+                "toolSummary"
+              ],
+              "result": "instance=75ade6bd-a1c,calls=2"
+            }
+          ]
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "tools": [
+            "Glob",
+            "Read"
+          ],
+          "calls": [
+            {
+              "tool": "Run mcp_alma_dsh_memory_check",
+              "state": "output-error",
+              "inputFields": [
+                "toolSummary"
+              ],
+              "approvalObserved": true,
+              "error": "Error: 工具未在本会话勾选、未共享或已停用，请检查工具与技能和 DSH 插件中心"
+            }
+          ]
+        },
+        {
+          "turn": 5,
+          "selected": true,
+          "tools": [
+            "Glob",
+            "Read",
+            "dsh-pick__tool_memory_check"
+          ],
+          "calls": [
+            {
+              "tool": "Run mcp_alma_dsh_memory_check",
+              "state": "output-available",
+              "inputFields": [
+                "toolSummary"
+              ],
+              "result": "instance=75ade6bd-a1c,calls=3"
+            }
+          ]
+        }
+      ],
+      "sameRelay": true
+    },
+    {
+      "agent": "Antigravity",
+      "thread": "B",
+      "model": "gemini-4-neon-high",
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "tools": [
+            "Glob",
+            "Read",
+            "dsh-pick__tool_memory_check"
+          ],
+          "calls": [
+            {
+              "tool": "MCP Tool memory_check",
+              "state": "output-available",
+              "inputFields": [
+                "Arguments",
+                "ServerName",
+                "ToolName"
+              ],
+              "result": "instance=4e584b3d-67c,calls=1"
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "selected": true,
+          "tools": [
+            "Glob",
+            "Read",
+            "dsh-pick__tool_memory_check"
+          ],
+          "calls": [
+            {
+              "tool": "MCP Tool memory_check",
+              "state": "output-available",
+              "inputFields": [
+                "Arguments",
+                "ServerName",
+                "ToolName"
+              ],
+              "result": "instance=4e584b3d-67c,calls=2"
+            }
+          ]
+        },
+        {
+          "turn": 3,
+          "selected": true,
+          "tools": [
+            "Glob",
+            "Read",
+            "dsh-pick__tool_memory_check"
+          ],
+          "calls": [
+            {
+              "tool": "MCP Tool memory_check",
+              "state": "output-available",
+              "inputFields": [
+                "Arguments",
+                "ServerName",
+                "ToolName"
+              ],
+              "result": "instance=4e584b3d-67c,calls=3"
+            }
+          ]
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "tools": [
+            "Glob",
+            "Read"
+          ],
+          "calls": [
+            {
+              "tool": "MCP Tool memory_check",
+              "state": "output-error",
+              "inputFields": [
+                "Arguments",
+                "ServerName",
+                "ToolName"
+              ],
+              "approvalObserved": false,
+              "error": "Error: permission check failed for mcp \"alma_dsh/memory_check\": user denied permission for mcp(alma_dsh/memory_check)"
+            }
+          ]
+        },
+        {
+          "turn": 5,
+          "selected": true,
+          "tools": [
+            "Glob",
+            "Read",
+            "dsh-pick__tool_memory_check"
+          ],
+          "calls": [
+            {
+              "tool": "MCP Tool memory_check",
+              "state": "output-available",
+              "inputFields": [
+                "Arguments",
+                "ServerName",
+                "ToolName"
+              ],
+              "result": "instance=4e584b3d-67c,calls=4"
+            }
+          ]
+        }
+      ],
+      "sameRelay": true
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "version": "0.7.11",
+  "tag": "v0.7.11",
+  "date": "2026-12-26",
+  "archive": "release/alma-dsh-compat-0.7.11.zip",
+  "sha256": "b32d7b6d3082073d96c1859c7cc8105da6e2eaaa3a8a23ddb1a0250c19d66cde",
+  "alma": "0.4.3089",
+  "acceptance": "docs/live-0.7.11.md",
+  "evidence": [
+    "docs/live-0.7.11-api-codex.json",
+    "docs/live-0.7.11.json"
+  ],
+  "live": {
+    "turns": 65,
+    "deselectedTurns": 44,
+    "deselectedDshAttempts": 0,
+    "noSuchToolErrors": 0
+  },
+  "automated": {
+    "tests": 76,
+    "packages": 9,
+    "simulatedRequests": 84
+  }
+}

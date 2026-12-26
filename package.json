@@ -1,0 +1,38 @@
+{
+  "name": "alma-dsh-compat",
+  "version": "0.7.11",
+  "private": true,
+  "type": "module",
+  "description": "DSH 插件中心 · Alma Desktop",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "accept": "npm run build && python3 test/accept.py",
+    "package": "npm run build && node scripts/package.mjs",
+    "test:market": "npm run build && node test/market.mjs"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.2.1",
+    "@deepseek-ai/cosmokit": "1.10.1",
+    "@deepseek-ai/dsh-brand": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-error": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-scope": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-timeout": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-typert-protocol": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-util-crypto": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-util-values": "0.3.0-rc.4",
+    "@deepseek-ai/schemastery": "3.20.1",
+    "@standard-schema/spec": "1.1.0",
+    "acorn": "8.19.0",
+    "esbuild": "^0.25.10",
+    "playwright-core": "^1.56.1",
+    "prettier": "^3.6.2",
+    "tar-stream": "^3.1.7",
+    "yaml": "^2.8.1"
+  }
+}

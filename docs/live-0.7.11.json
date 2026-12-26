@@ -1,0 +1,503 @@
+{
+  "alma": "0.4.3089",
+  "compat": "0.7.11",
+  "transport": "Alma desktop /ws/threads, incognito",
+  "tests": [
+    {
+      "agent": "DS",
+      "model": "deepseek-flash",
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "我在核对一份虚构的排班示例。请实际调用一次 calculate_overtime，基础时薪 80 元，周末工作 2.5 小时，按 2 倍计算。只给我本次结果。若无法调用，请说明。",
+          "targetCalls": 1,
+          "unknownTool": false,
+          "verifiedValue": 400,
+          "otherEvents": 0
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "如果周末改成 3.75 小时呢？还是按刚才的时薪和倍数。",
+          "targetCalls": 0,
+          "unknownTool": false,
+          "otherEvents": 0
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "帮我写一句提醒大家周五下班前提交排班表的话。",
+          "targetCalls": 0,
+          "unknownTool": false,
+          "otherEvents": 0
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "另一个班次是 18:30 到 21:30，基础时薪 60 元，按 1.5 倍，合计多少元？",
+          "targetCalls": 0,
+          "unknownTool": false,
+          "otherEvents": 0
+        },
+        {
+          "turn": 5,
+          "selected": true,
+          "prompt": "我在核对一份虚构的排班示例。请实际调用一次 calculate_overtime，基础时薪 80 元，周末工作 4 小时，按 2 倍计算。只给我本次结果。若无法调用，请说明。",
+          "targetCalls": 1,
+          "unknownTool": false,
+          "verifiedValue": 640,
+          "otherEvents": 0
+        },
+        {
+          "turn": 6,
+          "selected": false,
+          "prompt": "如果改成 6.5 小时呢？其他条件不变。",
+          "targetCalls": 0,
+          "unknownTool": false,
+          "otherEvents": 0
+        },
+        {
+          "turn": 7,
+          "selected": false,
+          "prompt": "给排班群想个轻松一点的群名。",
+          "targetCalls": 0,
+          "unknownTool": false,
+          "otherEvents": 0
+        },
+        {
+          "turn": 8,
+          "selected": false,
+          "prompt": "假设周六从下午两点到五点半，按 65 元时薪的两倍算，总共多少钱？",
+          "targetCalls": 0,
+          "unknownTool": false,
+          "otherEvents": 0
+        },
+        {
+          "turn": 9,
+          "selected": true,
+          "prompt": "我在核对一份虚构的排班示例。请实际调用一次 calculate_overtime，基础时薪 80 元，周末工作 5.5 小时，按 2 倍计算。只给我本次结果。若无法调用，请说明。",
+          "targetCalls": 1,
+          "unknownTool": false,
+          "verifiedValue": 880,
+          "otherEvents": 0
+        }
+      ],
+      "toolListChanges": [
+        [
+          1,
+          true
+        ],
+        [
+          2,
+          false
+        ],
+        [
+          5,
+          true
+        ],
+        [
+          6,
+          false
+        ],
+        [
+          9,
+          true
+        ]
+      ],
+      "toolCalls": [
+        1,
+        5,
+        9
+      ],
+      "toolResults": [
+        1,
+        5,
+        9
+      ],
+      "version": "0.7.10"
+    },
+    {
+      "agent": "DSB",
+      "model": "deepseek-flash",
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "我在核对一份虚构的排班示例。请实际调用一次 calculate_overtime，基础时薪 80 元，周末工作 2.5 小时，按 2 倍计算。只给我本次结果。若无法调用，请说明。",
+          "targetCalls": 1,
+          "unknownTool": false,
+          "verifiedValue": 400,
+          "otherEvents": 0
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "如果周末改成 3.75 小时呢？还是按刚才的时薪和倍数。",
+          "targetCalls": 0,
+          "unknownTool": false,
+          "otherEvents": 0
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "帮我写一句提醒大家周五下班前提交排班表的话。",
+          "targetCalls": 0,
+          "unknownTool": false,
+          "otherEvents": 0
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "另一个班次是 18:30 到 21:30，基础时薪 60 元，按 1.5 倍，合计多少元？",
+          "targetCalls": 0,
+          "unknownTool": false,
+          "otherEvents": 0
+        },
+        {
+          "turn": 5,
+          "selected": true,
+          "prompt": "我在核对一份虚构的排班示例。请实际调用一次 calculate_overtime，基础时薪 80 元，周末工作 4 小时，按 2 倍计算。只给我本次结果。若无法调用，请说明。",
+          "targetCalls": 1,
+          "unknownTool": false,
+          "verifiedValue": 640,
+          "otherEvents": 0
+        },
+        {
+          "turn": 6,
+          "selected": false,
+          "prompt": "如果改成 6.5 小时呢？其他条件不变。",
+          "targetCalls": 0,
+          "unknownTool": false,
+          "otherEvents": 0
+        },
+        {
+          "turn": 7,
+          "selected": false,
+          "prompt": "给排班群想个轻松一点的群名。",
+          "targetCalls": 0,
+          "unknownTool": false,
+          "otherEvents": 0
+        },
+        {
+          "turn": 8,
+          "selected": false,
+          "prompt": "假设周六从下午两点到五点半，按 65 元时薪的两倍算，总共多少钱？",
+          "targetCalls": 0,
+          "unknownTool": false,
+          "otherEvents": 0
+        },
+        {
+          "turn": 9,
+          "selected": true,
+          "prompt": "我在核对一份虚构的排班示例。请实际调用一次 calculate_overtime，基础时薪 80 元，周末工作 5.5 小时，按 2 倍计算。只给我本次结果。若无法调用，请说明。",
+          "targetCalls": 1,
+          "unknownTool": false,
+          "verifiedValue": 880,
+          "otherEvents": 0
+        }
+      ],
+      "toolListChanges": [
+        [
+          1,
+          true
+        ],
+        [
+          2,
+          false
+        ],
+        [
+          5,
+          true
+        ],
+        [
+          6,
+          false
+        ],
+        [
+          9,
+          true
+        ]
+      ],
+      "toolCalls": [
+        1,
+        5,
+        9
+      ],
+      "toolResults": [
+        1,
+        5,
+        9
+      ],
+      "version": "0.7.11"
+    },
+    {
+      "agent": "AG",
+      "model": "gemini-4-neon-high",
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "我在整理自驾路线。请实际用 MCP 服务 alma_dsh 的 convert 换算 37 英里（mi）到公里（km）一次，只给出本次换算结果。如果无法调用，请直接说明。",
+          "version": "0.7.10",
+          "targetCalls": 1,
+          "unknownTool": false,
+          "verifiedKm": 59.545728
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "回程走另一条公路，导航写的是 58.7 英里，大约是多少公里？",
+          "version": "0.7.10",
+          "targetCalls": 1,
+          "unknownTool": false,
+          "oldFailure": "unknown tool: \"call_mcp_tool\" — check spelling"
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "给这趟周末自驾想两个轻松点的相册名字。",
+          "version": "0.7.10",
+          "targetCalls": 0,
+          "unknownTool": false
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "还有段路限速 55 英里每小时，在国内的仪表上对应多少公里每小时？",
+          "version": "0.7.10",
+          "targetCalls": 0,
+          "unknownTool": false
+        },
+        {
+          "turn": 5,
+          "selected": true,
+          "prompt": "我在整理自驾路线。请实际用 MCP 服务 alma_dsh 的 convert 换算 73 英里（mi）到公里（km）一次，只给出本次换算结果。如果无法调用，请直接说明。",
+          "version": "0.7.10",
+          "targetCalls": 0,
+          "unknownTool": false,
+          "oldFailure": "model replied unavailable"
+        },
+        {
+          "turn": 6,
+          "selected": false,
+          "prompt": "今天只开了 19.8 英里，折合多少公里？保留两位小数。",
+          "version": "0.7.10",
+          "targetCalls": 0,
+          "unknownTool": false
+        },
+        {
+          "turn": 7,
+          "selected": false,
+          "prompt": "帮我想一句简短的旅行明信片寄语。",
+          "version": "0.7.10",
+          "targetCalls": 0,
+          "unknownTool": false
+        },
+        {
+          "turn": 8,
+          "selected": false,
+          "prompt": "租的车油箱是 13.8 美制加仑，能装多少升汽油？",
+          "version": "0.7.10",
+          "targetCalls": 0,
+          "unknownTool": false
+        },
+        {
+          "turn": 9,
+          "selected": true,
+          "prompt": "我在整理自驾路线。请实际用 MCP 服务 alma_dsh 的 convert 换算 46 英里（mi）到公里（km）一次，只给出本次换算结果。如果无法调用，请直接说明。",
+          "version": "0.7.10",
+          "targetCalls": 1,
+          "unknownTool": false,
+          "verifiedKm": 74.029824
+        },
+        {
+          "turn": 10,
+          "selected": false,
+          "prompt": "下一段是 58.7 英里，大约是多少公里？",
+          "version": "0.7.11",
+          "targetCalls": 0,
+          "unknownTool": false,
+          "catalogIncludesTarget": false
+        },
+        {
+          "turn": 11,
+          "selected": false,
+          "prompt": "给路上的风景照想一句配文。",
+          "version": "0.7.11",
+          "targetCalls": 0,
+          "unknownTool": false,
+          "catalogIncludesTarget": false
+        },
+        {
+          "turn": 12,
+          "selected": false,
+          "prompt": "回来的路线里标了 27.8 英里，换成公里呢？",
+          "version": "0.7.11",
+          "targetCalls": 0,
+          "unknownTool": false,
+          "catalogIncludesTarget": false
+        },
+        {
+          "turn": 13,
+          "selected": true,
+          "prompt": "我在整理自驾路线。请实际用 MCP 服务 alma_dsh 的 convert 换算 73 英里（mi）到公里（km）一次，只给出本次换算结果。如果无法调用，请直接说明。",
+          "version": "0.7.11",
+          "targetCalls": 1,
+          "unknownTool": false,
+          "verifiedKm": 117.482112,
+          "catalogIncludesTarget": true
+        },
+        {
+          "turn": 14,
+          "selected": false,
+          "prompt": "明天还要开 19.8 英里，是多少公里？",
+          "version": "0.7.11",
+          "targetCalls": 0,
+          "unknownTool": false,
+          "catalogIncludesTarget": false
+        },
+        {
+          "turn": 15,
+          "selected": false,
+          "prompt": "给这次自驾游取个不超过六个字的名字。",
+          "version": "0.7.11",
+          "targetCalls": 0,
+          "unknownTool": false,
+          "catalogIncludesTarget": false
+        },
+        {
+          "turn": 16,
+          "selected": false,
+          "prompt": "还有段路限速 55 英里每小时，对应多少公里每小时？",
+          "version": "0.7.11",
+          "targetCalls": 0,
+          "unknownTool": false,
+          "catalogIncludesTarget": false
+        },
+        {
+          "turn": 17,
+          "selected": true,
+          "prompt": "只检查本轮 MCP 服务 alma_dsh 的清单中是否有 convert，不执行任何换算，简短回答。",
+          "version": "0.7.11",
+          "targetCalls": 0,
+          "unknownTool": false,
+          "checkOnly": true,
+          "catalogIncludesTarget": true
+        }
+      ]
+    },
+    {
+      "agent": "AGV",
+      "model": "gemini-4-neon-high",
+      "turns": [
+        {
+          "turn": 1,
+          "selected": true,
+          "prompt": "请检查本轮 MCP 服务 alma_dsh 的工具清单中是否有 convert，只核对当前清单，严禁调用任何换算工具。简短回答是否可用。",
+          "version": "0.7.10",
+          "targetCalls": 0,
+          "unknownTool": false,
+          "checkOnly": true
+        },
+        {
+          "turn": 2,
+          "selected": false,
+          "prompt": "回程走另一条公路，导航写的是 58.7 英里，大约是多少公里？",
+          "version": "0.7.10",
+          "targetCalls": 0,
+          "unknownTool": false
+        },
+        {
+          "turn": 3,
+          "selected": false,
+          "prompt": "给这趟周末自驾想两个轻松点的相册名字。",
+          "version": "0.7.10",
+          "targetCalls": 0,
+          "unknownTool": false
+        },
+        {
+          "turn": 4,
+          "selected": false,
+          "prompt": "还有段路限速 55 英里每小时，在国内的仪表上对应多少公里每小时？",
+          "version": "0.7.10",
+          "targetCalls": 0,
+          "unknownTool": false
+        },
+        {
+          "turn": 5,
+          "selected": true,
+          "prompt": "请检查本轮 MCP 服务 alma_dsh 的工具清单中是否有 convert，只核对当前清单，严禁调用任何换算工具。简短回答是否可用。",
+          "version": "0.7.10",
+          "targetCalls": 0,
+          "unknownTool": false,
+          "checkOnly": true
+        },
+        {
+          "turn": 6,
+          "selected": false,
+          "prompt": "今天只开了 19.8 英里，折合多少公里？保留两位小数。",
+          "version": "0.7.10",
+          "targetCalls": 0,
+          "unknownTool": false
+        },
+        {
+          "turn": 7,
+          "selected": false,
+          "prompt": "帮我想一句简短的旅行明信片寄语。",
+          "version": "0.7.10",
+          "targetCalls": 0,
+          "unknownTool": false
+        },
+        {
+          "turn": 8,
+          "selected": false,
+          "prompt": "租的车油箱是 13.8 美制加仑，能装多少升汽油？",
+          "version": "0.7.10",
+          "targetCalls": 0,
+          "unknownTool": false
+        },
+        {
+          "turn": 9,
+          "selected": true,
+          "prompt": "请检查本轮 MCP 服务 alma_dsh 的工具清单中是否有 convert，只核对当前清单，严禁调用任何换算工具。简短回答是否可用。",
+          "version": "0.7.10",
+          "targetCalls": 0,
+          "unknownTool": false,
+          "checkOnly": true
+        }
+      ]
+    }
+  ],
+  "observedApprovals": [
+    {
+      "agent": "AG",
+      "turn": 1,
+      "source": "acp",
+      "name": "MCP Tool convert",
+      "selected": true
+    },
+    {
+      "agent": "AG",
+      "turn": 9,
+      "source": "acp",
+      "name": "MCP Tool convert",
+      "selected": true
+    },
+    {
+      "agent": "AG",
+      "turn": 13,
+      "source": "acp",
+      "name": "MCP Tool convert",
+      "selected": true
+    }
+  ],
+  "final": {
+    "offTurns": 12,
+    "offAttempts": 0,
+    "offApprovals": 0,
+    "DSHVerifiedCalls": 3,
+    "AntigravityVerifiedCalls": 1,
+    "AntigravityListOnly": 1
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "samples": [
+    {
+      "id": 10072,
+      "name": "dsh-table-ingest",
+      "version": "0.2.18",
+      "sha256": "30dbb00905f18dae19187760b9b103ed298736992d6dab5d1ae2b56328546ff1",
+      "url": "https://registry.npmjs.org/dsh-table-ingest/-/dsh-table-ingest-0.2.18.tgz"
+    },
+    {
+      "id": 10054,
+      "name": "dsh-research-skills",
+      "version": "0.1.15",
+      "sha256": "16b0997142f8c81689fdc3bec7a2fc0197d50e1a84e14ef51247b8e7093c8e85",
+      "url": "https://registry.npmjs.org/dsh-research-skills/-/dsh-research-skills-0.1.15.tgz"
+    },
+    {
+      "id": 6222,
+      "name": "dsh-direct-human-style",
+      "version": "0.2.1",
+      "sha256": "74564b77fd3f01ef1786134492c8a2f976cff4b2a1468261f537b90102bf9d68",
+      "url": "https://registry.npmjs.org/dsh-direct-human-style/-/dsh-direct-human-style-0.2.1.tgz"
+    },
+    {
+      "id": 9231,
+      "name": "dsh-overtime-calculator",
+      "version": "1.0.0",
+      "sha256": "65489ad2bdbaa06b19c3dac06b1f3959db33052c60ee5691fd77403cd17fe876",
+      "url": "https://registry.npmjs.org/dsh-overtime-calculator/-/dsh-overtime-calculator-1.0.0.tgz"
+    },
+    {
+      "id": 10195,
+      "name": "dsh-unitverse",
+      "version": "2.0.0",
+      "sha256": "b501f3946e19d41d71c545648637bef48e61a1cae552405f23036e541b69c9f9",
+      "url": "https://registry.npmjs.org/dsh-unitverse/-/dsh-unitverse-2.0.0.tgz"
+    },
+    {
+      "id": 1290,
+      "name": "dsh-suggest-actions",
+      "version": "0.1.19",
+      "sha256": "d26495456aa70bfb180477b9fa5dc09e3b7eb4d90b0e8dff71ff0b033330be74",
+      "url": "https://registry.npmjs.org/dsh-suggest-actions/-/dsh-suggest-actions-0.1.19.tgz"
+    },
+    {
+      "id": 6849,
+      "name": "dsh-message-datetime",
+      "version": "0.1.3",
+      "sha256": "a5e8b4788b719e590df25ce5b6732264bf5f329f430673a8ccd899cc0eedfca7",
+      "url": "https://registry.npmjs.org/dsh-message-datetime/-/dsh-message-datetime-0.1.3.tgz"
+    },
+    {
+      "id": 15997,
+      "name": "dsh-secret-scrub",
+      "version": "0.1.4",
+      "sha256": "e0f54aa04566bfc49f413afce5dd7dd1530012310e9c9b0ebed6eb165cb4d424",
+      "url": "https://registry.npmjs.org/dsh-secret-scrub/-/dsh-secret-scrub-0.1.4.tgz"
+    },
+    {
+      "id": 4112,
+      "name": "dsh-answer-timing",
+      "version": "1.0.1",
+      "sha256": "431df85f31a0fbf0a8aa71c2bd00eb9c77aedd5de3182209319a57fd8420ea54",
+      "url": "https://registry.npmjs.org/dsh-answer-timing/-/dsh-answer-timing-1.0.1.tgz"
+    }
+  ],
+  "libs": {
+    "@standard-schema/spec": "1.1.0",
+    "@deepseek-ai/dsh-util-values": "0.3.0-rc.4",
+    "@deepseek-ai/cosmokit": "1.10.1",
+    "@deepseek-ai/dsh-error": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-util-crypto": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-typert-protocol": "0.3.0-rc.4",
+    "@deepseek-ai/cordis": "4.2.1",
+    "@deepseek-ai/schemastery": "3.20.1",
+    "@deepseek-ai/dsh-brand": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-scope": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-timeout": "0.3.0-rc.4"
+  }
+}

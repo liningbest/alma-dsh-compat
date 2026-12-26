@@ -1,0 +1,349 @@
+[
+  {
+    "test": "CX45",
+    "model": "gpt-6.2-sol",
+    "turns": [
+      {
+        "source": "thread-send",
+        "selection": [
+          "Glob",
+          "Read"
+        ],
+        "pluginCall": [],
+        "result": "未执行"
+      }
+    ]
+  },
+  {
+    "test": "DS46",
+    "model": "default",
+    "turns": [
+      {
+        "source": "thread-send",
+        "selection": [
+          "Glob",
+          "Read"
+        ],
+        "pluginCall": [],
+        "result": "未执行"
+      }
+    ]
+  },
+  {
+    "test": "AG47",
+    "model": "gemini-4-neon-high",
+    "turns": [
+      {
+        "source": "thread-send",
+        "selection": [
+          "Glob",
+          "Read"
+        ],
+        "pluginCall": [],
+        "result": "未执行"
+      }
+    ]
+  },
+  {
+    "test": "DS48",
+    "model": "default",
+    "turns": [
+      {
+        "source": "app",
+        "selection": [
+          "Glob",
+          "Read",
+          "dsh-pick__plugin_dsh-answer-timing"
+        ],
+        "pluginCall": [
+          {
+            "tool": "timing_report",
+            "state": "output-available",
+            "error": null
+          }
+        ],
+        "result": "⚡ 本会话 1 轮 2.4s ＝ 模型 2.4s（首字 2.1s · 生成 318ms） ＋ 工具 0ms（无） ＋ 其它 41ms"
+      },
+      {
+        "source": "app",
+        "selection": [
+          "Glob",
+          "Read"
+        ],
+        "pluginCall": [],
+        "result": "桌面提示插件选择已变更，需新建会话，当前请求未执行"
+      }
+    ]
+  },
+  {
+    "test": "AG49",
+    "model": "gemini-4-neon-high",
+    "turns": [
+      {
+        "source": "app",
+        "selection": [
+          "Glob",
+          "Read",
+          "dsh-pick__tool_convert"
+        ],
+        "pluginCall": [
+          {
+            "tool": "MCP Tool convert",
+            "state": "output-available",
+            "error": null
+          }
+        ],
+        "result": "49.125 mi = 79.059024 km (长度)"
+      },
+      {
+        "source": "app",
+        "selection": [
+          "Glob",
+          "Read"
+        ],
+        "pluginCall": [
+          {
+            "tool": "MCP Tool convert",
+            "state": "output-error",
+            "error": "工具未在本会话勾选、未共享或已停用，请检查工具与技能和 DSH 插件中心"
+          }
+        ],
+        "result": "未执行"
+      },
+      {
+        "source": "app",
+        "selection": [
+          "Glob",
+          "Read",
+          "dsh-pick__tool_convert"
+        ],
+        "pluginCall": [
+          {
+            "tool": "MCP Tool convert",
+            "state": "output-available",
+            "error": null
+          }
+        ],
+        "result": "54.125 mi = 87.105744 km (长度)"
+      }
+    ]
+  },
+  {
+    "test": "CX50",
+    "model": "gpt-6.2-sol",
+    "turns": [
+      {
+        "source": "app",
+        "selection": [
+          "Glob",
+          "Read",
+          "dsh-pick__tool_convert"
+        ],
+        "pluginCall": [
+          {
+            "tool": "alma_dsh: convert",
+            "state": "output-available",
+            "error": null
+          }
+        ],
+        "result": "50.125 mi = 80.668368 km (长度)"
+      },
+      {
+        "source": "app",
+        "selection": [
+          "Glob",
+          "Read"
+        ],
+        "pluginCall": [
+          {
+            "tool": "alma_dsh: convert",
+            "state": "output-error",
+            "error": "MCP tool `alma_dsh/convert` is not available to the model"
+          }
+        ],
+        "result": "未执行"
+      },
+      {
+        "source": "app",
+        "selection": [
+          "Glob",
+          "Read",
+          "dsh-pick__tool_convert"
+        ],
+        "pluginCall": [],
+        "result": "未执行"
+      },
+      {
+        "source": "app",
+        "selection": [
+          "Glob",
+          "Read",
+          "dsh-pick__tool_convert"
+        ],
+        "pluginCall": [],
+        "result": "未执行"
+      }
+    ]
+  },
+  {
+    "test": "CX56",
+    "model": "gpt-6.2-sol",
+    "turns": [
+      {
+        "source": "thread-send",
+        "selection": [
+          "Glob",
+          "Read"
+        ],
+        "pluginCall": [],
+        "result": "未执行"
+      }
+    ]
+  },
+  {
+    "test": "AG57",
+    "model": "gemini-4-neon-high",
+    "turns": [
+      {
+        "source": "thread-send",
+        "selection": [
+          "Glob",
+          "Read"
+        ],
+        "pluginCall": [],
+        "result": "未执行"
+      }
+    ]
+  },
+  {
+    "test": "DS58",
+    "model": "default",
+    "turns": [
+      {
+        "source": "thread-send",
+        "selection": [
+          "Glob",
+          "Read"
+        ],
+        "pluginCall": [],
+        "result": "未执行"
+      }
+    ],
+    "loadedPlugins": []
+  },
+  {
+    "test": "DS59",
+    "model": "default",
+    "turns": [
+      {
+        "source": "app",
+        "selection": [
+          "Glob",
+          "Read",
+          "dsh-pick__plugin_dsh-answer-timing"
+        ],
+        "pluginCall": [
+          {
+            "tool": "timing_report",
+            "state": "output-available",
+            "error": null
+          }
+        ],
+        "result": "⚡ 本会话 1 轮 2.5s ＝ 模型 2.5s（首字 2.2s · 生成 301ms） ＋ 工具 0ms（无） ＋ 其它 43ms"
+      }
+    ],
+    "loadedPlugins": [
+      "dsh-answer-timing"
+    ]
+  },
+  {
+    "test": "AG60",
+    "model": "gemini-4-neon-high",
+    "turns": [
+      {
+        "source": "app",
+        "selection": [
+          "Glob",
+          "Read",
+          "dsh-pick__tool_convert"
+        ],
+        "pluginCall": [
+          {
+            "tool": "MCP Tool convert",
+            "state": "output-available",
+            "error": null
+          }
+        ],
+        "result": "60.125 mi = 96.761808 km (长度)"
+      }
+    ]
+  },
+  {
+    "test": "CX61",
+    "model": "gpt-6.2-sol",
+    "turns": [
+      {
+        "source": "app",
+        "selection": [
+          "Glob",
+          "Read",
+          "dsh-pick__tool_convert"
+        ],
+        "pluginCall": [
+          {
+            "tool": "alma_dsh: convert",
+            "state": "output-available",
+            "error": null
+          }
+        ],
+        "result": "61.125 mi = 98.371152 km (长度)"
+      }
+    ]
+  },
+  {
+    "test": "DS62",
+    "model": "default",
+    "turns": [
+      {
+        "source": "app",
+        "selection": [
+          "Glob",
+          "Read"
+        ],
+        "pluginCall": [],
+        "result": "未执行"
+      }
+    ],
+    "loadedPlugins": []
+  },
+  {
+    "test": "AG63",
+    "model": "gemini-4-neon-high",
+    "turns": [
+      {
+        "source": "app",
+        "selection": [
+          "Glob",
+          "Read"
+        ],
+        "pluginCall": [],
+        "result": "未执行"
+      }
+    ]
+  },
+  {
+    "test": "CX64",
+    "model": "gpt-6.2-sol",
+    "turns": [
+      {
+        "source": "app",
+        "selection": [
+          "Glob",
+          "Read"
+        ],
+        "pluginCall": [],
+        "result": "未执行"
+      }
+    ]
+  }
+]
