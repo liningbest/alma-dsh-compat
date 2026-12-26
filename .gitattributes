@@ -1,0 +1,20 @@
+# Alma installs GitHub's branch ZIP. Only the prebuilt plugin belongs in it.
+# Full source is available via clone and the explicit source asset on Releases.
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/.github export-ignore
+/.npmrc export-ignore
+/*.md export-ignore
+/STABLE.json export-ignore
+/data export-ignore
+/docs export-ignore
+/examples export-ignore
+/package*.json export-ignore
+/scripts export-ignore
+/src export-ignore
+/test export-ignore
+/ui export-ignore
+/*.mjs linguist-generated=true
+/panel.html linguist-generated=true
+/NOTICE.txt linguist-generated=true
+/examples.json linguist-generated=true

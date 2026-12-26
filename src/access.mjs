@@ -131,6 +131,7 @@ export async function context(center, api) {
     current: provider?.id,
     modelLabel: provider ? provider.name + ' · ' + model.slice(provider.id.length + 1) : model,
     firstTurn,
+    notifications: api.notifications,
     selection: await inspectSelection(center, api, providers).catch(() => null),
     grants: [...center.installed.values()].map((r) => ({
       name: r.name,
@@ -178,7 +179,9 @@ export async function enableTools(center, m, api) {
   if (m.action === 'newChat') {
     const selected = state.models.find((row) => row.value === m.model)
     if (!selected) throw Error('模型已不可用，请重新检测')
-    const title = 'DSH 工具 · ' + new Date().toLocaleTimeString('zh-CN', { hour12: false })
+    const title =
+      (center.locale === 'en' ? 'DSH tools · ' : 'DSH 工具 · ') +
+      new Date().toLocaleTimeString(center.locale || 'zh-CN', { hour12: false })
     const fields = { title, model: selected.value, tools: requested }
     const created = await api('threads', fields)
     const saved = await api('threads/' + encodeURIComponent(created.id), fields, 'PUT')

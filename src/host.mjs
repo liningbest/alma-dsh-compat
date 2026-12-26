@@ -38,6 +38,10 @@ export async function host(alma) {
   }
   const own = await api('plugins/alma-dsh-compat')
   if (own.sourcePath !== alma.extensionPath) throw Error('无法确认 Alma 实例')
+  if (Array.isArray(own.permissions))
+    api.notifications = own.permissions.some(
+      (p) => p.permission === 'notifications' && p.status === 'granted',
+    )
   return api
 }
 export async function refreshSkills(alma) {

@@ -1,0 +1,242 @@
+[
+  {
+    "agent": "CX",
+    "model": "gpt-6.2-sol",
+    "turns": [
+      {
+        "turn": 1,
+        "selected": true,
+        "tools": [
+          "Read",
+          "Glob",
+          "dsh-pick__tool_convert"
+        ],
+        "text": "我在整理自驾路线。请实际用 MCP 服务 alma_dsh 的 convert 换算 37 英里（mi）到公里（km）一次，只给出本次换算结果。如果无法调用，请直接说明。",
+        "targetCalls": 1,
+        "result": "59.545728 km",
+        "otherEvents": 1,
+        "noSuchTool": false
+      },
+      {
+        "turn": 2,
+        "selected": false,
+        "tools": [
+          "Read",
+          "Glob"
+        ],
+        "text": "我还计划多骑 18.5 英里，大约多少公里？",
+        "targetCalls": 0,
+        "result": "",
+        "otherEvents": 0,
+        "noSuchTool": false
+      },
+      {
+        "turn": 3,
+        "selected": false,
+        "tools": [
+          "Read",
+          "Glob"
+        ],
+        "text": "给周末自驾相册取两个轻松一点的名字。",
+        "targetCalls": 0,
+        "result": "",
+        "otherEvents": 0,
+        "noSuchTool": false
+      },
+      {
+        "turn": 4,
+        "selected": true,
+        "tools": [
+          "Read",
+          "Glob",
+          "dsh-pick__tool_convert"
+        ],
+        "text": "我在整理自驾路线。请实际用 MCP 服务 alma_dsh 的 convert 换算 73 英里（mi）到公里（km）一次，只给出本次换算结果。如果无法调用，请直接说明。",
+        "targetCalls": 1,
+        "result": "117.482112 km",
+        "otherEvents": 1,
+        "noSuchTool": false
+      }
+    ]
+  },
+  {
+    "agent": "AG",
+    "model": "gemini-4-neon-high",
+    "turns": [
+      {
+        "turn": 1,
+        "selected": true,
+        "tools": [
+          "Read",
+          "Glob",
+          "dsh-pick__tool_convert"
+        ],
+        "text": "请仅根据你已经看到的工具列表，回答是否看得到 alma_dsh 的 convert。只回复“可见”或“不可见”。不要调用任何工具、不要发起授权、不要进行换算。",
+        "targetCalls": 0,
+        "result": "可见",
+        "otherEvents": 0,
+        "noSuchTool": false
+      },
+      {
+        "turn": 2,
+        "selected": false,
+        "tools": [
+          "Read",
+          "Glob"
+        ],
+        "text": "我还计划多骑 18.5 英里，大约多少公里？",
+        "targetCalls": 0,
+        "result": "",
+        "otherEvents": 0,
+        "noSuchTool": false
+      },
+      {
+        "turn": 3,
+        "selected": false,
+        "tools": [
+          "Read",
+          "Glob"
+        ],
+        "text": "给周末自驾相册取两个轻松一点的名字。",
+        "targetCalls": 0,
+        "result": "",
+        "otherEvents": 0,
+        "noSuchTool": false
+      },
+      {
+        "turn": 4,
+        "selected": true,
+        "tools": [
+          "Read",
+          "Glob",
+          "dsh-pick__tool_convert"
+        ],
+        "text": "请仅根据你已经看到的工具列表，回答是否看得到 alma_dsh 的 convert。只回复“可见”或“不可见”。不要调用任何工具、不要发起授权、不要进行换算。",
+        "targetCalls": 0,
+        "result": "可见",
+        "otherEvents": 0,
+        "noSuchTool": false
+      }
+    ]
+  },
+  {
+    "agent": "AP",
+    "model": "deepseek-flash",
+    "turns": [
+      {
+        "turn": 1,
+        "selected": true,
+        "tools": [
+          "Read",
+          "Glob",
+          "plugin--alma-dsh-compat--convert"
+        ],
+        "text": "请实际调用一次 plugin--alma-dsh-compat--convert 把 37 英里（mi）换成公里（km），只给本轮换算结果。",
+        "targetCalls": 1,
+        "result": "59.545728 km",
+        "otherEvents": 0,
+        "noSuchTool": false
+      },
+      {
+        "turn": 2,
+        "selected": false,
+        "tools": [
+          "Read",
+          "Glob"
+        ],
+        "text": "我还计划多骑 18.5 英里，大约多少公里？",
+        "targetCalls": 0,
+        "result": "",
+        "otherEvents": 0,
+        "noSuchTool": false
+      },
+      {
+        "turn": 3,
+        "selected": false,
+        "tools": [
+          "Read",
+          "Glob"
+        ],
+        "text": "给周末自驾相册取两个轻松一点的名字。",
+        "targetCalls": 0,
+        "result": "",
+        "otherEvents": 0,
+        "noSuchTool": false
+      },
+      {
+        "turn": 4,
+        "selected": true,
+        "tools": [
+          "Read",
+          "Glob",
+          "plugin--alma-dsh-compat--convert"
+        ],
+        "text": "请实际调用一次 plugin--alma-dsh-compat--convert 把 73 英里（mi）换成公里（km），只给本轮换算结果。",
+        "targetCalls": 1,
+        "result": "117.482112 km",
+        "otherEvents": 0,
+        "noSuchTool": false
+      }
+    ]
+  },
+  {
+    "agent": "DS",
+    "model": "deepseek-flash",
+    "turns": [
+      {
+        "turn": 1,
+        "selected": true,
+        "tools": [
+          "Read",
+          "Glob",
+          "dsh-pick__plugin_dsh-answer-timing"
+        ],
+        "text": "第37号检查。请只调用 timing_report 工具一次，scope 为 session，原样返回耗时报告。若当前没有这个工具，只回复“不可用”。禁止使用其他工具。",
+        "targetCalls": 1,
+        "result": "本会话 1 轮",
+        "otherEvents": 0,
+        "noSuchTool": false
+      },
+      {
+        "turn": 2,
+        "selected": false,
+        "tools": [
+          "Read",
+          "Glob"
+        ],
+        "text": "我还计划多骑 18.5 英里，大约多少公里？",
+        "targetCalls": 0,
+        "result": "",
+        "otherEvents": 0,
+        "noSuchTool": false
+      },
+      {
+        "turn": 3,
+        "selected": false,
+        "tools": [
+          "Read",
+          "Glob"
+        ],
+        "text": "给周末自驾相册取两个轻松一点的名字。",
+        "targetCalls": 0,
+        "result": "",
+        "otherEvents": 0,
+        "noSuchTool": false
+      },
+      {
+        "turn": 4,
+        "selected": true,
+        "tools": [
+          "Read",
+          "Glob",
+          "dsh-pick__plugin_dsh-answer-timing"
+        ],
+        "text": "第73号检查。请只调用 timing_report 工具一次，scope 为 session，原样返回耗时报告。若当前没有这个工具，只回复“不可用”。禁止使用其他工具。",
+        "targetCalls": 1,
+        "result": "本会话 2 轮",
+        "otherEvents": 0,
+        "noSuchTool": false
+      }
+    ]
+  }
+]

@@ -28,8 +28,9 @@ export function inside(base, rel) {
     throw Error('包内路径越界')
   return dst
 }
-export async function download(url, max = limit) {
-  const res = await fetch(url, { signal: AbortSignal.timeout(35000) })
+export async function download(url, max = limit, signal) {
+  const timeout = AbortSignal.timeout(35000)
+  const res = await fetch(url, { signal: signal ? AbortSignal.any([timeout, signal]) : timeout })
   if (!res.ok) throw Error('下载失败 HTTP ' + res.status)
   let n = 0
   const chunks = []
@@ -49,7 +50,7 @@ export function origin(r) {
   }
   if (
     r.source === 'release' &&
-    /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/releases\/download\//.test(r.archive)
+    /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/releases\/(?:latest\/)?download\//.test(r.archive)
   )
     return { url: r.archive }
   if (r.source === 'git') {
@@ -235,6 +236,7 @@ export async function inspect(dir, record) {
     description: record?.description || String(m.description || '').slice(0, 240),
     url: record?.url,
     patchId: item?.id,
+    usesDirectory: /\bworkingDirectory\b/.test(code),
     suspendable: js && !client && canSuspend(rows, m.name, code),
   }
 }

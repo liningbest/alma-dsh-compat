@@ -39,7 +39,8 @@ for (const [name, version] of Object.entries(libs)) {
   const folder = 'node_modules/' + name
   if (JSON.parse(fs.readFileSync(folder + '/package.json')).version !== version) throw Error(name)
   for (const file of fs.readdirSync(folder, { recursive: true })) {
-    if (!/^(?:package\.json|LICENSE.*|(?:lib|locale|dist)\/.*\.(?:[cm]?js|json))$/.test(file)) continue
+    if (!/^(?:package\.json|util\.js|LICENSE.*|(?:lib|locale|dist)\/.*\.(?:[cm]?js|json))$/.test(file))
+      continue
     const content = fs.readFileSync(path.join(folder, file), 'utf8')
     files[name + '/' + file] = content
     if (file.startsWith('LICENSE')) notice += '\n' + name + ' ' + version + '\n' + content
@@ -68,10 +69,25 @@ for (const n of new Set(
 }
 notice += '\n' + fs.readFileSync('node_modules/acorn/LICENSE', 'utf8')
 fs.writeFileSync(dir + '/NOTICE.txt', notice)
+const translations = [
+  ['messages', 'en'],
+  ['skillSummaries', 'skills-en'],
+  ['pluginSummaries', 'plugins-en'],
+]
+  .map(
+    ([key, file]) =>
+      'const ' +
+      key +
+      ' = ' +
+      JSON.stringify(JSON.parse(fs.readFileSync('ui/' + file + '.json', 'utf8'))).replaceAll('<', '\\u003c'),
+  )
+  .join('\n')
 const html = fs
   .readFileSync('ui/index.html', 'utf8')
   .replace('/*CSS*/', () => fs.readFileSync('ui/style.css', 'utf8'))
-  .replace('/*JS*/', () => fs.readFileSync('ui/app.js', 'utf8'))
+  .replace('/*JS*/', () =>
+    [translations, fs.readFileSync('ui/locale.js', 'utf8'), fs.readFileSync('ui/app.js', 'utf8')].join('\n'),
+  )
 fs.writeFileSync(dir + '/panel.html', html)
 console.log('Built ' + dir)
 const examples = JSON.parse(fs.readFileSync('test/fixtures.json')).samples

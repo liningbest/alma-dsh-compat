@@ -1,0 +1,392 @@
+{
+  "version": "0.8.1",
+  "sha256": "4fbf0468d91807fd4013afeda2570ef04fe8a423d6eec2fc9758de34a3348b15",
+  "host": "Alma Server 0.4.3089",
+  "npm": [
+    {
+      "id": 12665,
+      "pkg": "dsh-plugin-guide",
+      "mode": "native",
+      "version": "0.6.9",
+      "next": "0.6.11",
+      "sha": "53f256194ea6ea9e60aa8763ce41ed876eee7741e06e4bec2048dcd9a907b096",
+      "integrity": "sha512-FVl6pa7h96gnhfBCeOE/inNdtoaa7d0EXXfejKaiASESknGIpKt9WlzCzbWlKukwLkJk69iMOf8yU36vYLMpVg==",
+      "newsha": "e9d3628bb64ab06bf7e6839452d2dfc1596287fc050475067557a46763109086"
+    },
+    {
+      "id": 10072,
+      "pkg": "dsh-table-ingest",
+      "mode": "native",
+      "version": "0.2.18",
+      "next": "0.2.19",
+      "sha": "30dbb00905f18dae19187760b9b103ed298736992d6dab5d1ae2b56328546ff1",
+      "integrity": "sha512-BoChffSTEyslTsyj816LDXIGubw07/jq1MJbOZ95MPz9DTaIo1otJMPdg+kNSgSP4wnCGNVf3F+uQpfXDmPrHA==",
+      "newsha": "c9010e6410669efefec65a584b6e81deb0d274bba05fd67e3d103b97acabe4e5"
+    },
+    {
+      "id": 10054,
+      "pkg": "dsh-research-skills",
+      "mode": "native",
+      "version": "0.1.15",
+      "next": "0.1.16",
+      "sha": "16b0997142f8c81689fdc3bec7a2fc0197d50e1a84e14ef51247b8e7093c8e85",
+      "integrity": "sha512-AXGqk7iQ/Kg+McrN43YpMwSZeewJh78Hf8T3FauPVM+9OGuVqCApa+CbRJTU2iLEGVe4HPDl3LjqOw/qfm2kPw==",
+      "newsha": "be083f19e2c7e486652a5e26e6c111fe5019fe40778e58b91ed52be20221fd3f"
+    }
+  ],
+  "automatic": {
+    "elapsed": 16104,
+    "notices": [
+      {
+        "type": "plugin_notification_show",
+        "data": {
+          "message": "DSH 插件中心有 3 个插件可更新，请在「已安装」中查看。",
+          "type": "info"
+        }
+      }
+    ],
+    "update": {
+      "days": 1,
+      "last": 1798280850428,
+      "items": [
+        {
+          "name": "dsh-plugin-guide",
+          "source": "npm",
+          "version": "0.6.9",
+          "status": "有新版",
+          "next": "0.6.11"
+        },
+        {
+          "name": "dsh-table-ingest",
+          "source": "npm",
+          "version": "0.2.18",
+          "status": "有新版",
+          "next": "0.2.19"
+        },
+        {
+          "name": "dsh-research-skills",
+          "source": "npm",
+          "version": "0.1.15",
+          "status": "有新版",
+          "next": "0.1.16"
+        }
+      ],
+      "running": false
+    },
+    "events": [
+      {
+        "days": 1,
+        "last": 0,
+        "items": [],
+        "running": false
+      },
+      {
+        "days": 1,
+        "last": 0,
+        "items": [],
+        "running": true
+      },
+      {
+        "days": 1,
+        "last": 1798280850428,
+        "items": [
+          {
+            "name": "dsh-plugin-guide",
+            "source": "npm",
+            "version": "0.6.9",
+            "status": "有新版",
+            "next": "0.6.11"
+          },
+          {
+            "name": "dsh-table-ingest",
+            "source": "npm",
+            "version": "0.2.18",
+            "status": "有新版",
+            "next": "0.2.19"
+          },
+          {
+            "name": "dsh-research-skills",
+            "source": "npm",
+            "version": "0.1.15",
+            "status": "有新版",
+            "next": "0.1.16"
+          }
+        ],
+        "running": false
+      }
+    ]
+  },
+  "after-replace": {
+    "rows": [
+      {
+        "id": 12665,
+        "name": "dsh-plugin-guide",
+        "version": "0.6.11",
+        "sha": "e9d3628bb64ab06bf7e6839452d2dfc1596287fc050475067557a46763109086",
+        "purposes": [
+          "知识管理",
+          "自动化"
+        ],
+        "description": "DSH 插件开发知识库，作为按需加载的 agent 技能随 bundle 安装：官方约束、任务工作流、API 参考与社区踩坑，写插件时让 DSH 自己查。",
+        "running": true,
+        "tools": [],
+        "skills": [
+          "dsh-fcb5d213-dsh-plugin-guide"
+        ],
+        "share": null,
+        "agents": null
+      },
+      {
+        "id": 10072,
+        "name": "dsh-table-ingest",
+        "version": "0.2.19",
+        "sha": "c9010e6410669efefec65a584b6e81deb0d274bba05fd67e3d103b97acabe4e5",
+        "purposes": [
+          "数据分析",
+          "办公"
+        ],
+        "description": "把 .docx、.xlsx、.xlsm、.csv、.tsv 中的表格转换成规则核查器可读的 table JSON；识别不了时明确报告，不做猜测。",
+        "running": true,
+        "tools": [
+          "table_ingest"
+        ],
+        "skills": [],
+        "share": null,
+        "agents": null
+      },
+      {
+        "id": 10054,
+        "name": "dsh-research-skills",
+        "version": "0.1.16",
+        "sha": "be083f19e2c7e486652a5e26e6c111fe5019fe40778e58b91ed52be20221fd3f",
+        "purposes": [
+          "科研学习"
+        ],
+        "description": "面向 DeepSeek Harness 的七个科研 SOP 技能：文献综述、引文审计、论断/证据审计、稿件预检、审稿回复、可复现性审计与数据管理计划。",
+        "running": true,
+        "tools": [],
+        "skills": [
+          "dsh-0ea5edd4-citation-audit",
+          "dsh-0ea5edd4-claim-evidence-audit",
+          "dsh-0ea5edd4-data-management-plan",
+          "dsh-0ea5edd4-literature-review",
+          "dsh-0ea5edd4-manuscript-preflight",
+          "dsh-0ea5edd4-reproducibility-audit",
+          "dsh-0ea5edd4-reviewer-response"
+        ],
+        "share": null,
+        "agents": null
+      }
+    ],
+    "updates": {
+      "days": 1,
+      "last": 1798280850428,
+      "items": [
+        {
+          "name": "dsh-plugin-guide",
+          "source": "npm",
+          "version": "0.6.11",
+          "next": "0.6.11",
+          "status": "已是最新"
+        },
+        {
+          "name": "dsh-table-ingest",
+          "source": "npm",
+          "version": "0.2.19",
+          "next": "0.2.19",
+          "status": "已是最新"
+        },
+        {
+          "name": "dsh-research-skills",
+          "source": "npm",
+          "version": "0.1.16",
+          "next": "0.1.16",
+          "status": "已是最新"
+        }
+      ],
+      "running": false
+    }
+  },
+  "first": {
+    "rows": [
+      {
+        "id": 12665,
+        "name": "dsh-plugin-guide",
+        "version": "0.6.11",
+        "sha": "e9d3628bb64ab06bf7e6839452d2dfc1596287fc050475067557a46763109086",
+        "purposes": [
+          "知识管理",
+          "自动化"
+        ],
+        "description": "DSH 插件开发知识库，作为按需加载的 agent 技能随 bundle 安装：官方约束、任务工作流、API 参考与社区踩坑，写插件时让 DSH 自己查。",
+        "running": true,
+        "tools": [],
+        "skills": [
+          "dsh-fcb5d213-dsh-plugin-guide"
+        ],
+        "share": null,
+        "agents": null
+      },
+      {
+        "id": 10072,
+        "name": "dsh-table-ingest",
+        "version": "0.2.19",
+        "sha": "c9010e6410669efefec65a584b6e81deb0d274bba05fd67e3d103b97acabe4e5",
+        "purposes": [
+          "数据分析",
+          "办公"
+        ],
+        "description": "把 .docx、.xlsx、.xlsm、.csv、.tsv 中的表格转换成规则核查器可读的 table JSON；识别不了时明确报告，不做猜测。",
+        "running": true,
+        "tools": [
+          "table_ingest"
+        ],
+        "skills": [],
+        "share": null,
+        "agents": null
+      },
+      {
+        "id": 10054,
+        "name": "dsh-research-skills",
+        "version": "0.1.16",
+        "sha": "be083f19e2c7e486652a5e26e6c111fe5019fe40778e58b91ed52be20221fd3f",
+        "purposes": [
+          "科研学习"
+        ],
+        "description": "面向 DeepSeek Harness 的七个科研 SOP 技能：文献综述、引文审计、论断/证据审计、稿件预检、审稿回复、可复现性审计与数据管理计划。",
+        "running": true,
+        "tools": [],
+        "skills": [
+          "dsh-0ea5edd4-citation-audit",
+          "dsh-0ea5edd4-claim-evidence-audit",
+          "dsh-0ea5edd4-data-management-plan",
+          "dsh-0ea5edd4-literature-review",
+          "dsh-0ea5edd4-manuscript-preflight",
+          "dsh-0ea5edd4-reproducibility-audit",
+          "dsh-0ea5edd4-reviewer-response"
+        ],
+        "share": null,
+        "agents": null
+      }
+    ],
+    "updates": {
+      "days": 1,
+      "last": 1798280857037,
+      "items": [
+        {
+          "name": "dsh-plugin-guide",
+          "source": "npm",
+          "version": "0.6.11",
+          "status": "已是最新",
+          "next": "0.6.11"
+        },
+        {
+          "name": "dsh-table-ingest",
+          "source": "npm",
+          "version": "0.2.19",
+          "status": "已是最新",
+          "next": "0.2.19"
+        },
+        {
+          "name": "dsh-research-skills",
+          "source": "npm",
+          "version": "0.1.16",
+          "status": "已是最新",
+          "next": "0.1.16"
+        }
+      ],
+      "running": false
+    }
+  },
+  "restart": {
+    "rows": [
+      {
+        "id": 12665,
+        "name": "dsh-plugin-guide",
+        "version": "0.6.11",
+        "sha": "e9d3628bb64ab06bf7e6839452d2dfc1596287fc050475067557a46763109086",
+        "purposes": [
+          "知识管理",
+          "自动化"
+        ],
+        "description": "DSH 插件开发知识库，作为按需加载的 agent 技能随 bundle 安装：官方约束、任务工作流、API 参考与社区踩坑，写插件时让 DSH 自己查。",
+        "running": true,
+        "tools": [],
+        "skills": [
+          "dsh-fcb5d213-dsh-plugin-guide"
+        ],
+        "share": null,
+        "agents": null
+      },
+      {
+        "id": 10072,
+        "name": "dsh-table-ingest",
+        "version": "0.2.19",
+        "sha": "c9010e6410669efefec65a584b6e81deb0d274bba05fd67e3d103b97acabe4e5",
+        "purposes": [
+          "数据分析",
+          "办公"
+        ],
+        "description": "把 .docx、.xlsx、.xlsm、.csv、.tsv 中的表格转换成规则核查器可读的 table JSON；识别不了时明确报告，不做猜测。",
+        "running": true,
+        "tools": [
+          "table_ingest"
+        ],
+        "skills": [],
+        "share": null,
+        "agents": null
+      },
+      {
+        "id": 10054,
+        "name": "dsh-research-skills",
+        "version": "0.1.16",
+        "sha": "be083f19e2c7e486652a5e26e6c111fe5019fe40778e58b91ed52be20221fd3f",
+        "purposes": [
+          "科研学习"
+        ],
+        "description": "面向 DeepSeek Harness 的七个科研 SOP 技能：文献综述、引文审计、论断/证据审计、稿件预检、审稿回复、可复现性审计与数据管理计划。",
+        "running": true,
+        "tools": [],
+        "skills": [
+          "dsh-0ea5edd4-citation-audit",
+          "dsh-0ea5edd4-claim-evidence-audit",
+          "dsh-0ea5edd4-data-management-plan",
+          "dsh-0ea5edd4-literature-review",
+          "dsh-0ea5edd4-manuscript-preflight",
+          "dsh-0ea5edd4-reproducibility-audit",
+          "dsh-0ea5edd4-reviewer-response"
+        ],
+        "share": null,
+        "agents": null
+      }
+    ],
+    "updates": {
+      "days": 1,
+      "last": 1798280857037,
+      "items": [
+        {
+          "name": "dsh-plugin-guide",
+          "source": "npm",
+          "version": "0.6.11",
+          "status": "已是最新",
+          "next": "0.6.11"
+        },
+        {
+          "name": "dsh-table-ingest",
+          "source": "npm",
+          "version": "0.2.19",
+          "status": "已是最新",
+          "next": "0.2.19"
+        },
+        {
+          "name": "dsh-research-skills",
+          "source": "npm",
+          "version": "0.1.16",
+          "status": "已是最新",
+          "next": "0.1.16"
+        }
+      ],
+      "running": false
+    }
+  }
+}

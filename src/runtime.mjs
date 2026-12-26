@@ -1,3 +1,6 @@
+import { summary } from './zh.mjs'
+import { host } from './host.mjs'
+import { validThread } from './session-workers.mjs'
 import { Worker } from 'node:worker_threads'
 import { randomUUID } from 'node:crypto'
 import { gunzipSync } from 'node:zlib'
@@ -53,7 +56,48 @@ export async function clearSkills(storage, name) {
   }
   await fs.rm(index, { force: true })
 }
-async function publish(storage, name, skills) {
+function annotated(item, prefs) {
+  const zh = prefs.notes?.[item.id] || item.zh
+  return prefs.chinese !== false && zh && !item.description.startsWith(zh)
+    ? zh + ' · ' + item.description
+    : item.description
+}
+// Only update the description of a managed file whose entire digest still matches.
+export async function localize(storage, live, prefs, persist = prefs) {
+  const writes = []
+  for (const [name, instance] of live) {
+    if (!instance.guide?.skills.length) continue
+    const index = join(storage, 'mapped', key(name) + '.json')
+    const old = await fs.readFile(index, 'utf8'),
+      entries = JSON.parse(old)
+    for (const item of instance.guide.skills) {
+      const entry = entries.find((e) => e[0] === item.id)
+      const file = join(skillRoot(), item.id, 'SKILL.md')
+      const text = await fs.readFile(file, 'utf8')
+      if (!entry || hash(text) !== entry[1]) throw Error('技能已被外部修改，未覆盖 ' + item.id)
+      const next = text.replace(
+        /^(---\nname: [^\n]+\ndescription: )[^\n]+/,
+        (_, head) => head + JSON.stringify(annotated(item, prefs)),
+      )
+      if (next !== text) writes.push([file, text, next])
+      entry[1] = hash(next)
+    }
+    writes.push([index, old, JSON.stringify(entries)])
+  }
+  const done = []
+  try {
+    for (const [file, old, next] of writes) {
+      if ((await fs.readFile(file, 'utf8')) !== old) throw Error('技能文件已变化，请重新检测')
+      await atomic(file, next)
+      done.push([file, old])
+    }
+    if (persist) await atomic(join(storage, 'language.json'), JSON.stringify(persist))
+  } catch (e) {
+    for (const [file, old] of done.reverse()) await atomic(file, old)
+    throw e
+  }
+}
+async function publish(storage, name, skills, guide, prefs) {
   const entries = []
   for (const item of skills) {
     if (
@@ -65,11 +109,13 @@ async function publish(storage, name, skills) {
       throw Error('技能内容为空或超限')
     const id = 'dsh-' + key(name).slice(0, 8) + '-' + slug(item.name)
     const dir = join(skillRoot(), id)
+    const info = { id, description: String(item.description || item.name), zh: summary(item, guide.plugin) }
+    guide.skills.push(info)
     const body =
       '---\nname: ' +
       id +
       '\ndescription: ' +
-      JSON.stringify(String(item.description || item.name)) +
+      JSON.stringify(annotated(info, prefs)) +
       '\n---\n\n' +
       item.content
     await fs.mkdir(skillRoot(), { recursive: true })
@@ -122,6 +168,8 @@ function openWorker(alma, storage, r, folder, onFault, snapshot) {
       name: r.name,
       mode: r.mode,
       config: r.config,
+      usesDirectory: r.usesDirectory,
+      privateDir: join(storage, 'work', key(r.name)),
       output: join(storage, 'images', key(r.name)),
     },
     env: Object.fromEntries(
@@ -163,7 +211,7 @@ function openWorker(alma, storage, r, folder, onFault, snapshot) {
     if (m.kind === 'closed') signalClose()
     if (m.kind === 'result') pending.get(m.id)?.(m.error ? Error(m.error) : null, m.result)
   })
-  function call(name, args, signal) {
+  function call(name, args, signal, workspace) {
     if (closed || firstError) return Promise.reject(firstError || Error('插件已停用'))
     return withFileCheck(
       args,
@@ -191,7 +239,7 @@ function openWorker(alma, storage, r, folder, onFault, snapshot) {
           signal?.addEventListener('abort', cancel, { once: true })
           pending.set(id, finish)
           try {
-            worker.postMessage({ kind: 'call', name, id, args })
+            worker.postMessage({ kind: 'call', name, id, args, workspace })
           } catch (e) {
             finish(e)
           }
@@ -217,8 +265,31 @@ function openWorker(alma, storage, r, folder, onFault, snapshot) {
     },
   }
 }
-export async function mount(alma, storage, r, folder, claimed, onFault, pool, apiCalls) {
+export async function mount(alma, storage, r, folder, claimed, onFault, pool, apiCalls, prefs = {}) {
   const owner = Symbol(r.name)
+  let needsDirectory = false
+  const privateDir = join(storage, 'work', key(r.name))
+  await fs.mkdir(privateDir, { recursive: true, mode: 0o700 })
+  async function workdir(thread) {
+    if (!needsDirectory || !validThread(thread)) return privateDir
+    try {
+      const api = await host(alma)
+      const t = await api('threads/' + encodeURIComponent(thread))
+      if (t.id !== thread || !t.workspaceId || t.metadata?.isolated) return privateDir
+      const ws = (await api('workspaces')).find((x) => x.id === t.workspaceId)
+      if (
+        ws &&
+        !ws.remoteHostId &&
+        !ws.archivedAt &&
+        ws.path?.startsWith('/') &&
+        ws.path !== '/' &&
+        ws.path !== homedir() &&
+        (await fs.stat(ws.path)).isDirectory()
+      )
+        return ws.path
+    } catch {}
+    return privateDir
+  }
   const handles = [],
     definitions = [],
     names = []
@@ -255,7 +326,8 @@ export async function mount(alma, storage, r, folder, claimed, onFault, pool, ap
     if (closed || !attached) throw Error('插件已停用')
     const signal = context?.abortSignal
     signal?.throwIfAborted()
-    const invoke = (worker) => worker.call(name, args, signal)
+    const workspace = needsDirectory ? await workdir(thread) : privateDir
+    const invoke = (worker) => worker.call(name, args, signal, workspace)
     if (r.globalMemory === true) return invoke(initial)
     const snapshot = context?.persistent === true ? pool.memory?.scope(r.slot, provider, thread) : undefined
     return pool.run(owner, provider, thread, (fault) => open(fault, snapshot), invoke, snapshot)
@@ -263,10 +335,26 @@ export async function mount(alma, storage, r, folder, claimed, onFault, pool, ap
   try {
     const data = await initial.ready
     if (r.globalMemory !== true) await initial.stop()
-    const skills = await publish(storage, r.name, data.skills)
+    needsDirectory = !!data.needsDirectory
+    const guide = {
+      plugin: { name: r.name, description: r.description },
+      skills: [],
+      tools: [],
+      warnings: data.warnings || [],
+    }
+    const skills = await publish(storage, r.name, data.skills, guide, prefs)
+    delete guide.plugin
     for (const t of data.tools) {
       const id = /^[a-zA-Z0-9_-]{1,38}$/.test(t.name) ? t.name : 'dsh_' + hash(t.name).slice(0, 20)
       if (claimed.has(id)) throw Error('与其他插件工具重名：' + id)
+      guide.tools.push({
+        id,
+        zh: summary(t, r),
+        description: t.description.slice(0, 700),
+        required: Array.isArray(t.parameters?.required)
+          ? t.parameters.required.filter((x) => typeof x === 'string').slice(0, 15)
+          : [],
+      })
       const definition = {
         description: t.description,
         parameters: t.parameters,
@@ -301,7 +389,7 @@ export async function mount(alma, storage, r, folder, claimed, onFault, pool, ap
     if (initial.failed) throw initial.failed
     active = true
     const revoke = (provider) => pool.release((e) => e.owner === owner && e.provider === provider)
-    return { stop, attach, detach, skills, tools: names, definitions, slot: r.slot, revoke }
+    return { stop, attach, detach, skills, guide, tools: names, definitions, slot: r.slot, revoke }
   } catch (e) {
     await stop()
     throw e

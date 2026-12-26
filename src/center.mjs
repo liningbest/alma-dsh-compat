@@ -1,3 +1,9 @@
+import { modes, resolveLocale } from './locale.mjs'
+import { UpdateChecks, versionState } from './updates.mjs'
+import { bundled } from './zh.mjs'
+import { localize } from './runtime.mjs'
+import { choose, undoFor } from './use.mjs'
+import { context } from './access.mjs'
 import { buildId, packageId } from './reload.mjs'
 import { reapTemps } from './temp-owner.mjs'
 import { MemoryStore } from './memory-store.mjs'
@@ -20,7 +26,8 @@ const remove = (p) => fs.rm(p, { recursive: true, force: true })
 const describe = (e) => String(e?.message || e).slice(0, 650)
 const json = (x) => JSON.stringify(x, null, 2)
 export class Center {
-  constructor(alma) {
+  constructor(alma, client = 'zh') {
+    this.clientLanguage = client
     this.alma = alma
     this.root = join(alma.globalStoragePath, 'center-v1')
     this.agent = join(this.root, 'agent')
@@ -28,6 +35,7 @@ export class Center {
     this.registry = join(this.root, 'installed.json')
     this.catalog = new Catalog(alma.extensionPath)
     this.installed = new Map()
+    this.updates = new UpdateChecks(this)
     this.live = new Map()
     this.links = new Map()
     this.observed = new Map()
@@ -53,6 +61,40 @@ export class Center {
   folder(r) {
     return join(this.root, 'packages', key(checkName(r.name)), r.slot)
   }
+  get locale() {
+    return resolveLocale(this.language?.mode, this.clientLanguage)
+  }
+  get display() {
+    return { mode: this.language.mode || 'auto', locale: this.locale, skillWarning: this.skillWarning }
+  }
+  skillPrefs(prefs = this.language) {
+    return {
+      ...prefs,
+      chinese: resolveLocale(prefs.mode, this.clientLanguage) === 'zh' && prefs.chinese !== false,
+    }
+  }
+  async setLocale(mode, client) {
+    if (!modes.includes(mode)) throw Error('Invalid language preference')
+    const old = this.locale
+    const manual = client === undefined
+    if (!manual) this.clientLanguage = client
+    const prefs = { ...this.language, mode }
+    const next = resolveLocale(mode, this.clientLanguage)
+    if (next !== old || this.skillWarning) {
+      try {
+        await localize(this.root, this.live, this.skillPrefs(prefs), manual ? prefs : null)
+        this.skillWarning = false
+        if ([...this.live.values()].some((x) => x.skills.length)) await refreshSkills(this.alma)
+      } catch (e) {
+        // A customized file must never block switching the rest of the UI.
+        this.skillWarning = true
+        if (manual) await atomic(join(this.root, 'language.json'), json(prefs))
+      }
+    } else if (manual) await atomic(join(this.root, 'language.json'), json(prefs))
+    this.language = prefs
+    this.onLocale?.(this.display)
+    return this.display
+  }
   async start() {
     this.build = await buildId(this.alma).catch(() => null)
     await fs.mkdir(this.root, { recursive: true, mode: 0o700 })
@@ -62,6 +104,10 @@ export class Center {
       this.alma.logger.warn('快照目录不可用')
     }
     await reapTemps(this.root)
+    this.language = await fs.readFile(join(this.root, 'language.json'), 'utf8').then(JSON.parse, (e) => {
+      if (e.code === 'ENOENT') return { chinese: true, notes: {} }
+      throw e
+    })
     await remove(join(this.root, 'staging'))
     const records = await fs.readFile(this.registry, 'utf8').then(JSON.parse, (e) => {
       if (e.code === 'ENOENT') return []
@@ -95,6 +141,7 @@ export class Center {
     if ([...this.live.values()].some((v) => v.skills.length)) await refreshSkills(this.alma)
     if (records.some((r) => r.mode === 'agent')) await this.syncAgent()
     await publish(this)
+    await this.updates.start()
   }
   async setBridge(on) {
     await atomic(join(this.root, 'codex.enabled'), on ? '1' : '0')
@@ -179,6 +226,7 @@ export class Center {
       },
       this.pool,
       this.apiCalls,
+      this.skillPrefs(),
     )
     live.digest = digest
     this.live.set(r.name, live)
@@ -237,13 +285,20 @@ export class Center {
           const current = this.get(m.update)
           if (current.source !== 'npm') throw Error('请从原来源重新导入')
           const latest = await this.latest(current)
-          if (latest.version === current.version) throw Error('已是最新版本')
+          const status = versionState(current.version, latest.version)
+          if (status !== '有新版')
+            throw Error(status === '已是最新' ? '已是最新版本' : status + '，已停止更新')
+          const listing = this.catalog.listing(current)
+          // Do not copy the old execution mode, validation results, or archive hash.
+
           record = {
             source: 'npm',
             pkg: current.name,
             version: latest.version,
             integrity: latest.dist.integrity,
             url: current.url,
+            id: listing?.id,
+            description: listing?.description || current.description,
           }
         } else record = this.catalog.item(m.id)
         const { url, sub } = origin(record)
@@ -261,11 +316,20 @@ export class Center {
       const draft = { ...r, sha: digest, slot: token }
       const timer = setTimeout(() => this.enqueue(() => this.cancel(token)).catch(() => {}), 300000)
       timer.unref()
-      this.drafts.set(token, { draft, dir, timer, old })
+      this.drafts.set(token, { draft, dir, timer, old, update: !!record?.integrity })
       const { config, ...details } = draft
       return {
         ...details,
         previous: old?.version,
+        replacement: old && {
+          enabled: old.enabled,
+          mode: old.mode,
+          globalMemory: !!old.globalMemory,
+          envCount: old.env?.length || 0,
+          shared: [...(old.share ? [codexId] : []), ...(old.agents || [])],
+          future: !!old.future,
+          defaultsChanged: json(old.config || {}) !== json(r.config || {}),
+        },
         mode: old && r.modes.includes(old.mode) ? old.mode : r.mode,
       }
     } catch (e) {
@@ -281,9 +345,9 @@ export class Center {
       await remove(item.dir)
     }
   }
-  async latest(r) {
+  async latest(r, signal) {
     const url = 'https://registry.npmjs.org/' + encodeURIComponent(checkName(r.name)) + '/latest'
-    const meta = JSON.parse(await download(url, 1024 * 1024))
+    const meta = JSON.parse(await download(url, 1024 * 1024, signal))
     if (meta.name !== r.name || !meta.dist?.integrity?.startsWith('sha512-')) throw Error('无法核验 npm 版本')
     return meta
   }
@@ -295,9 +359,19 @@ export class Center {
   async state() {
     const installed = [...this.installed.values()].map(({ config, slot, ...r }) => {
       const live = this.live.get(r.name)
+      const listing = this.catalog.listing(r)
       return {
         ...r,
+        id: listing?.id,
+        description: listing?.description || r.description,
         tools: live?.tools || [],
+        guide: live?.guide,
+        purposes: listing?.purposes || [],
+        types:
+          r.mode === 'agent'
+            ? ['事件']
+            : [...(live?.tools.length ? ['工具'] : []), ...(live?.skills.length ? ['技能'] : [])],
+
         skills: live?.skills || [],
         error: this.errors.get(r.name),
         running: !!live,
@@ -325,6 +399,9 @@ export class Center {
     }
     return {
       installed,
+      updates: this.updates.state(),
+      language: this.language,
+      display: this.display,
       resumeMemory: !!this.memory.base,
       agent: { home: this.agent, executable, profile: this.profile },
       node: process.versions.node,
@@ -369,13 +446,51 @@ export class Center {
     return this.enqueue(async () => {
       if (this.closing) throw Error('插件中心已关闭')
       switch (m.action) {
+        case 'checkAll':
+          this.updates.run()
+          return this.updates.state()
+        case 'period':
+          if (m.confirm !== true) throw Error('请确认定期检查设置')
+          return this.updates.configure(m.days)
+        case 'locale':
+          if (m.confirm !== true) throw Error('Please confirm the language change')
+          return this.setLocale(m.mode)
+        case 'dictionary':
+          return bundled
+        case 'language': {
+          if (m.confirm !== true) throw Error('请确认说明设置')
+          const prefs = { ...this.language, notes: { ...this.language.notes } }
+          if (typeof m.chinese === 'boolean') prefs.chinese = m.chinese
+          else {
+            if (
+              ![...this.live.values()].some((x) => x.skills.includes(m.skill)) ||
+              typeof m.text !== 'string' ||
+              m.text.length > 180
+            )
+              throw Error('未找到托管技能或说明过长')
+            if (m.text.trim()) prefs.notes[m.skill] = m.text.replace(/[\r\n]+/g, ' ').trim()
+            else delete prefs.notes[m.skill]
+          }
+          await localize(this.root, this.live, this.skillPrefs(prefs), prefs)
+          this.skillWarning = false
+          this.language = prefs
+          return { changed: true, stale: !(await refreshSkills(this.alma)) }
+        }
+        case 'use':
+        case 'undoUse': {
+          const api = await host(this.alma)
+          return choose(this, m, await context(this, api), api)
+        }
+        case 'context': {
+          const state = await access(this, m)
+          return { ...state, canUndo: !!(await undoFor(this, state.id)) }
+        }
         case 'resumeMemory':
           if (m.confirm !== true || typeof m.enabled !== 'boolean') throw Error('请确认重启恢复设置')
           this.memory.set(m.enabled)
           return { changed: true }
         case 'list':
           return { ...this.catalog.list(m), ...(await this.state()) }
-        case 'context':
         case 'selection':
         case 'firstTurn':
         case 'newChat':
@@ -408,17 +523,22 @@ export class Center {
           await fs.mkdir(dirname(dest), { recursive: true })
           await fs.rename(item.dir, dest)
           await this.cancel(m.token)
+          let result
           try {
-            return await this.change(item.old, r)
+            result = await this.change(item.old, r)
           } catch (e) {
             await remove(dest)
             throw e
           }
+          // Committed package files must survive a failed update-cache write.
+          if (item.update) await this.updates.completed(r)
+          return result
         }
         case 'latest': {
           const r = this.get(m.name)
           if (r.source !== 'npm') throw Error('仅支持 npm 更新')
-          return { version: (await this.latest(r)).version }
+          const { version } = await this.latest(r)
+          return { version, status: versionState(r.version, version) }
         }
         case 'configure': {
           const old = this.get(m.name)
@@ -449,6 +569,7 @@ export class Center {
   }
   close() {
     this.closing = true
+    this.updates.close()
     return this.enqueue(async () => {
       await this.stopBridge?.()
       clearTimeout(this.catalog.timer)

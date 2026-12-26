@@ -26,7 +26,12 @@ node = next(p / "bin/node" for p in dsh.parents if (p / "bin/node").is_file())
 root = dsh.parent.parent
 for folder in ["home", "data", "work", "plugins", "bin"]:
     (t / folder).mkdir()
+from_url = os.environ.get("ALMA_DSH_VERIFY_GITHUB") == "1"
+install_url = "https://github.com/liningbest/alma-dsh-compat"
 artifact = os.environ.get("ALMA_DSH_ZIP")
+if from_url:
+    stable = json.loads((project / "STABLE.json").read_text())
+    assert artifact and hashlib.sha256(Path(artifact).read_bytes()).hexdigest() == stable["sha256"]
 if artifact:
     import zipfile
 
@@ -94,6 +99,8 @@ def start(tag, agent=False):
 (deny network-outbound)
 (allow network-outbound (remote ip "localhost:*"))
 """
+    if from_url and tag == "local":
+        policy += '(allow network-outbound (remote tcp "*:443") (remote udp "*:53") (remote unix-socket (literal "/private/var/run/mDNSResponder")))\n'
     if agent:
         policy += f'(allow file-read-data (subpath "{root}") (literal "{node}"))\n'
     env = dict(
@@ -264,7 +271,7 @@ def api(path, p=None, method=None):
                 method=method,
                 headers={"Content-Type": "application/json"},
             ),
-            timeout=12,
+            timeout=100 if from_url and path == "plugins" else 12,
         ) as r:
             return json.loads(r.read() or b"null")
     except er.HTTPError as e:
@@ -346,7 +353,18 @@ def run(th, model, key, tool=None, arguments={}, msg="pilot test", prompt=None, 
 def install():
     proc = start("local")
     try:
-        info = api("plugins", dict(sourcePath=str(t / "bundle"), source="global"))
+        api("settings", {"general": {"language": "zh"}}, "PUT")
+        if from_url:
+            assert not api("plugins")
+            info = api("plugins", dict(sourcePath=install_url, source="url"))
+            dest = t / "plugins" / "alma-dsh-compat"
+            assert Path(info["sourcePath"]).resolve() == dest.resolve()
+            for f in (t / "bundle").iterdir():
+                assert (dest / f.name).read_bytes() == f.read_bytes(), f.name
+            assert info["version"] == stable["version"]
+            print("GitHub URL verified", install_url, len(list(dest.iterdir())), "root entries")
+        else:
+            info = api("plugins", dict(sourcePath=str(t / "bundle"), source="global"))
         print("installed parent", info["id"], info["version"])
         if not info.get("enabled"):
             api("plugins/alma-dsh-compat/enable", {})

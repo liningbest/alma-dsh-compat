@@ -2,6 +2,7 @@ import { parentPort as port, workerData as options } from 'node:worker_threads'
 import { pathToFileURL } from 'node:url'
 import fs from 'node:fs/promises'
 import path from 'node:path'
+import { AsyncLocalStorage } from 'node:async_hooks'
 import { randomUUID } from 'node:crypto'
 
 const tools = new Map(),
@@ -23,7 +24,46 @@ function keep(fn) {
   if (typeof fn === 'function') cleanup.add(fn)
   return fn
 }
+const directory = new AsyncLocalStorage()
+const lifetime = new AbortController()
+const pending = []
+const warnings = new Set()
+let needsDirectory = false
+function inject(keys, fn) {
+  const required = Array.isArray(keys) ? keys : keys?.required || []
+  if (!Array.isArray(required) || typeof fn !== 'function') throw Error('不支持的服务注入格式')
+  const missing = required.filter((k) => typeof k !== 'string' || !Object.hasOwn(ctx, k))
+  if (missing.length) {
+    warnings.add('未加载依赖以下服务的功能：' + missing.join('、'))
+    return () => {}
+  }
+  let disposed = false,
+    release
+  const dispose = () => {
+    if (!disposed) {
+      disposed = true
+      release?.()
+    }
+  }
+  const accept = (value) => {
+    if (typeof value === 'function') {
+      if (disposed) value()
+      else release = value
+    }
+  }
+  if (required.includes('workingDirectory')) needsDirectory = true
+  const result = fn(ctx)
+  if (typeof result?.then === 'function') pending.push(Promise.resolve(result).then(accept))
+  else accept(result)
+  return keep(dispose)
+}
 const ctx = {
+  inject,
+  signal: lifetime.signal,
+  get workingDirectory() {
+    needsDirectory = true
+    return { get: () => directory.getStore() || options.privateDir }
+  },
   logger,
   get: (k) => ctx[k],
   effect: (fn) => keep(fn()),
@@ -97,21 +137,32 @@ async function boot() {
       throw Error('缺少宿主服务 ' + key + '，请尝试 DSH Agent')
   const config = typeof mod.Config === 'function' ? mod.Config(options.config) : options.config
   keep(await mod.apply(ctx, config))
+  while (pending.length) await Promise.all(pending.splice(0))
   memory?.finish()
-  for (const p of providers)
-    for (const key of await p.list()) {
-      const item = await p.get(key)
+  const lookup = { signal: lifetime.signal }
+  for (const p of providers) {
+    const list = await p.list(lookup)
+    const candidates = Array.isArray(list) ? list : (list?.candidates ?? list)
+    if (list?.complete === false) warnings.add('技能提供器只返回了部分技能')
+    if (!candidates?.[Symbol.iterator] && !candidates?.[Symbol.asyncIterator])
+      throw Error('技能目录格式不受支持')
+    for await (const key of candidates) {
+      const item = await p.get(key, lookup)
       if (item) add(skills, { ...key, ...item })
     }
+  }
   for (const [i, s] of prompts.entries()) {
-    if (typeof s.text !== 'string') throw Error('动态提示词请使用 DSH Agent')
+    if (typeof s.text !== 'string') {
+      warnings.add('动态提示词未激活，请使用专用 DSH Agent')
+      continue
+    }
     add(skills, {
       name: 'prompt-' + (i + 1),
       description: '按需使用 ' + options.name + ' 的提示词',
       content: s.text,
     })
   }
-  if (!tools.size && !skills.size) throw Error('没有注册可用工具或技能')
+  if (!tools.size && !skills.size) throw Error([...warnings].join('；') || '没有注册可用工具或技能')
   const published = [...tools.values()].map((t) => {
     if (typeof t.execute !== 'function') throw Error('工具缺少执行函数')
     return {
@@ -122,6 +173,8 @@ async function boot() {
   })
   port.postMessage({
     kind: 'ready',
+    warnings: [...warnings],
+    needsDirectory: needsDirectory || required.includes('workingDirectory') || options.usesDirectory,
     tools: published,
     skills: [...skills.values()].map(({ name, content, description }) => ({ name, content, description })),
   })
@@ -159,9 +212,10 @@ function convert(blocks) {
   }
   return blocks
 }
-port.on('message', async ({ id, kind, name, args }) => {
+port.on('message', async ({ id, kind, name, args, workspace }) => {
   if (kind === 'abort') return running.get(id)?.abort()
   if (kind === 'dispose') {
+    lifetime.abort()
     for (const task of running.values()) task.abort()
     for (const fn of [...cleanup].reverse())
       try {
@@ -175,8 +229,10 @@ port.on('message', async ({ id, kind, name, args }) => {
     const controller = new AbortController()
     running.set(id, controller)
     const t = tools.get(name)
-    const raw = await t.execute(args, { signal: controller.signal })
-    let result = (await t.output?.render?.(args, raw)) ?? raw
+    let result = await directory.run(workspace, async () => {
+      const raw = await t.execute(args, { signal: controller.signal })
+      return (await t.output?.render?.(args, raw)) ?? raw
+    })
     if (options.mode === 'convert') result = convert(result)
     if (!controller.signal.aborted) memory?.save()
     port.postMessage({ kind: 'result', id, result })

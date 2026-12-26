@@ -1,0 +1,18 @@
+{
+  "dsh-table-ingest": "Read tables from DOCX, XLSX, XLSM, CSV and TSV files. Detect headers and preview rows.",
+  "dsh-research-skills": "Seven research skills for literature reviews, evidence and citation checks, manuscripts, peer review, reproducibility and data plans.",
+  "dsh-plugin-guide": "A reference for DSH plugin development, including workflows and API compatibility.",
+  "dsh-unitverse": "Convert values between units of measurement.",
+  "dsh-direct-human-style": "Review prose for formulaic language and suggest more natural wording.",
+  "dsh-overtime-calculator": "Calculate overtime pay using hours, rate and multiplier.",
+  "dsh-suggest-actions": "Suggest possible next steps after a reply.",
+  "dsh-message-datetime": "Give the dedicated agent access to message timestamps.",
+  "dsh-secret-scrub": "Redact sensitive data in model requests without changing stored chat history.",
+  "dsh-answer-timing": "Track response times and show a report for the current chat.",
+  "brooks-lint": "Review code, architecture, tests and technical debt with six on-demand skills.",
+  "dsh-ui-ux-pro-max": "Explore UI and UX patterns, color palettes, typography and design guidelines.",
+  "dsh-blender": "Use Blender tools and modeling skills for 3D production.",
+  "dsh-web-artifact-designer": "Design web artifacts and interactive pages.",
+  "dsh-product-workbench": "Organize product planning and requirements.",
+  "dsh-design-studio": "Work on design tasks with DSH."
+}

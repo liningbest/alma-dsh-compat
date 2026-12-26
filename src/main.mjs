@@ -1,3 +1,6 @@
+import { localeHost, clientLanguage, watchLanguage } from './locale.mjs'
+import fs from 'node:fs/promises'
+import { undoFile } from './use.mjs'
 import { bindApiCatalog } from './api-catalog.mjs'
 import { park, refreshing, resume } from './reload.mjs'
 import { bindFirstTurn } from './first-turn.mjs'
@@ -8,7 +11,9 @@ const icon =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2 22 7 12 12 2 7Z M2 12l10 5 10-5M2 17l10 5 10-5"/></svg>'
 export async function activate(alma) {
   const previous = await resume(alma)
-  const center = previous ?? new Center(alma)
+  const base = await localeHost(alma)
+  const center = previous ?? new Center(alma, (await clientLanguage(base)) ?? 'auto')
+  const title = () => (center.locale === 'zh' ? 'DSH 插件中心' : 'DSH Plugin Center')
   const handles = []
   let closing
   const dispose = (handoff = false) =>
@@ -31,6 +36,8 @@ export async function activate(alma) {
         bindFirstTurn(center),
         bindApiCatalog(center),
         alma.events.on('thread.deleted', ({ threadId }) => {
+          if (threadId) void fs.rm(undoFile(center, threadId), { force: true }).catch(() => {})
+          center.privateUndo?.delete(threadId)
           center.memory.forgetThread(threadId)
           center.apiCalls.denied.delete(threadId)
           return center.pool.release((entry) => entry.thread === threadId)
@@ -38,11 +45,12 @@ export async function activate(alma) {
       )
     const panel = alma.ui.createPanel({
       id: 'center',
-      title: 'DSH 插件中心',
+      title: title(),
       icon,
       html: readFileSync(join(alma.extensionPath, 'panel.html'), 'utf8'),
     })
     handles.push(panel)
+    center.updates.notify = (updates) => panel.postMessage({ updates })
     center.notify = () => panel.postMessage({ refresh: true })
     handles.push(
       panel.onMessage(async (m) => {
@@ -56,13 +64,45 @@ export async function activate(alma) {
         }
       }),
     )
-    handles.push(alma.commands.register('open', { title: '打开 DSH 插件中心', handler: () => panel.show() }))
+    const button = alma.ui.createToolbarButton({
+      id: 'center',
+      icon,
+      tooltip: title(),
+      onClick: () => panel.toggle(),
+    })
+    const command = () =>
+      alma.commands.register('open', {
+        title: center.locale === 'zh' ? '打开 DSH 插件中心' : 'Open DSH Plugin Center',
+        handler: () => panel.show(),
+      })
+    let open = command()
+    handles.push(button, {
+      dispose() {
+        open.dispose()
+        center.onLocale = undefined
+      },
+    })
+    center.onLocale = (display) => {
+      if (panel.title !== title()) {
+        panel.title = title()
+        button.tooltip = title()
+        open.dispose()
+        open = command()
+      }
+      panel.postMessage({ display })
+    }
     handles.push(
-      alma.ui.createToolbarButton({
-        id: 'center',
-        icon,
-        tooltip: 'DSH 插件中心',
-        onClick: () => panel.toggle(),
+      watchLanguage(base, (value) => {
+        void center
+          .enqueue(async () => {
+            if (center.closing || value === center.clientLanguage) return
+            if (center.language.mode && center.language.mode !== 'auto') {
+              center.clientLanguage = value
+              return
+            }
+            await center.setLocale('auto', value)
+          })
+          .catch(() => alma.logger.warn('Unable to apply the Alma language setting'))
       }),
     )
     if (previous) alma.logger.info('插件刷新完成，已沿用运行中的实例')

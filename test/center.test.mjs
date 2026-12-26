@@ -57,10 +57,10 @@ test('market separates scan and actual sample coverage', () => {
   assert.equal(c.list().total, 17549)
   for (const [mode, total] of Object.entries({
     tested: 9,
-    native: 999,
-    convert: 96,
+    native: 1024,
+    convert: 148,
     agent: 369,
-    other: 16085,
+    other: 16008,
   }))
     assert.equal(c.list({ mode }).total, total)
   assert.equal(c.list({ q: 'dsh-table-ingest', mode: 'tested' }).rows[0].id, 10072)
@@ -647,4 +647,77 @@ test('Antigravity request notes reflect the current custom selection, never hist
   reads=0
   for(const id of ['codex-acp','dsh','unlinked'])assert.equal(await send({providerId:id}),undefined)
   assert.equal(reads,0)
+})
+
+test('npm updates preserve catalog association and describe revoked shares without copying trust', async (t) => {
+  const { c, stage, install, tools } = await setup(t)
+  const row = c.catalog.item(10072)
+  const name = row.pkg
+  const orig = await sample(t, name, plugin)
+  await install(await stage(orig))
+  const old = c.get(name)
+  // 0.8.0 could lose its catalog id on update. Recover only the same origin.
+  Object.assign(old, {
+    source: 'npm',
+    url: row.url,
+    share: true,
+    agents: ['another-acp'],
+    future: [],
+    globalMemory: true,
+    env: ['TABLE_TEST'],
+    description: 'English',
+  })
+  const before = (await c.state()).installed[0]
+  assert.equal(before.id, row.id)
+  assert.equal(before.description, row.description)
+  assert.deepEqual(before.purposes, row.purposes)
+  assert.equal(c.catalog.listing({ ...old, id: row.id, url: 'https://github.com/other/pkg' }), undefined)
+  assert.equal(c.catalog.listing({ ...old, id: row.id, source: 'local' }), undefined)
+  const tar = pack()
+  tar.entry(
+    { name: 'package/package.json' },
+    JSON.stringify({ name, version: '1.1.0', main: 'main.mjs', description: 'new English' }),
+  )
+  tar.entry({ name: 'package/main.mjs' }, plugin.replace('x+1', 'x+2'))
+  tar.finalize()
+  const bytes = []
+  for await (const x of tar) bytes.push(x)
+  const buf = gzipSync(Buffer.concat(bytes))
+  const { createHash } = await import('node:crypto')
+  const integrity = 'sha512-' + createHash('sha512').update(buf).digest('base64')
+  const meta = { name, version: '1.1.0', dist: { integrity } }
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    assert.ok(url.startsWith('https://registry.npmjs.org/' + name + '/'))
+    return url.endsWith('/latest') ? Response.json(meta) : new Response(buf)
+  })
+  const inspect = () => c.request({ action: 'inspect', update: name })
+  meta.version = '0.9.0'
+  await assert.rejects(inspect(), /本地版本更高/)
+  meta.version = '1.1.0'
+  meta.dist.integrity = 'sha512-failed'
+  await assert.rejects(inspect(), /完整性/)
+  meta.dist.integrity = integrity
+  const d = await inspect()
+  assert.equal(d.id, row.id)
+  assert.equal(d.description, row.description)
+  assert.notEqual(d.sha, row.sha)
+  assert.deepEqual(d.replacement.shared, ['codex-acp', 'another-acp'])
+  assert.equal(d.replacement.future, true)
+  assert.equal(d.replacement.globalMemory, true)
+  assert.equal(d.replacement.envCount, 1)
+  assert.equal(d.config, undefined)
+  await assert.rejects(install(d, 'native', false), /信任/)
+  assert.equal(c.get(name), old)
+  await install(d)
+  const current = c.get(name)
+  assert.equal(current.version, meta.version)
+  assert.equal(current.id, row.id)
+  assert.equal(current.description, row.description)
+  assert.deepEqual(current.env, old.env)
+  for (const field of ['share', 'agents', 'future', 'globalMemory']) assert.equal(current[field], undefined)
+  assert.equal(await tools.get('math').execute({ x: 3 }), 5)
+  const state = (await c.state()).updates
+  assert.equal(state.items[0].status, '已是最新')
+  assert.equal(state.items[0].version, meta.version)
+  assert.equal(state.last, 0)
 })

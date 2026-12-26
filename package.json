@@ -1,6 +1,6 @@
 {
   "name": "alma-dsh-compat",
-  "version": "0.7.11",
+  "version": "0.8.2",
   "private": true,
   "type": "module",
   "description": "DSH 插件中心 · Alma Desktop",
@@ -21,6 +21,7 @@
     "@deepseek-ai/dsh-error": "0.3.0-rc.4",
     "@deepseek-ai/dsh-llm": "0.3.0-rc.4",
     "@deepseek-ai/dsh-scope": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-skill": "0.3.0-rc.4",
     "@deepseek-ai/dsh-timeout": "0.3.0-rc.4",
     "@deepseek-ai/dsh-tools": "0.3.0-rc.4",
     "@deepseek-ai/dsh-typert-protocol": "0.3.0-rc.4",
