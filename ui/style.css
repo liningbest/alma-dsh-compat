@@ -659,3 +659,33 @@ header h1 {
     max-width: none;
   }
 }
+#center-update:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+  font-size: 12px;
+  color: var(--muted);
+}
+#center-update.available {
+  background: var(--soft);
+  color: var(--blue);
+  padding: 6px 9px;
+  border-radius: 8px;
+  font-weight: 550;
+}
+#center-update .link {
+  color: var(--blue);
+  padding: 3px 0;
+}
+#center-update .primary {
+  padding: 4px 9px;
+}
+#center-update + nav {
+  margin-top: 3px;
+}
+#detail code {
+  overflow-wrap: anywhere;
+}

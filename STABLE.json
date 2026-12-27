@@ -1,19 +1,19 @@
 {
-  "version": "0.8.3",
-  "tag": "v0.8.3",
+  "version": "0.8.4",
+  "tag": "v0.8.4",
   "date": "2026-12-27",
-  "archive": "release/alma-dsh-compat-0.8.3.zip",
-  "sha256": "5701eae965769d2a59d953494de5d1e66169c330edcee93ea43cc1b1d49b7d70",
-  "alma": "0.4.3116",
-  "acceptance": "docs/live-0.8.3.md",
+  "archive": "release/alma-dsh-compat-0.8.4.zip",
+  "sha256": "b49e662ed7691b3f5468915b239b8dbff65eb37fe30fa57749e91cda5da930f9",
+  "alma": "0.4.3121",
+  "acceptance": "docs/live-0.8.4.md",
   "evidence": [
-    "docs/v083-search.png",
-    "docs/v083-detail.png",
-    "docs/v083-command.png",
-    "docs/v083-settings.png"
+    "docs/v084-banner.png",
+    "docs/v084-update.png",
+    "docs/v084-command.png",
+    "docs/v084-settings.png"
   ],
   "automated": {
-    "tests": 90,
+    "tests": 98,
     "packages": 9,
     "simulatedRequests": 84
   }

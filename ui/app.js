@@ -1121,7 +1121,134 @@ function advancedSettings(mode) {
   return box
 }
 
+// Updates for the center itself are independent of installed npm packages.
+let centerDialog = false
+let refreshCenter = true
+function centerAction(text, fn, cls) {
+  const b = button(text, fn, cls)
+  b.disabled = !!model.centerUpdate.busy
+  return b
+}
+function centerBar() {
+  const el = $('center-update')
+  const s = model.centerUpdate
+  el.hidden = !s
+  if (!s) return
+  el.classList.toggle('available', !!(s.available || s.pending))
+  const title = s.pending
+    ? s.reloading
+      ? t('正在刷新插件…')
+      : t('已安装，重启 Alma 后生效')
+    : s.available
+      ? t('插件中心有新版')
+      : t('插件中心')
+  const current = node('span', title + ' v' + (s.pending || (s.available ? s.latest : s.current)))
+  const action =
+    s.busy === 'install'
+      ? t('正在更新…')
+      : s.busy
+        ? t('正在检查…')
+        : s.pending
+          ? t('查看详情')
+          : s.available
+            ? t('立即更新')
+            : t('检查更新')
+  const open = centerAction(
+    action,
+    async () => {
+      refreshCenter = true
+      centerDialog = true
+      centerDetails()
+      if (!s.available && !s.pending) await send('checkCenter')
+    },
+    s.available ? 'primary' : 'link',
+  )
+  el.replaceChildren(current, open)
+}
+function centerDetails() {
+  const s = model.centerUpdate
+  const content = [paragraph(t('当前版本') + '  v' + s.current)]
+  if (s.pending) {
+    content.push(
+      paragraph('v' + s.pending + ' · ' + (s.reloading ? t('正在刷新插件…') : t('已安装，重启 Alma 后生效'))),
+      paragraph(t('旧版备份')),
+      node('code', s.backup),
+    )
+  } else {
+    if (s.busy) {
+      content.push(paragraph(s.busy === 'install' ? t('正在下载并校验安装包…') : t('正在检查…')))
+    } else {
+      if (s.error) content.push(node('p', diagnostic(s.error), 'error'))
+      if (s.latest && !s.error)
+        content.push(
+          paragraph(
+            (s.available ? t('有新版') : s.latest === s.current ? t('已是最新') : t('本地版本更高')) +
+              ' · v' +
+              s.latest,
+          ),
+        )
+      if (s.last) content.push(node('small', t('上次检查') + '  ' + new Date(s.last).toLocaleString(locale)))
+      const link = node('a', t('查看发布说明'))
+      link.href =
+        'https://github.com/liningbest/alma-dsh-compat/releases/' +
+        (s.available ? 'tag/v' + s.latest : 'latest')
+      link.target = '_blank'
+      link.rel = 'noreferrer'
+      content.push(row(link))
+    }
+    const auto = node('input')
+    auto.type = 'checkbox'
+    auto.checked = s.automatic
+    auto.disabled = !!s.busy
+    auto.onchange = async () => {
+      auto.disabled = true
+      try {
+        await send('scheduleCenter', { automatic: auto.checked, confirm: true })
+      } catch (e) {
+        auto.checked = s.automatic
+        auto.disabled = false
+        report(e.message)
+      }
+    }
+    const label = node('label')
+    label.append(auto, ' ', t('每天从 GitHub 检查插件中心更新'))
+    content.push(label)
+    const actions = row()
+    if (s.available && !s.busy) {
+      content.push(paragraph(t('下载后将校验 SHA-256 并备份旧版。已安装的子插件和设置会保留。')))
+      const refresh = node('input')
+      refresh.type = 'checkbox'
+      refresh.checked = refreshCenter
+      refresh.onchange = () => (refreshCenter = refresh.checked)
+      const reload = node('label')
+      reload.append(refresh, ' ', t('更新后立即刷新 Alma 的所有插件'))
+      content.push(reload, node('small', t('刷新可能中断正在运行的工具。取消勾选可在下次重启 Alma 时生效。')))
+      actions.append(
+        centerAction(
+          t('一键更新') + ' v' + s.latest,
+          () => send('installCenter', { version: s.latest, refresh: refresh.checked, confirm: true }),
+          'primary',
+        ),
+      )
+    }
+    if (!s.busy)
+      actions.append(
+        centerAction(t('重新检查'), () => send('checkCenter')),
+        button(t('取消'), close),
+      )
+    content.push(actions)
+  }
+  show(t('插件中心更新'), ...content)
+}
+function centerChanged(s) {
+  if (!model) return
+  model.centerUpdate = s
+  centerBar()
+  if (dialog.open && centerDialog) centerDetails()
+}
+
 function render() {
+  centerBar()
   const main = $('items')
   main.replaceChildren()
   updateCount()
@@ -1380,6 +1507,7 @@ function switchDisplay(display) {
   render()
 }
 dialog.addEventListener('close', () => {
+  centerDialog = false
   if (model?.display?.locale !== locale && model) switchDisplay(model.display)
 })
 $('locale').onchange = async () => {
@@ -1408,7 +1536,8 @@ $('query').oninput = () => {
   timer = setTimeout(reset, 180)
 }
 window.alma.onMessage((m) => {
-  if (m?.display) switchDisplay(m.display)
+  if (m?.centerUpdate) centerChanged(m.centerUpdate)
+  else if (m?.display) switchDisplay(m.display)
   else if (m?.updates) showUpdates(m.updates)
   else if (m?.refresh) refresh()
   else pending.get(m?.requestId)?.(m)

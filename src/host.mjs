@@ -26,10 +26,10 @@ export async function endpoint(storage, parent = process.ppid) {
 export async function host(alma) {
   const base = await endpoint(alma.globalStoragePath)
   if (!base) throw Error('未找到 Alma 本机 API 端口，请使用手动配置')
-  async function api(path, body, method = body ? 'POST' : 'GET') {
+  async function api(path, body, method = body ? 'POST' : 'GET', timeout = 2200) {
     const res = await fetch(base + '/api/' + path, {
       redirect: 'error',
-      signal: AbortSignal.timeout(2200),
+      signal: AbortSignal.timeout(timeout),
       method,
       ...(body ? { headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {}),
     })

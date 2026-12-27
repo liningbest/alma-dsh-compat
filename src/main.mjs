@@ -50,6 +50,7 @@ export async function activate(alma) {
       html: readFileSync(join(alma.extensionPath, 'panel.html'), 'utf8'),
     })
     handles.push(panel)
+    center.self.notify = (centerUpdate) => panel.postMessage({ centerUpdate })
     center.updates.notify = (updates) => panel.postMessage({ updates })
     center.notify = () => panel.postMessage({ refresh: true })
     handles.push(

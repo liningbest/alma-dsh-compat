@@ -77,6 +77,18 @@ try {
       deliver = null
     } else {
       await p.screenshot({ path: folder + '/market.png' })
+      // The URL acceptance suite also reopens offline. The published baseline
+      // predates the center updater, so keep historical ZIP tests usable.
+      if ((await list()).centerUpdate) {
+        await p.locator('#center-update button').click()
+        await p.locator('dialog .error').filter({ hasText: '无法检查插件中心版本' }).waitFor()
+        const schedule = p.locator('dialog input[type=checkbox]')
+        assert(await schedule.isChecked())
+        await schedule.uncheck()
+        await p.waitForFunction(() => !document.querySelector('dialog input')?.disabled)
+        assert.equal((await list()).centerUpdate.automatic, false)
+        await p.locator('#close').click()
+      }
       for (const purpose of ['设计', '产品']) {
         await p.locator('#purpose').selectOption(purpose)
         await p.locator('article .purpose').first().filter({ hasText: purpose }).waitFor()

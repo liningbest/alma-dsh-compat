@@ -14,7 +14,7 @@ DSH Plugin Center manages DeepSeek Harness (DSH) plugins in Alma Desktop. It sup
 https://github.com/liningbest/alma-dsh-compat
 ```
 
-**Local installation** — Download the [v0.8.3 plugin ZIP](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.3/alma-dsh-compat-0.8.3.zip) and [SHA-256 checksum](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.3/alma-dsh-compat-0.8.3.zip.sha256). Verify and extract the ZIP. In **Settings → Plugins → + Install → Local**, select the folder directly containing `manifest.json`. URL installation retrieves the current `main` branch. Release ZIPs provide fixed versions.
+**Local installation** — Download the [v0.8.4 plugin ZIP](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.4/alma-dsh-compat-0.8.4.zip) and [SHA-256 checksum](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.4/alma-dsh-compat-0.8.4.zip.sha256). Verify and extract the ZIP. In **Settings → Plugins → + Install → Local**, select the folder directly containing `manifest.json`. URL installation retrieves the current `main` branch. Release ZIPs provide fixed versions.
 
 **Panel access** — Run **Open DSH Plugin Center** from the command palette. Alma’s **Settings → Plugins** manages the center itself. The center’s sidebar manages individual DSH packages.
 
@@ -22,7 +22,7 @@ Click the stacked layers icon below the message box to browse plugins beside the
 
 ![Alma chat with the DSH Plugin Center open on the right](docs/v083-search.png)
 
-[Plugin details](docs/v083-detail.png) · [Command palette](docs/v083-command.png) · [Settings and version](docs/v083-settings.png)
+[Plugin details](docs/v083-detail.png) · [Command palette](docs/v084-command.png) · [Settings and version](docs/v084-settings.png) · [Update confirmation](docs/v084-update.png)
 
 | Marketplace | Installed | Runtime |
 | :---: | :---: | :---: |
@@ -74,7 +74,7 @@ The bundled [Awesome DSH Plugin](https://github.com/awesome-dsh-plugin/awesome-d
 - **Language** — The panel defaults to **Follow Alma**. Manual choices of **简体中文** or **English** persist across restarts. Third-party content without a translation retains its original language.
 - **Skills** — The **Skills** tab includes managed skill descriptions and a bilingual reference for 52 built-in Alma skills. Editing a Chinese summary leaves the skill body and Alma’s built-in files unchanged.
 - **Package updates** — Once a package is installed, **Installed → Auto-check** offers Off, Daily and Weekly. The default is Off. **Check all updates** queries installed npm packages on demand. Each update requires confirmation. Other sources may require manual re-import.
-- **Center updates** — Versions are available on [GitHub Releases](https://github.com/liningbest/alma-dsh-compat/releases). Submitting an existing URL may return the installed version. Back up the program directory, global storage and edited skills. Disable the center, replace the program files in the same directory, refresh, re-enable and verify the version.
+- **Center updates** — Use **Check for updates** below the panel title to check GitHub Releases. Daily checks are on by default and can be switched off. Confirm before installing. Uncheck immediate reload to defer activation until the next Alma restart. Versions through v0.8.3 require a first manual upgrade from [GitHub Releases](https://github.com/liningbest/alma-dsh-compat/releases). Submitting an existing URL may return the installed version. Back up the program directory, global storage and edited skills. Disable the center, replace the program files in the same directory, refresh, re-enable and verify the version.
 
 ## Permissions and removal
 
@@ -84,8 +84,8 @@ Before moving or removing the center, stop the dedicated agent, disable first-tu
 
 ## Platform support and technical references
 
-This independent community plugin runs without modifying Alma. The manifest requires Alma 0.4.2985 or later. Testing covered Alma 0.4.3116 on Apple Silicon macOS. Other platforms remain unverified.
+This independent community plugin runs without modifying Alma. The manifest requires Alma 0.4.2985 or later. Testing covered Alma 0.4.3121 on Apple Silicon macOS. Other platforms remain unverified.
 
-[Release checks](STABLE.json) · [Test report in Chinese](docs/live-0.8.3.md) · [Build and verification](DEVELOPMENT.md) · [Source](src/) · [Third-party notices](NOTICE.txt)
+[Release checks](STABLE.json) · [Test report in Chinese](docs/live-0.8.4.md) · [Build and verification](DEVELOPMENT.md) · [Source](src/) · [Third-party notices](NOTICE.txt)
 
 Issue reports should include the operating system, Alma and center versions, package name and version, chat type, and reproduction steps. Remove credentials, personal paths and chat content before submitting.

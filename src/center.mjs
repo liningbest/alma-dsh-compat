@@ -1,3 +1,4 @@
+import { CenterUpdates } from './center-updates.mjs'
 import { modes, resolveLocale } from './locale.mjs'
 import { UpdateChecks, versionState } from './updates.mjs'
 import { bundled } from './zh.mjs'
@@ -36,6 +37,7 @@ export class Center {
     this.catalog = new Catalog(alma.extensionPath)
     this.installed = new Map()
     this.updates = new UpdateChecks(this)
+    this.self = new CenterUpdates(this)
     this.live = new Map()
     this.links = new Map()
     this.observed = new Map()
@@ -142,6 +144,7 @@ export class Center {
     if (records.some((r) => r.mode === 'agent')) await this.syncAgent()
     await publish(this)
     await this.updates.start()
+    await this.self.start()
   }
   async setBridge(on) {
     await atomic(join(this.root, 'codex.enabled'), on ? '1' : '0')
@@ -400,6 +403,7 @@ export class Center {
     return {
       installed,
       updates: this.updates.state(),
+      centerUpdate: this.self.state(),
       language: this.language,
       display: this.display,
       resumeMemory: !!this.memory.base,
@@ -446,6 +450,11 @@ export class Center {
     return this.enqueue(async () => {
       if (this.closing) throw Error('插件中心已关闭')
       switch (m.action) {
+        case 'checkCenter':
+        case 'installCenter':
+          return this.self.run(m)
+        case 'scheduleCenter':
+          return this.self.configure(m)
         case 'checkAll':
           this.updates.run()
           return this.updates.state()
@@ -570,6 +579,7 @@ export class Center {
   close() {
     this.closing = true
     this.updates.close()
+    this.self.close()
     return this.enqueue(async () => {
       await this.stopBridge?.()
       clearTimeout(this.catalog.timer)

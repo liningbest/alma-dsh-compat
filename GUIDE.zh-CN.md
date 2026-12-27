@@ -2,14 +2,14 @@
 
 本手册说明插件安装、会话授权、运行环境、状态恢复及卸载时的配置变更。全新安装时，第三方 DSH 插件列表为空。已有配置中的安装记录和启用状态会在启动时读取。
 
-[返回中文首页](README.md) · [English guide](README.en.md) · [v0.8.3 验收记录](docs/live-0.8.3.md) · [版本与校验值](STABLE.json)
+[返回中文首页](README.md) · [English guide](README.en.md) · [v0.8.4 验收记录](docs/live-0.8.4.md) · [版本与校验值](STABLE.json)
 
 ## 安装与访问
 
 | 操作 | 路径与说明 |
 | --- | --- |
 | URL 安装 | Alma「设置 → Plugins → ＋ 安装 → URL」填写 `https://github.com/liningbest/alma-dsh-compat`，确认安装并核对权限。 |
-| 本地安装 | 解压 [v0.8.3 安装包](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.3/alma-dsh-compat-0.8.3.zip)，在「安装 → 本地」选择包含 `manifest.json` 的插件目录。 |
+| 本地安装 | 解压 [v0.8.4 安装包](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.4/alma-dsh-compat-0.8.4.zip)，在「安装 → 本地」选择包含 `manifest.json` 的插件目录。 |
 | 打开面板 | 启用中心后，使用会话工具栏的三层叠片图标或命令面板中的「打开 DSH 插件中心」。 |
 | 选择子插件 | 通过「插件市场 → 所选插件 → 安装」或「＋ 本地导入 → 检查插件」查看来源、版本与兼容模式。确认信任后选择「仅安装」或「安装并启用」。前者保留停用状态。 |
 
@@ -28,7 +28,22 @@
 - 「已安装 → 使用指南」列出工具、参数、技能和兼容限制。选择「在本会话使用」并确认后，插件中心将所选项加入当前会话，保留已有选择与共享授权。如果清单此后未变，可通过「撤销上次添加」恢复原选择。未识别当前会话时，在会话中打开面板并选择「重新检测」。
 - 在「技能」中查看中心托管技能的中文摘要、原始说明和示例，也可编辑摘要或「恢复原文」。中文说明采用离线词典和规则，技能正文保持原样。Alma 的 52 个内置技能可在这里用中文检索，原生选择器保留原名和原说明。
 
-### 定期检查更新
+### 插件中心本体更新
+
+在会话内打开 DSH 插件中心，在标题下方点「检查更新」。中心直接查询本项目的 [GitHub 正式版](https://github.com/liningbest/alma-dsh-compat/releases/latest)。本地安装和 URL 安装均可使用。v0.8.3 及更早的发行包没有此入口，第一次需按[手动升级说明](README.md#语言与更新)升级。
+
+- 默认每天检查一次。首次启动或超过 24 小时未检查时，启用约 20 秒后检查。同一新版只提醒一次。取消「每天从 GitHub 检查插件中心更新」可关闭自动查询，保留手动检查。检查只请求公开发布信息，不上传会话内容和已安装列表。设置保存在中心存储的 `center-v1/center-updates.json`。
+- 发现新版时，点「立即更新」核对版本和发布说明，再点「一键更新」。中心会下载 ZIP 和校验文件，与 GitHub 附件摘要比对（API 限流时使用正式版标签对应的 `STABLE.json` 摘要），并检查文件、插件 ID、版本和权限。遇到新增权限、宿主版本要求变更或非标准目录时，请先备份并手动核对。
+- 默认刷新 Alma 的所有插件，可能中断正在使用的工具。有任务在运行时建议稍后再升级。也可以取消立即刷新，更新文件后在下次重启 Alma 时生效。升级会保留子插件和配置，不迁移运行中的会话进程。
+- 旧程序目录保存在 Alma 插件目录内的隐藏文件夹 `.dsh-update-*/previous`。替换失败或立即刷新后确认新版启动报错时，会尝试恢复旧版。若宿主超时或重启后无法打开中心，退出 Alma，先备份当前目录，再将对应的 `previous` 恢复到原来的 `alma-dsh-compat` 位置。核对新版正常后可自行清理不再需要的旧程序备份。
+
+下图演示候选版升级到正式版时的操作。只有点「一键更新」才会下载安装包。
+
+| 发现新版 | 确认版本和刷新方式 |
+| --- | --- |
+| ![插件中心顶部的新版提示](docs/v084-banner.png) | ![从候选版更新到正式版](docs/v084-update.png) |
+
+### 子插件定期检查更新
 
 ![定期检查设置](docs/v080-daily.png)
 
@@ -216,7 +231,7 @@ npm ci
 npm test
 npm run test:market
 npm run package
-ALMA_DSH_ZIP=release/alma-dsh-compat-0.8.3.zip python3 test/accept.py
+ALMA_DSH_ZIP=release/alma-dsh-compat-0.8.4.zip python3 test/accept.py
 ```
 
 `npm run accept` 使用刚构建的目录。端到端脚本需要 macOS、/Applications/Alma.app、npm 全局布局的 dsh、Chrome、Python 3、curl 及 sandbox-exec。可通过 CHROME 指定 Chrome 的可执行文件。脚本校验真实包，在临时目录运行单独的服务端，使用回环模拟模型。首行是测试目录，原始日志可能含宿主提示词，不要对外分享。脚本不向真实模型发请求。

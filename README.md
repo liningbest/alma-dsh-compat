@@ -14,7 +14,7 @@ DSH 插件中心用于在 Alma Desktop 中检索、安装和管理 DeepSeek Harn
 https://github.com/liningbest/alma-dsh-compat
 ```
 
-**本地安装**　下载 [v0.8.3 安装包](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.3/alma-dsh-compat-0.8.3.zip) 和 [SHA-256 校验文件](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.3/alma-dsh-compat-0.8.3.zip.sha256)。校验、解压后，在「设置 → Plugins → ＋ 安装 → 本地」选择直接包含 `manifest.json` 的文件夹。URL 安装获取当前 `main` 分支，固定版本使用对应的安装包。
+**本地安装**　下载 [v0.8.4 安装包](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.4/alma-dsh-compat-0.8.4.zip) 和 [SHA-256 校验文件](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.4/alma-dsh-compat-0.8.4.zip.sha256)。校验、解压后，在「设置 → Plugins → ＋ 安装 → 本地」选择直接包含 `manifest.json` 的文件夹。URL 安装获取当前 `main` 分支，固定版本使用对应的安装包。
 
 **面板入口**　Alma 会话工具栏 → 三层叠片图标，或命令面板 →「打开 DSH 插件中心」。Alma 的「设置 → Plugins」管理插件中心本身，第三方 DSH 插件在中心面板内管理。
 
@@ -22,7 +22,7 @@ https://github.com/liningbest/alma-dsh-compat
 
 ![Alma 会话和 DSH 插件中心并排显示](docs/v083-search.png)
 
-[查看插件详情](docs/v083-detail.png) · [命令面板入口](docs/v083-command.png) · [设置与版本号](docs/v083-settings.png)
+[查看插件详情](docs/v083-detail.png) · [命令面板入口](docs/v084-command.png) · [设置与版本号](docs/v084-settings.png) · [更新确认界面](docs/v084-update.png)
 
 | 插件市场 | 已安装 | 运行环境 |
 | :---: | :---: | :---: |
@@ -70,7 +70,7 @@ https://github.com/liningbest/alma-dsh-compat
 - **界面语言**　面板顶部提供「跟随 Alma」「简体中文」和「English」。默认跟随 Alma，手动选择在重启后保留。上游内容缺少译文时显示原文。
 - **技能说明**　「技能」提供托管技能说明和 52 项 Alma 内置技能的双语速查。修改托管技能的中文摘要不会改动技能正文或 Alma 内置文件。
 - **子插件更新**　安装子插件后，「已安装 → 自动检查」可选择关闭、每天或每周，默认关闭。「检查全部更新」可手动查询已安装的 npm 包。更新需逐项确认。其他来源需按原安装方式更新。
-- **插件中心升级**　通过 [GitHub Releases](https://github.com/liningbest/alma-dsh-compat/releases) 获取版本。重复提交仓库地址可能返回已安装的版本。升级前备份程序目录、全局存储与自定义技能。停用中心，在原目录替换程序文件后刷新、启用并核对版本。
+- **插件中心升级**　如果标题下方有「检查更新」，可在[插件中心内检查和升级](GUIDE.zh-CN.md#插件中心本体更新)。首次从 v0.8.3 或更早版本升级时，通过 [GitHub Releases](https://github.com/liningbest/alma-dsh-compat/releases) 获取版本。重复提交仓库地址可能返回已安装的版本。升级前备份程序目录、全局存储与自定义技能。停用中心，在原目录替换程序文件后刷新、启用并核对版本。
 
 ## 权限与移除
 
@@ -80,8 +80,8 @@ https://github.com/liningbest/alma-dsh-compat
 
 ## 版本与技术资料
 
-独立社区插件，无需修改 Alma 本体。清单要求 Alma 0.4.2985 或更高版本。v0.8.3 已在 Apple Silicon Mac、Alma 0.4.3116 上验收，其他平台尚未验证。
+独立社区插件，无需修改 Alma 本体。清单要求 Alma 0.4.2985 或更高版本。v0.8.4 已在 Apple Silicon Mac、Alma 0.4.3121 上验收，其他平台尚未验证。
 
-[验收报告](docs/live-0.8.3.md) · [版本与校验值](STABLE.json) · [构建与复测](DEVELOPMENT.md) · [源代码](src/) · [第三方声明](NOTICE.txt)
+[验收报告](docs/live-0.8.4.md) · [版本与校验值](STABLE.json) · [构建与复测](DEVELOPMENT.md) · [源代码](src/) · [第三方声明](NOTICE.txt)
 
 提交问题时请注明操作系统、Alma 与插件中心版本、插件包名及版本、会话类型和复现步骤，并移除凭据、个人路径及会话内容。

@@ -4,14 +4,14 @@
 
 ## Get the source · 获取源码
 
-Alma installs the default branch's archive. The root contains the shipped runtime. Git archive rules exclude development files from the installation. For source, **clone the repository** or use the explicit `alma-dsh-compat-0.8.3-source.zip` asset in Releases. The auto-generated GitHub archives may contain only the installable files.
+Alma installs the default branch's archive. The root contains the shipped runtime. Git archive rules exclude development files from the installation. For source, **clone the repository** or use the explicit `alma-dsh-compat-0.8.4-source.zip` asset in Releases. The auto-generated GitHub archives may contain only the installable files.
 
 根目录的构建产物供 Alma 直接下载。开发时请克隆仓库或下载 Release 中带 `-source.zip` 后缀的完整源码包。请在 `src/`、`ui/` 和 `scripts/` 修改源文件，避免直接编辑根目录构建产物。
 
 ```sh
 git clone https://github.com/liningbest/alma-dsh-compat.git
 cd alma-dsh-compat
-git checkout v0.8.3
+git checkout v0.8.4
 npm ci
 npm test
 ```
@@ -39,11 +39,11 @@ mkdir -p release
   cd release
   for suffix in zip zip.sha256
   do
-    curl -fLO "https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.3/alma-dsh-compat-0.8.3.${suffix}"
+    curl -fLO "https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.4/alma-dsh-compat-0.8.4.${suffix}"
   done
-  shasum -a 256 -c alma-dsh-compat-0.8.3.zip.sha256
+  shasum -a 256 -c alma-dsh-compat-0.8.4.zip.sha256
 )
-ALMA_DSH_VERIFY_GITHUB=1 ALMA_DSH_ZIP=release/alma-dsh-compat-0.8.3.zip python3 test/accept.py
+ALMA_DSH_VERIFY_GITHUB=1 ALMA_DSH_ZIP=release/alma-dsh-compat-0.8.4.zip python3 test/accept.py
 ```
 
 ## Codex ACP 测试会话
