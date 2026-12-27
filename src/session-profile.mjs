@@ -27,7 +27,7 @@ export async function requestBridge(pointer, payload) {
 async function request(pointer, threadId, method) {
   const result = await requestBridge(pointer, { method, threadId })
   if (!Array.isArray(result.bundles)) throw Error('DSH 插件中心未就绪，请重新连接')
-  return method === 'profile' && Array.isArray(result.slots) ? result : result.bundles
+  return method === 'codexSelection' || Array.isArray(result.slots) ? result : result.bundles
 }
 // Adapt only the verified upstream build, inside the disposable profile.
 // Different builds and other plugins keep their original symlink.

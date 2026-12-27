@@ -14,9 +14,15 @@ DSH Plugin Center manages DeepSeek Harness (DSH) plugins in Alma Desktop. It sup
 https://github.com/liningbest/alma-dsh-compat
 ```
 
-**Local installation** — Download the [v0.8.2 plugin ZIP](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.2/alma-dsh-compat-0.8.2.zip) and [SHA-256 checksum](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.2/alma-dsh-compat-0.8.2.zip.sha256). Verify and extract the ZIP. In **Settings → Plugins → + Install → Local**, select the folder directly containing `manifest.json`. URL installation retrieves the current `main` branch. Release ZIPs provide fixed versions.
+**Local installation** — Download the [v0.8.3 plugin ZIP](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.3/alma-dsh-compat-0.8.3.zip) and [SHA-256 checksum](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.3/alma-dsh-compat-0.8.3.zip.sha256). Verify and extract the ZIP. In **Settings → Plugins → + Install → Local**, select the folder directly containing `manifest.json`. URL installation retrieves the current `main` branch. Release ZIPs provide fixed versions.
 
-**Panel access** — Select the stacked layers icon in the chat toolbar or run **Open DSH Plugin Center** from the command palette. Alma’s **Settings → Plugins** manages the center itself. The center’s sidebar manages individual DSH packages.
+**Panel access** — Run **Open DSH Plugin Center** from the command palette. Alma’s **Settings → Plugins** manages the center itself. The center’s sidebar manages individual DSH packages.
+
+Click the stacked layers icon below the message box to browse plugins beside the conversation. The sample chat below shows a search for table tools in the Chinese interface.
+
+![Alma chat with the DSH Plugin Center open on the right](docs/v083-search.png)
+
+[Plugin details](docs/v083-detail.png) · [Command palette](docs/v083-command.png) · [Settings and version](docs/v083-settings.png)
 
 | Marketplace | Installed | Runtime |
 | :---: | :---: | :---: |
@@ -78,8 +84,8 @@ Before moving or removing the center, stop the dedicated agent, disable first-tu
 
 ## Platform support and technical references
 
-This independent community plugin runs without modifying Alma. The manifest requires Alma 0.4.2985 or later. Testing covered Alma 0.4.3089 on Apple Silicon macOS. Other platforms remain unverified.
+This independent community plugin runs without modifying Alma. The manifest requires Alma 0.4.2985 or later. Testing covered Alma 0.4.3116 on Apple Silicon macOS. Other platforms remain unverified.
 
-[Release checks](STABLE.json) · [Test report in Chinese](docs/live-0.8.2.md) · [Build and verification](DEVELOPMENT.md) · [Source](src/) · [Third-party notices](NOTICE.txt)
+[Release checks](STABLE.json) · [Test report in Chinese](docs/live-0.8.3.md) · [Build and verification](DEVELOPMENT.md) · [Source](src/) · [Third-party notices](NOTICE.txt)
 
 Issue reports should include the operating system, Alma and center versions, package name and version, chat type, and reproduction steps. Remove credentials, personal paths and chat content before submitting.

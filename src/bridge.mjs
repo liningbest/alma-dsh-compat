@@ -48,7 +48,7 @@ export async function dispatch(center, { method, params, route, threadId }, sign
     return { allowed }
   }
   if (method === 'codexSelection' && provider === codexId && policy?.ready && policy === center.selection) {
-    return { bundles: [...tools.keys()].sort() }
+    return { bundles: [...tools.keys()].sort(), ...(privacy.ephemeral && { ephemeral: true }) }
   }
   const observe = (name) => {
     if (!provider) return

@@ -263,3 +263,28 @@ test('preflight uses live selection and provider grants without executing or byp
   assert.deepEqual(await check(), { allowed: false })
   assert.equal(calls(), 0)
 })
+
+test('Codex test opt-in requires incognito and the exact current Alma ID', async (t) => {
+  const { data, toggle, run } = await fixture(t)
+  await toggle(true)
+  const read = () => run('a', undefined, 'codexSelection')
+  const normal = { bundles: ['convert'] }
+  data.a.title = 'Alma workspace and preview guidelines'
+  data.a.metadata = { almaDshCodexTest: 'ephemeral:a' }
+  for (const flag of [undefined, false, 'true']) {
+    data.a.isIncognito = flag
+    assert.deepEqual(await read(), normal)
+  }
+  data.a.isIncognito = true
+  for (const tag of [undefined, true, 'ephemeral:b', 'ephemeral:a ']) {
+    data.a.metadata.almaDshCodexTest = tag
+    assert.deepEqual(await read(), normal)
+  }
+  data.a.metadata.almaDshCodexTest = 'ephemeral:a'
+  assert.deepEqual(await read(), { ...normal, ephemeral: true })
+  assert.equal((await run('a')).content[0].text, '1')
+  data.a.tools = []
+  assert.deepEqual(await read(), { bundles: [], ephemeral: true })
+  data.a.model = 'other:1'
+  assert.deepEqual(await read(), { bundles: [] })
+})

@@ -4,14 +4,14 @@
 
 ## Get the source · 获取源码
 
-Alma installs the default branch's archive. The root contains the shipped runtime. Git archive rules exclude development files from the installation. For source, **clone the repository** or use the explicit `alma-dsh-compat-0.8.2-source.zip` asset in Releases. The auto-generated GitHub archives may contain only the installable files.
+Alma installs the default branch's archive. The root contains the shipped runtime. Git archive rules exclude development files from the installation. For source, **clone the repository** or use the explicit `alma-dsh-compat-0.8.3-source.zip` asset in Releases. The auto-generated GitHub archives may contain only the installable files.
 
 根目录的构建产物供 Alma 直接下载。开发时请克隆仓库或下载 Release 中带 `-source.zip` 后缀的完整源码包。请在 `src/`、`ui/` 和 `scripts/` 修改源文件，避免直接编辑根目录构建产物。
 
 ```sh
 git clone https://github.com/liningbest/alma-dsh-compat.git
 cd alma-dsh-compat
-git checkout v0.8.2
+git checkout v0.8.3
 npm ci
 npm test
 ```
@@ -39,12 +39,26 @@ mkdir -p release
   cd release
   for suffix in zip zip.sha256
   do
-    curl -fLO "https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.2/alma-dsh-compat-0.8.2.${suffix}"
+    curl -fLO "https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.3/alma-dsh-compat-0.8.3.${suffix}"
   done
-  shasum -a 256 -c alma-dsh-compat-0.8.2.zip.sha256
+  shasum -a 256 -c alma-dsh-compat-0.8.3.zip.sha256
 )
-ALMA_DSH_VERIFY_GITHUB=1 ALMA_DSH_ZIP=release/alma-dsh-compat-0.8.2.zip python3 test/accept.py
+ALMA_DSH_VERIFY_GITHUB=1 ALMA_DSH_ZIP=release/alma-dsh-compat-0.8.3.zip python3 test/accept.py
 ```
+
+## Codex ACP 测试会话
+
+在日常 Alma 上跑工具调用、多轮对话和勾选回归时，使用开发脚本创建专用会话。已验证的适配器为 `@agentclientprotocol/codex-acp` 2.18.0。先启用插件的 Codex 原生选择联动。下面的命令只创建会话并输出 ID，不发送消息。
+
+```sh
+node scripts/codex-test-thread.mjs 23001 codex-acp:gpt-6.2-sol '换算回归'
+```
+
+脚本只操作刚创建的 Alma 会话，写入隐身状态和绑定当前 ID 的 `metadata.almaDshCodexTest` 标记，通过插件本机连接核对后才返回 ID。测试程序可直接导入 `createCodexTestThread(port, model, title)`。失败时不要回退到普通会话。旧脚本直接创建隐身会话仍会产生 Codex 历史。
+
+转接器只对符合条件的 `session/new` 请求设置 `_meta.codex.ephemeral`。同一进程内可以继续多轮对话。普通聊天、未标记的隐身会话、后台检查和其他提供方保持原行为。Alma 自己的测试记录仍需由测试脚本收尾处理。
+
+需要跨进程恢复、验证持久化、绕过转接器或测试未知版本时，启动独立的 Alma 测试实例，给它和 Codex 子进程指定同一个可写的临时 `CODEX_HOME`，用本地模拟模型或独立测试登录。普通对照组应在隔离目录内留下记录，临时组应为零。测试完成后只清理自己创建的临时目录。
 
 ## Release files · 发布文件
 

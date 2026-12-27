@@ -14,9 +14,15 @@ DSH 插件中心用于在 Alma Desktop 中检索、安装和管理 DeepSeek Harn
 https://github.com/liningbest/alma-dsh-compat
 ```
 
-**本地安装**　下载 [v0.8.2 安装包](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.2/alma-dsh-compat-0.8.2.zip) 和 [SHA-256 校验文件](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.2/alma-dsh-compat-0.8.2.zip.sha256)。校验、解压后，在「设置 → Plugins → ＋ 安装 → 本地」选择直接包含 `manifest.json` 的文件夹。URL 安装获取当前 `main` 分支，固定版本使用对应的安装包。
+**本地安装**　下载 [v0.8.3 安装包](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.3/alma-dsh-compat-0.8.3.zip) 和 [SHA-256 校验文件](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.3/alma-dsh-compat-0.8.3.zip.sha256)。校验、解压后，在「设置 → Plugins → ＋ 安装 → 本地」选择直接包含 `manifest.json` 的文件夹。URL 安装获取当前 `main` 分支，固定版本使用对应的安装包。
 
 **面板入口**　Alma 会话工具栏 → 三层叠片图标，或命令面板 →「打开 DSH 插件中心」。Alma 的「设置 → Plugins」管理插件中心本身，第三方 DSH 插件在中心面板内管理。
+
+在会话输入框下方点击三层叠片图标，即可边聊边查插件。下图是示例对话，右侧正在搜索表格工具。
+
+![Alma 会话和 DSH 插件中心并排显示](docs/v083-search.png)
+
+[查看插件详情](docs/v083-detail.png) · [命令面板入口](docs/v083-command.png) · [设置与版本号](docs/v083-settings.png)
 
 | 插件市场 | 已安装 | 运行环境 |
 | :---: | :---: | :---: |
@@ -74,8 +80,8 @@ https://github.com/liningbest/alma-dsh-compat
 
 ## 版本与技术资料
 
-独立社区插件，无需修改 Alma 本体。清单要求 Alma 0.4.2985 或更高版本。v0.8.2 已在 Apple Silicon Mac、Alma 0.4.3089 上验收，其他平台尚未验证。
+独立社区插件，无需修改 Alma 本体。清单要求 Alma 0.4.2985 或更高版本。v0.8.3 已在 Apple Silicon Mac、Alma 0.4.3116 上验收，其他平台尚未验证。
 
-[验收报告](docs/live-0.8.2.md) · [版本与校验值](STABLE.json) · [构建与复测](DEVELOPMENT.md) · [源代码](src/) · [第三方声明](NOTICE.txt)
+[验收报告](docs/live-0.8.3.md) · [版本与校验值](STABLE.json) · [构建与复测](DEVELOPMENT.md) · [源代码](src/) · [第三方声明](NOTICE.txt)
 
 提交问题时请注明操作系统、Alma 与插件中心版本、插件包名及版本、会话类型和复现步骤，并移除凭据、个人路径及会话内容。

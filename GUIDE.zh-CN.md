@@ -2,14 +2,14 @@
 
 本手册说明插件安装、会话授权、运行环境、状态恢复及卸载时的配置变更。全新安装时，第三方 DSH 插件列表为空。已有配置中的安装记录和启用状态会在启动时读取。
 
-[返回中文首页](README.md) · [English guide](README.en.md) · [v0.8.2 验收记录](docs/live-0.8.2.md) · [版本与校验值](STABLE.json)
+[返回中文首页](README.md) · [English guide](README.en.md) · [v0.8.3 验收记录](docs/live-0.8.3.md) · [版本与校验值](STABLE.json)
 
 ## 安装与访问
 
 | 操作 | 路径与说明 |
 | --- | --- |
 | URL 安装 | Alma「设置 → Plugins → ＋ 安装 → URL」填写 `https://github.com/liningbest/alma-dsh-compat`，确认安装并核对权限。 |
-| 本地安装 | 解压 [v0.8.2 安装包](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.2/alma-dsh-compat-0.8.2.zip)，在「安装 → 本地」选择包含 `manifest.json` 的插件目录。 |
+| 本地安装 | 解压 [v0.8.3 安装包](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.3/alma-dsh-compat-0.8.3.zip)，在「安装 → 本地」选择包含 `manifest.json` 的插件目录。 |
 | 打开面板 | 启用中心后，使用会话工具栏的三层叠片图标或命令面板中的「打开 DSH 插件中心」。 |
 | 选择子插件 | 通过「插件市场 → 所选插件 → 安装」或「＋ 本地导入 → 检查插件」查看来源、版本与兼容模式。确认信任后选择「仅安装」或「安装并启用」。前者保留停用状态。 |
 
@@ -216,7 +216,7 @@ npm ci
 npm test
 npm run test:market
 npm run package
-ALMA_DSH_ZIP=release/alma-dsh-compat-0.8.2.zip python3 test/accept.py
+ALMA_DSH_ZIP=release/alma-dsh-compat-0.8.3.zip python3 test/accept.py
 ```
 
 `npm run accept` 使用刚构建的目录。端到端脚本需要 macOS、/Applications/Alma.app、npm 全局布局的 dsh、Chrome、Python 3、curl 及 sandbox-exec。可通过 CHROME 指定 Chrome 的可执行文件。脚本校验真实包，在临时目录运行单独的服务端，使用回环模拟模型。首行是测试目录，原始日志可能含宿主提示词，不要对外分享。脚本不向真实模型发请求。

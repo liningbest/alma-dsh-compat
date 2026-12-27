@@ -10,7 +10,14 @@ import { toolDelta } from '../src/selection-notice.mjs'
 import { inject, codexLaunch } from '../src/acp.mjs'
 import { withoutMarkers } from '../src/sdk-tools.mjs'
 
-async function setup(t, codex, servers = [{ name: 'existing', command: '/bin/other' }], live = false, sync) {
+async function setup(
+  t,
+  codex,
+  servers = [{ name: 'existing', command: '/bin/other' }],
+  live = false,
+  sync,
+  initial,
+) {
   const root = await fs.mkdtemp(join(tmpdir(), 'acp-refresh-'))
   const file = join(root, 'agent')
   const trace = join(root, 'trace')
@@ -41,7 +48,7 @@ rl.on('line',line=>{
     output = new PassThrough()
   const lines = createInterface({ input: output })[Symbol.asyncIterator]()
   const state = {
-    value: live ? { bundles: [], slots: ['a', 'unsupported'] } : [],
+    value: initial ?? (live ? { bundles: [], slots: ['a', 'unsupported'] } : []),
     policy() {
       return state.value
     },
@@ -356,4 +363,42 @@ test('Codex notices preserve user text, attachments and slash commands and rejec
   m.params.prompt[1].text = '/help'
   const slash = JSON.stringify(m)
   assert.equal(codexTurn(slash, m, []), slash)
+})
+
+test('only marked Codex opens are ephemeral, preserving metadata and tool refresh', async (t) => {
+  const sync = { track() {}, async refresh() {} }
+  const { log, send, receive, state, prompt } = await setup(t, true, [], false, sync, {
+    bundles: [],
+    ephemeral: true,
+  })
+  assert.equal((await log())[1].params._meta.codex.ephemeral, true)
+  const meta = { extra: 'keep', codex: { extra: 1 } }
+  send('session/new', { _meta: meta })
+  await receive()
+  state.value = { bundles: ['convert'], ephemeral: true }
+  assert.ok((await prompt()).result)
+  for (const method of ['session/resume', 'session/load', 'session/fork']) {
+    send(method, { sessionId: 's', _meta: meta })
+    await receive()
+  }
+  send('session/new', { _meta: { codex: 'invalid' } })
+  assert.equal((await receive()).error.code, -32602)
+  const records = await log()
+  assert.equal(records.length, 8)
+  assert.deepEqual(records[3].params._meta, { extra: 'keep', codex: { extra: 1, ephemeral: true } })
+  assert.match(records[4].params.prompt.at(-1).text, /convert/)
+  for (const row of records.slice(5)) assert.deepEqual(row.params._meta, meta)
+})
+
+test('ordinary Codex keeps metadata and refuses a late test opt-in before sending', async (t) => {
+  const { log, send, receive, state, prompt } = await setup(t, true, [], false, undefined, { bundles: [] })
+  assert.equal((await log())[1].params._meta, undefined)
+  const meta = { extra: 'keep', codex: { ephemeral: false } }
+  send('session/new', { _meta: meta })
+  await receive()
+  assert.deepEqual((await log()).at(-1).params._meta, meta)
+  assert.ok((await prompt()).result)
+  state.value = { bundles: [], ephemeral: true }
+  assert.ok((await prompt()).error)
+  assert.equal((await log()).filter((row) => row.method === 'session/prompt').length, 1)
 })

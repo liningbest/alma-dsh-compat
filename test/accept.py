@@ -24,7 +24,7 @@ alma = Path("/Applications/Alma.app/Contents/Resources/alma-server")
 dsh = Path(shutil.which("dsh")).resolve()
 node = next(p / "bin/node" for p in dsh.parents if (p / "bin/node").is_file())
 root = dsh.parent.parent
-for folder in ["home", "data", "work", "plugins", "bin"]:
+for folder in ["home", "home/.codex", "data", "work", "plugins", "bin"]:
     (t / folder).mkdir()
 from_url = os.environ.get("ALMA_DSH_VERIFY_GITHUB") == "1"
 install_url = "https://github.com/liningbest/alma-dsh-compat"
@@ -105,6 +105,7 @@ def start(tag, agent=False):
         policy += f'(allow file-read-data (subpath "{root}") (literal "{node}"))\n'
     env = dict(
         HOME=str(t / "home"),
+        CODEX_HOME=str(t / "home/.codex"),
         TMPDIR=str(t) + "/",
         USER="localqa",
         ALMA_AUTO_UPDATE="0",

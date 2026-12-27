@@ -82,7 +82,16 @@ export async function selectionFor(c, id, provider, api, privacy) {
   let tools = t.tools
   const settings = !t.model || tools == null ? (await api('settings')).chat : null
   if ((t.model || settings?.defaultModel || '').split(':')[0] !== provider) return []
-  if (privacy) privacy.persistent = t.isIncognito === false
+  if (privacy) {
+    privacy.persistent = t.isIncognito === false
+    // A copied conversation, a title or incognito alone must never opt in.
+    if (
+      provider === 'codex-acp' &&
+      t.isIncognito === true &&
+      t.metadata?.almaDshCodexTest === 'ephemeral:' + id
+    )
+      privacy.ephemeral = true
+  }
   if (tools == null) tools = settings?.defaultToolSelection === 'none' ? [] : '__auto__'
   if (Array.isArray(tools) && tools.length === 1 && tools[0] === statusKey && c.stagedAuto?.has(id))
     tools = '__auto__'

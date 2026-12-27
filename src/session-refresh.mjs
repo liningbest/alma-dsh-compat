@@ -69,7 +69,16 @@ export async function managedSession({
   // bridge can opt into the private control channel and advertise live slots.
   const portable = (plan) => !codex && Array.isArray(plan.slots)
   const fixed = (plan) => (portable(plan) ? plan.bundles.filter((b) => !b.live) : plan)
-  let selection = await policy()
+  // The lifetime of a Codex thread is decided once, before its first open.
+  // Later tool changes must neither change it nor enter the tool list.
+  const initial = await policy()
+  const ephemeral = codex && initial.ephemeral === true
+  const tools = (plan) => {
+    // A delayed marker must not send a test prompt into a persistent session.
+    if (codex && plan.ephemeral === true && !ephemeral) throw Error('Test session opened without marker')
+    return codex && !Array.isArray(plan) ? plan.bundles : plan
+  }
+  let selection = tools(initial)
   let nativeOnly = false,
     restore = false,
     reset = false
@@ -264,13 +273,13 @@ export async function managedSession({
     const task = { id: m.id, cancelled: false }
     refreshing = task
     try {
-      const next = await policy()
+      const next = tools(await policy())
       if (closing) return
       if (peer?.profile?.live && session?.sessionId !== m.params.sessionId) throw Error('Session mismatch')
       if (!task.cancelled && (dirty || reset || !same(next, selection))) {
         await refresh(next, m.params.sessionId)
         if (codex && sync) codexChanged = true
-        if (!same(next, await policy())) throw Error('Selection changed again')
+        if (!same(next, tools(await policy()))) throw Error('Selection changed again')
       }
       if (closing) return
       if (task.cancelled) return fail(m.id, '已取消', -32800)
@@ -302,8 +311,22 @@ export async function managedSession({
   try {
     for await (const raw of createInterface({ input, crlfDelay: Infinity })) {
       if (closing) break
-      const line = fix(raw)
+      let line = fix(raw)
       const m = parse(line)
+      if (ephemeral && m?.method === 'session/new' && m.id != null && m.jsonrpc === '2.0') {
+        const meta = m.params?._meta
+        const record = (v) => v && typeof v === 'object' && !Array.isArray(v)
+        if (
+          !record(m.params) ||
+          (meta != null && !record(meta)) ||
+          (meta?.codex != null && !record(meta.codex))
+        ) {
+          fail(m.id, '测试会话元数据无效，未创建 Codex 会话', -32602)
+          continue
+        }
+        m.params._meta = { ...meta, codex: { ...meta?.codex, ephemeral: true } }
+        line = JSON.stringify(m)
+      }
       if (m?.method === 'session/prompt') {
         if (refreshing || active != null) fail(m.id, '请等待当前一轮结束')
         else void prompt(m, line)

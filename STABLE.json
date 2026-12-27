@@ -1,23 +1,19 @@
 {
-  "version": "0.8.2",
-  "tag": "v0.8.2",
-  "date": "2026-12-26",
-  "archive": "release/alma-dsh-compat-0.8.2.zip",
-  "sha256": "5e0ae3ee6399143ffd4ab3a0ebd9714abecfe4ef6ec21dd3010d5f8d25120f18",
-  "alma": "0.4.3089",
-  "acceptance": "docs/live-0.8.2.md",
+  "version": "0.8.3",
+  "tag": "v0.8.3",
+  "date": "2026-12-27",
+  "archive": "release/alma-dsh-compat-0.8.3.zip",
+  "sha256": "5701eae965769d2a59d953494de5d1e66169c330edcee93ea43cc1b1d49b7d70",
+  "alma": "0.4.3116",
+  "acceptance": "docs/live-0.8.3.md",
   "evidence": [
-    "docs/live-0.8.2.json"
+    "docs/v083-search.png",
+    "docs/v083-detail.png",
+    "docs/v083-command.png",
+    "docs/v083-settings.png"
   ],
-  "live": {
-    "turns": 16,
-    "deselectedTurns": 8,
-    "deselectedDshAttempts": 0,
-    "noSuchToolErrors": 0,
-    "antigravity": "visibility only"
-  },
   "automated": {
-    "tests": 87,
+    "tests": 90,
     "packages": 9,
     "simulatedRequests": 84
   }
