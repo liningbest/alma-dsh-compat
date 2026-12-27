@@ -192,6 +192,7 @@ export async function inspect(dir, record) {
   const client = !!(
     m.dsh?.client ||
     m.dsh?.frontend ||
+    /\bwebServer\b/.test(code) ||
     Object.keys({ ...m.devDependencies, ...m.dependencies, ...m.peerDependencies }).some((v) =>
       v.includes('dsh-client-'),
     ) ||
@@ -236,7 +237,7 @@ export async function inspect(dir, record) {
     description: record?.description || String(m.description || '').slice(0, 240),
     url: record?.url,
     patchId: item?.id,
-    usesDirectory: /\bworkingDirectory\b/.test(code),
+    usesDirectory: /\bworkingDirectory\b|\bheader\??\.cwd\b/.test(code),
     suspendable: js && !client && canSuspend(rows, m.name, code),
   }
 }

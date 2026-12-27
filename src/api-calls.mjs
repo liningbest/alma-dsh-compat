@@ -1,7 +1,7 @@
 import { validThread } from './session-workers.mjs'
 
 const prefix = 'plugin--alma-dsh-compat--'
-function selected(row, tool) {
+export function selected(row, tool) {
   return (
     row.tools === '__auto__' ||
     row.tools === '__all__' ||
@@ -9,7 +9,7 @@ function selected(row, tool) {
   )
 }
 
-function addTurnNote(input, output, text) {
+export function addTurnNote(input, output, text) {
   const parts = output.parts ?? input.parts
   if (
     !Array.isArray(parts) ||
@@ -216,6 +216,21 @@ export class ApiCalls {
     }
   }
 
+  // Repeat only read-only preflight on a local API timeout. Never replay a tool.
+  async selection(thread, tool, retry = true) {
+    try {
+      const api = await this.getApi()
+      const row = this.effective(await api('threads/' + encodeURIComponent(thread)))
+      if (row?.id !== thread || row.metadata?.isolated) throw Error('无法确认工具所属会话，未执行插件')
+      const allowed =
+        row.tools == null ? (await api('settings')).chat?.defaultToolSelection !== 'none' : selected(row, tool)
+      return { row, allowed }
+    } catch (error) {
+      if (retry && error?.name === 'TimeoutError') return this.selection(thread, tool, false)
+      throw error
+    }
+  }
+
   async resolve(id, args, direct, privacy) {
     const thread = this.thread(id, args, direct)
     if (!thread && this.staged.size) throw Error('同步工具清单期间无法确认会话，未执行插件')
@@ -224,15 +239,8 @@ export class ApiCalls {
     if (thread && this.getApi) {
       const tool = prefix + id
       const owner = this.tools.get(tool)
-      const api = await this.getApi()
-      const row = this.effective(await api('threads/' + encodeURIComponent(thread)))
-      if (row?.id !== thread || row.metadata?.isolated) throw Error('无法确认工具所属会话，未执行插件')
-      if (privacy) {
-        privacy.persistent = row.isIncognito === false
-      }
-      const tools = row.tools
-      const allowed =
-        tools == null ? (await api('settings')).chat?.defaultToolSelection !== 'none' : selected(row, tool)
+      const { row, allowed } = await this.selection(thread, tool)
+      if (privacy) privacy.persistent = row.isIncognito === false
       if (!allowed) {
         this.remember(thread, row.model, tool, owner)
         throw Error('本轮未勾选此工具，未执行插件。本轮请勿重试。后续轮次重新勾选后可按新请求调用。')

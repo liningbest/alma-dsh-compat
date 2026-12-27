@@ -29,6 +29,34 @@ const lifetime = new AbortController()
 const pending = []
 const warnings = new Set()
 let needsDirectory = false
+const currentDirectory = () => directory.getStore() || options.privateDir
+const workingDirectory = {
+  get: currentDirectory,
+  async ensure(_agent, signal) {
+    signal?.throwIfAborted()
+    const cwd = currentDirectory()
+    const info = await fs.stat(cwd)
+    signal?.throwIfAborted()
+    if (!info.isDirectory()) throw Error('工作目录不可用')
+    return cwd
+  },
+}
+
+// A conversion can keep independent registrations from a mixed UI/backend
+// bundle. Never bind a port, invoke a route handler or claim to serve a URL.
+const panelRoutes = {
+  register(route) {
+    if (
+      !['exact', 'prefix'].includes(route?.kind) ||
+      typeof route.path !== 'string' ||
+      !route.path.startsWith('/') ||
+      (typeof route.handler !== 'function' && typeof route.resource !== 'function')
+    )
+      throw Error('不支持的 DSH 网页路由')
+    warnings.add('已跳过 DSH 网页路由，依赖原面板或本地网页服务的功能不可用')
+    return () => {}
+  },
+}
 function inject(keys, fn) {
   const required = Array.isArray(keys) ? keys : keys?.required || []
   if (!Array.isArray(required) || typeof fn !== 'function') throw Error('不支持的服务注入格式')
@@ -62,7 +90,7 @@ const ctx = {
   signal: lifetime.signal,
   get workingDirectory() {
     needsDirectory = true
-    return { get: () => directory.getStore() || options.privateDir }
+    return workingDirectory
   },
   logger,
   get: (k) => ctx[k],
@@ -89,8 +117,8 @@ const ctx = {
         name: 'cmd_' + c.name,
         description: c.description || c.name,
         parameters: { type: 'object', properties: { input: { type: 'string' } } },
-        execute: ({ input = '' }, { signal }) =>
-          c.handler({ signal, rawInput: input, commandId: randomUUID(), attachments: [] }),
+        execute: ({ input = '' }, context) =>
+          c.handler({ ...context, rawInput: input, commandId: randomUUID(), attachments: [] }),
       }),
   },
   systemPrompt: {
@@ -132,6 +160,10 @@ async function boot() {
   if (!mod || typeof mod.apply !== 'function' || typeof mod === 'function')
     throw Error('找不到 DSH apply 入口')
   const required = Array.isArray(mod.inject) ? mod.inject : mod.inject?.required || []
+  // Do not activate optional web-only injections. They may start UI stores
+  // or background jobs unrelated to the tools we expose.
+  if (options.mode === 'convert' && required.includes('webServer')) ctx.webServer = panelRoutes
+  if (required.includes('workingDirectory')) needsDirectory = true
   for (const key of required)
     if (typeof key === 'string' && !Object.hasOwn(ctx, key))
       throw Error('缺少宿主服务 ' + key + '，请尝试 DSH Agent')
@@ -174,9 +206,21 @@ async function boot() {
   port.postMessage({
     kind: 'ready',
     warnings: [...warnings],
-    needsDirectory: needsDirectory || required.includes('workingDirectory') || options.usesDirectory,
+    needsDirectory: needsDirectory || options.usesDirectory,
     tools: published,
-    skills: [...skills.values()].map(({ name, content, description }) => ({ name, content, description })),
+    skills: [...skills.values()]
+      .filter((s) => s.invocation?.modelInvocable !== false || s.invocation?.userInvocable !== false)
+      .map((s) => ({
+        name: s.name,
+        content: s.content,
+        description: s.description,
+        whenToUse: s.whenToUse,
+        path:
+          s.path ??
+          (typeof s.locator === 'string' && path.basename(s.locator) === 'SKILL.md' ? s.locator : undefined),
+        resourceBase: s.resourceBase,
+        manual: s.invocation?.modelInvocable === false,
+      })),
   })
 }
 function convert(blocks) {
@@ -230,7 +274,12 @@ port.on('message', async ({ id, kind, name, args, workspace }) => {
     running.set(id, controller)
     const t = tools.get(name)
     let result = await directory.run(workspace, async () => {
-      const raw = await t.execute(args, { signal: controller.signal })
+      const context = { signal: controller.signal }
+      // Directory-aware tools often guard ensure() on exec.agent. Only
+      // expose this call's local directory, never a mutable global session.
+      if (needsDirectory || options.usesDirectory)
+        context.agent = { session: { header: { cwd: currentDirectory() } } }
+      const raw = await t.execute(args, context)
       return (await t.output?.render?.(args, raw)) ?? raw
     })
     if (options.mode === 'convert') result = convert(result)

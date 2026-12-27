@@ -1,7 +1,7 @@
 {
   "id": "alma-dsh-compat",
   "name": "DSH 插件中心 · DSH Plugin Center",
-  "version": "0.8.4",
+  "version": "0.8.5",
   "description": "在 Alma 中管理 DeepSeek Harness 工具、技能与独立 Agent 插件。 Manage DeepSeek Harness tools, skills and agents in Alma.",
   "author": { "name": "alma-dsh-compat" },
   "type": "composite",

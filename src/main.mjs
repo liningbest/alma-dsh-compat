@@ -1,3 +1,4 @@
+import { discover } from './discovery.mjs'
 import { localeHost, clientLanguage, watchLanguage } from './locale.mjs'
 import fs from 'node:fs/promises'
 import { undoFile } from './use.mjs'
@@ -35,6 +36,7 @@ export async function activate(alma) {
       handles.push(
         bindFirstTurn(center),
         bindApiCatalog(center),
+        alma.events.on('chat.message.willSend', (input, output) => discover(center, input, output)),
         alma.events.on('thread.deleted', ({ threadId }) => {
           if (threadId) void fs.rm(undoFile(center, threadId), { force: true }).catch(() => {})
           center.privateUndo?.delete(threadId)

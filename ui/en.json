@@ -1,4 +1,8 @@
 {
+  "部分兼容，仅验证后端注册，不提供原网页面板": "Partial support. Backend registration verified. Original web panel unavailable.",
+  "工作目录不可用": "Working directory unavailable",
+  "不支持的 DSH 网页路由": "Unsupported DSH web route",
+  "已跳过 DSH 网页路由，依赖原面板或本地网页服务的功能不可用": "Skipped DSH web routes. Features requiring the original panel or web service are unavailable.",
   "快照目录不可用": "Snapshot folder unavailable",
   "无效的安装记录": "Invalid installation record",
   "独立 ACP 目录已有同名文件，未覆盖": "The dedicated ACP folder already has a file with this name. No changes were made.",

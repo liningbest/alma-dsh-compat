@@ -1,6 +1,6 @@
 {
   "name": "alma-dsh-compat",
-  "version": "0.8.4",
+  "version": "0.8.5",
   "private": true,
   "type": "module",
   "description": "DSH 插件中心 · Alma Desktop",

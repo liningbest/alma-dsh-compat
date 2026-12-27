@@ -14,7 +14,7 @@ DSH Plugin Center manages DeepSeek Harness (DSH) plugins in Alma Desktop. It sup
 https://github.com/liningbest/alma-dsh-compat
 ```
 
-**Local installation** — Download the [v0.8.4 plugin ZIP](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.4/alma-dsh-compat-0.8.4.zip) and [SHA-256 checksum](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.4/alma-dsh-compat-0.8.4.zip.sha256). Verify and extract the ZIP. In **Settings → Plugins → + Install → Local**, select the folder directly containing `manifest.json`. URL installation retrieves the current `main` branch. Release ZIPs provide fixed versions.
+**Local installation** — Download the [v0.8.5 plugin ZIP](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.5/alma-dsh-compat-0.8.5.zip) and [SHA-256 checksum](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.5/alma-dsh-compat-0.8.5.zip.sha256). Verify and extract the ZIP. In **Settings → Plugins → + Install → Local**, select the folder directly containing `manifest.json`. URL installation retrieves the current `main` branch. Release ZIPs provide fixed versions.
 
 **Panel access** — Run **Open DSH Plugin Center** from the command palette. Alma’s **Settings → Plugins** manages the center itself. The center’s sidebar manages individual DSH packages.
 
@@ -22,7 +22,7 @@ Click the stacked layers icon below the message box to browse plugins beside the
 
 ![Alma chat with the DSH Plugin Center open on the right](docs/v083-search.png)
 
-[Plugin details](docs/v083-detail.png) · [Command palette](docs/v084-command.png) · [Settings and version](docs/v084-settings.png) · [Update confirmation](docs/v084-update.png)
+[Plugin details](docs/v083-detail.png) · [Command palette](docs/v085-command.png) · [Settings and version](docs/v085-settings.png) · [Update confirmation](docs/v085-update.png)
 
 | Marketplace | Installed | Runtime |
 | :---: | :---: | :---: |
@@ -60,14 +60,16 @@ Optional restart recovery supports a subset of serializable state, up to 256 KiB
 
 ## Catalog and compatibility
 
-The bundled [Awesome DSH Plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) snapshot dated 2026-12-25 contains 17,549 entries. Of these, 1,541 passed initial installation screening. Integration tests cover [nine pinned package versions](test/fixtures.json). Screening does not guarantee compatibility or safety.
+The bundled [Awesome DSH Plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) snapshot dated 2026-12-25 contains 17,549 entries. In v0.8.5, 1,686 passed initial installation screening. Integration tests cover [nine pinned package versions](test/fixtures.json). Screening does not guarantee compatibility or safety.
+
+Version 0.8.5 adds [145 installable versions](docs/backend-coverage.md) (Chinese), resolves bundled skill resources and suggests relevant skills within the current chat’s permissions.
 
 | Mode | Entries | Supported scope |
 | --- | ---: | --- |
-| Native | 1,024 | Alma tools, on-demand skills and supported static prompts |
-| Adapted | 148 | Portable backend functions. Original DSH screens may be unavailable. |
+| Native | 1,041 | Alma tools, on-demand skills and supported static prompts |
+| Adapted | 276 | Portable backend functions. Original DSH screens may be unavailable. |
 | Agent | 369 | Event handlers and lifecycle hooks in a dedicated DSH profile |
-| Listed only | 16,008 | Source and screening information. Direct installation is unavailable. |
+| Listed only | 15,863 | Source and screening information. Direct installation is unavailable. |
 
 ## Language and updates
 
@@ -86,6 +88,6 @@ Before moving or removing the center, stop the dedicated agent, disable first-tu
 
 This independent community plugin runs without modifying Alma. The manifest requires Alma 0.4.2985 or later. Testing covered Alma 0.4.3121 on Apple Silicon macOS. Other platforms remain unverified.
 
-[Release checks](STABLE.json) · [Test report in Chinese](docs/live-0.8.4.md) · [Build and verification](DEVELOPMENT.md) · [Source](src/) · [Third-party notices](NOTICE.txt)
+[Release checks](STABLE.json) · [Test report in Chinese](docs/live-0.8.5.md) · [Build and verification](DEVELOPMENT.md) · [Source](src/) · [Third-party notices](NOTICE.txt)
 
 Issue reports should include the operating system, Alma and center versions, package name and version, chat type, and reproduction steps. Remove credentials, personal paths and chat content before submitting.

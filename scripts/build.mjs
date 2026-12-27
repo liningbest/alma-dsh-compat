@@ -1,13 +1,13 @@
 import { build } from 'esbuild'
 import fs from 'node:fs'
 import path from 'node:path'
-import { gzipSync } from 'node:zlib'
+import { origin } from '../src/archive.mjs'
+import { gzipSync, gunzipSync } from 'node:zlib'
 const dir = 'dist/alma-dsh-compat'
 fs.rmSync(dir, { recursive: true, force: true })
 fs.mkdirSync(dir, { recursive: true })
 for (const file of [
   'manifest.json',
-  'data/catalog.json.gz',
   'src/worker.mjs',
   'src/mcp.mjs',
   'src/acp.mjs',
@@ -22,6 +22,33 @@ for (const file of [
   'src/sdk-tools.mjs',
 ])
   fs.copyFileSync(file, path.join(dir, path.basename(file)))
+// Keep the original market snapshot intact. A backend approval applies to
+// exactly one listing and archive, never to the next published version.
+const catalog = JSON.parse(gunzipSync(fs.readFileSync('data/catalog.json.gz')))
+for (const approval of JSON.parse(fs.readFileSync('data/backend-registrations.json'))) {
+  const { id, url, version, tools, skills, wasRegistered, ...fields } = approval
+  const row = catalog.rows[id - 1]
+  if (
+    row?.id !== id ||
+    row.url !== url ||
+    row.version !== version ||
+    row.mode ||
+    !['native', 'convert'].includes(fields.mode) ||
+    !/^[a-f0-9]{64}$/.test(fields.sha) ||
+    !(tools + skills > 0)
+  )
+    throw Error('Invalid backend approval ' + id)
+  Object.assign(row, fields, {
+    review: '注册通过',
+    risk:
+      fields.mode === 'convert'
+        ? '部分兼容，仅验证后端注册，不提供原网页面板'
+        : '仅验证后端注册，原客户端与附加服务可能不可用',
+  })
+  origin(row)
+  delete row.reason
+}
+fs.writeFileSync(dir + '/catalog.json.gz', gzipSync(JSON.stringify(catalog)))
 await build({
   entryPoints: ['src/checkpoint.mjs'],
   bundle: true,

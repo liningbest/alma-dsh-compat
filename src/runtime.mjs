@@ -1,3 +1,4 @@
+import { resourcePlan, removeMapped, regular } from './skill-resources.mjs'
 import { summary } from './zh.mjs'
 import { host } from './host.mjs'
 import { validThread } from './session-workers.mjs'
@@ -44,15 +45,9 @@ export async function clearSkills(storage, name) {
     if (e.code === 'ENOENT') return []
     throw e
   })
-  for (const [id, digest] of entries) {
-    if (!/^dsh-[a-z0-9-]+$/.test(id)) continue
-    const dir = join(skillRoot(), id),
-      file = join(dir, 'SKILL.md')
-    const buf = await fs.readFile(file).catch(() => null)
-    if (buf && hash(buf) === digest) {
-      await fs.unlink(file)
-      await fs.rmdir(dir).catch(() => {})
-    }
+  for (const [id, digest, resources] of entries) {
+    if (/^dsh-[a-z0-9-]+$/.test(id) && id.startsWith('dsh-' + key(name).slice(0, 8) + '-'))
+      await removeMapped(skillRoot(), id, digest, resources)
   }
   await fs.rm(index, { force: true })
 }
@@ -72,7 +67,8 @@ export async function localize(storage, live, prefs, persist = prefs) {
       entries = JSON.parse(old)
     for (const item of instance.guide.skills) {
       const entry = entries.find((e) => e[0] === item.id)
-      const file = join(skillRoot(), item.id, 'SKILL.md')
+      const file = await regular(skillRoot(), item.id + '/SKILL.md')
+      if (!file) throw Error('技能文件已变化，请重新检测')
       const text = await fs.readFile(file, 'utf8')
       if (!entry || hash(text) !== entry[1]) throw Error('技能已被外部修改，未覆盖 ' + item.id)
       const next = text.replace(
@@ -97,34 +93,57 @@ export async function localize(storage, live, prefs, persist = prefs) {
     throw e
   }
 }
-async function publish(storage, name, skills, guide, prefs) {
-  const entries = []
-  for (const item of skills) {
-    if (
-      !item.content ||
-      typeof item.content !== 'string' ||
-      item.content.length > 512000 ||
-      entries.length >= 128
-    )
+async function publish(storage, name, skills, guide, prefs, folder) {
+  if (!skills.length) return []
+  if (skills.length > 128) throw Error('技能数量超限')
+  const prefix = 'dsh-' + key(name).slice(0, 8) + '-'
+  const items = skills.map((item) => {
+    if (!item.content || typeof item.content !== 'string' || item.content.length > 512000)
       throw Error('技能内容为空或超限')
-    const id = 'dsh-' + key(name).slice(0, 8) + '-' + slug(item.name)
-    const dir = join(skillRoot(), id)
-    const info = { id, description: String(item.description || item.name), zh: summary(item, guide.plugin) }
+    return { item, id: prefix + slug(item.name) }
+  })
+  const assets = await resourcePlan(folder, items, prefix)
+  const entries = []
+  const root = skillRoot()
+  await fs.mkdir(root, { recursive: true })
+  async function write(id, body) {
+    const files = assets.get(id) ?? []
+    const dir = join(root, id)
+    await fs.mkdir(dir)
+    const entry = [id, body ? hash(body) : null, files.map(([rel, data]) => [rel, hash(data)])]
+    entries.push(entry)
+    try {
+      await atomic(join(storage, 'mapped', key(name) + '.json'), JSON.stringify(entries))
+      for (const [rel, data] of files) {
+        const path = inside(dir, rel)
+        await fs.mkdir(dirname(path), { recursive: true })
+        await fs.writeFile(path, data, { flag: 'wx' })
+      }
+      if (body) await fs.writeFile(join(dir, 'SKILL.md'), body, { flag: 'wx' })
+    } catch (e) {
+      await removeMapped(root, ...entry)
+      throw e
+    }
+  }
+  const ids = new Set(items.map((x) => x.id))
+  for (const id of assets.keys()) if (!ids.has(id)) await write(id)
+  for (const { item, id } of items) {
+    const description = [item.description || item.name, item.whenToUse].filter(Boolean).join(' · ')
+    const info = { id, description, manual: item.manual, zh: summary(item, guide.plugin) }
     guide.skills.push(info)
+    const manual = item.manual ? 'disable-model-invocation: true\n' : ''
     const body =
       '---\nname: ' +
       id +
       '\ndescription: ' +
       JSON.stringify(annotated(info, prefs)) +
-      '\n---\n\n' +
+      '\n' +
+      manual +
+      '---\n\n' +
       item.content
-    await fs.mkdir(skillRoot(), { recursive: true })
-    await fs.mkdir(dir)
-    await fs.writeFile(join(dir, 'SKILL.md'), body, { flag: 'wx' })
-    entries.push([id, hash(body)])
-    await atomic(join(storage, 'mapped', key(name) + '.json'), JSON.stringify(entries))
+    await write(id, body)
   }
-  return entries.map(([id]) => id)
+  return [...ids]
 }
 async function probeFile(path) {
   // access() alone may succeed before macOS asks for consent on open().
@@ -342,7 +361,7 @@ export async function mount(alma, storage, r, folder, claimed, onFault, pool, ap
       tools: [],
       warnings: data.warnings || [],
     }
-    const skills = await publish(storage, r.name, data.skills, guide, prefs)
+    const skills = await publish(storage, r.name, data.skills, guide, prefs, folder)
     delete guide.plugin
     for (const t of data.tools) {
       const id = /^[a-zA-Z0-9_-]{1,38}$/.test(t.name) ? t.name : 'dsh_' + hash(t.name).slice(0, 20)

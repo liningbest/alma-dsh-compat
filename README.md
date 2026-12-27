@@ -14,7 +14,7 @@ DSH 插件中心用于在 Alma Desktop 中检索、安装和管理 DeepSeek Harn
 https://github.com/liningbest/alma-dsh-compat
 ```
 
-**本地安装**　下载 [v0.8.4 安装包](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.4/alma-dsh-compat-0.8.4.zip) 和 [SHA-256 校验文件](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.4/alma-dsh-compat-0.8.4.zip.sha256)。校验、解压后，在「设置 → Plugins → ＋ 安装 → 本地」选择直接包含 `manifest.json` 的文件夹。URL 安装获取当前 `main` 分支，固定版本使用对应的安装包。
+**本地安装**　下载 [v0.8.5 安装包](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.5/alma-dsh-compat-0.8.5.zip) 和 [SHA-256 校验文件](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.5/alma-dsh-compat-0.8.5.zip.sha256)。校验、解压后，在「设置 → Plugins → ＋ 安装 → 本地」选择直接包含 `manifest.json` 的文件夹。URL 安装获取当前 `main` 分支，固定版本使用对应的安装包。
 
 **面板入口**　Alma 会话工具栏 → 三层叠片图标，或命令面板 →「打开 DSH 插件中心」。Alma 的「设置 → Plugins」管理插件中心本身，第三方 DSH 插件在中心面板内管理。
 
@@ -22,7 +22,7 @@ https://github.com/liningbest/alma-dsh-compat
 
 ![Alma 会话和 DSH 插件中心并排显示](docs/v083-search.png)
 
-[查看插件详情](docs/v083-detail.png) · [命令面板入口](docs/v084-command.png) · [设置与版本号](docs/v084-settings.png) · [更新确认界面](docs/v084-update.png)
+[查看插件详情](docs/v083-detail.png) · [命令面板入口](docs/v085-command.png) · [设置与版本号](docs/v085-settings.png) · [更新确认界面](docs/v085-update.png)
 
 | 插件市场 | 已安装 | 运行环境 |
 | :---: | :---: | :---: |
@@ -56,14 +56,16 @@ https://github.com/liningbest/alma-dsh-compat
 
 ## 市场目录与兼容性
 
-市场索引来自 [Awesome DSH Plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 的 2026-12-25 离线快照，共 17,549 条记录。其中 1,541 个版本通过安装初筛，[9 个指定版本](test/fixtures.json)参与集成验收。初筛结果不保证完整兼容或代码安全。
+市场索引来自 [Awesome DSH Plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 的 2026-12-25 离线快照，共 17,549 条记录。v0.8.5 中有 1,686 个版本通过安装初筛，[9 个指定版本](test/fixtures.json)参与集成验收。初筛结果不保证完整兼容或代码安全。
+
+v0.8.5 新增 [145 个可安装版本](docs/backend-coverage.md)，并修复技能引用的脚本和文档路径。普通会话可按当前授权推荐相关技能。
 
 | 兼容模式 | 条目数 | 支持范围 |
 | --- | ---: | --- |
-| 原生兼容 | 1,024 | Alma 工具、按需加载的技能和受支持的静态提示词 |
-| 转换兼容 | 148 | 可移植的后端功能，原客户端界面可能不可用 |
+| 原生兼容 | 1,041 | Alma 工具、按需加载的技能和受支持的静态提示词 |
+| 转换兼容 | 276 | 可移植的后端功能，原客户端界面可能不可用 |
 | 专用 Agent | 369 | 依赖 DSH 事件或消息生命周期的功能 |
-| 仅收录 | 16,008 | 提供来源和初筛信息，无法从中心直接安装 |
+| 仅收录 | 15,863 | 提供来源和初筛信息，无法从中心直接安装 |
 
 ## 语言与更新
 
@@ -80,8 +82,8 @@ https://github.com/liningbest/alma-dsh-compat
 
 ## 版本与技术资料
 
-独立社区插件，无需修改 Alma 本体。清单要求 Alma 0.4.2985 或更高版本。v0.8.4 已在 Apple Silicon Mac、Alma 0.4.3121 上验收，其他平台尚未验证。
+独立社区插件，无需修改 Alma 本体。清单要求 Alma 0.4.2985 或更高版本。v0.8.5 已在 Apple Silicon Mac、Alma 0.4.3121 上验收，其他平台尚未验证。
 
-[验收报告](docs/live-0.8.4.md) · [版本与校验值](STABLE.json) · [构建与复测](DEVELOPMENT.md) · [源代码](src/) · [第三方声明](NOTICE.txt)
+[验收报告](docs/live-0.8.5.md) · [版本与校验值](STABLE.json) · [构建与复测](DEVELOPMENT.md) · [源代码](src/) · [第三方声明](NOTICE.txt)
 
 提交问题时请注明操作系统、Alma 与插件中心版本、插件包名及版本、会话类型和复现步骤，并移除凭据、个人路径及会话内容。

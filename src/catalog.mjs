@@ -77,7 +77,7 @@ export class Catalog {
           (w) =>
             !w ||
             this.aliases.get(r).includes(w) ||
-            [r.name, r.description, r.category, ...(r.purposes || []), ...(r.types || []), r.url, r.example]
+            [r.name, r.pkg, r.description, r.category, ...(r.purposes || []), ...(r.types || []), r.url, r.example]
               .join(' ')
               .toLowerCase()
               .includes(w),

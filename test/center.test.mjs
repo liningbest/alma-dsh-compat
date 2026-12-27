@@ -57,15 +57,125 @@ test('market separates scan and actual sample coverage', () => {
   assert.equal(c.list().total, 17549)
   for (const [mode, total] of Object.entries({
     tested: 9,
-    native: 1024,
-    convert: 148,
+    native: 1041,
+    convert: 276,
     agent: 369,
-    other: 16008,
+    other: 15863,
   }))
     assert.equal(c.list({ mode }).total, total)
   assert.equal(c.list({ q: 'dsh-table-ingest', mode: 'tested' }).rows[0].id, 10072)
   assert.throws(() => c.item(16845))
 })
+
+test('backend approvals are searchable, version-specific and separate from full sample tests', async () => {
+  const c = new Catalog(ext)
+  const approvals = JSON.parse(await fs.readFile('data/backend-registrations.json', 'utf8'))
+  assert.equal(approvals.length, 145)
+  assert.equal(new Set(approvals.map((r) => r.pkg)).size, approvals.length)
+  for (const approval of approvals) {
+    const row = c.item(approval.id)
+    for (const key of ['pkg', 'version', 'url', 'sha', 'mode', 'source', 'methods'])
+      assert.equal(row[key], approval[key])
+    assert.equal(row.reason, undefined)
+    assert.equal(row.example, undefined)
+    assert.equal(row.review, '注册通过')
+    assert.match(row.risk, /仅验证后端注册/)
+  }
+  assert.equal(c.list({ q: '@local/dsh-bookshelf' }).rows[0].pkg, '@local/dsh-bookshelf')
+})
+
+test('converted bundles retain chat tools but never run DSH panel handlers', async (t) => {
+  const { c, stage, install, tools } = await setup(t)
+  const draft = await stage(
+    await sample(
+      t,
+      'mixed-panel',
+      `
+    export const inject = ['tools', 'webServer']
+    export function apply(ctx) {
+      ctx.effect(() => ctx.webServer.register({
+        kind: 'prefix', path: '/demo', handler() { throw Error('do not serve') }
+      }))
+      ctx.webServer.register({ kind: 'exact', path: '/icon', resource() { throw Error('do not read') } })
+      ctx.tools.register({name:'list_styles', execute:()=>['blue','green']})
+    }
+  `,
+    ),
+  )
+  assert.equal(draft.mode, 'convert')
+  await install(draft, 'convert')
+  assert.deepEqual(await tools.get('list_styles').execute({}), ['blue', 'green'])
+  const warnings = c.live.get(draft.name).guide.warnings
+  assert.equal(warnings.length, 1)
+  assert.match(warnings[0], /已跳过 DSH 网页路由/)
+  await c.request({ action: 'configure', name: draft.name, mode: 'convert', enabled: false })
+  assert.equal(tools.size, 0)
+})
+
+test('optional web injections stay inactive and an unsupported web service cannot produce a false success', async (t) => {
+  const { stage, install, tools } = await setup(t)
+  const optional = await stage(
+    await sample(
+      t,
+      'optional-panel',
+      `
+    export function apply(ctx) {
+      ctx.inject(['webServer'], () => { throw Error('UI-only startup') })
+      ctx.tools.register({name: 'probe', execute:()=>!!ctx.get('webServer')})
+    }
+  `,
+    ),
+  )
+  await install(optional, 'convert')
+  assert.equal(await tools.get('probe').execute({}), false)
+  for (const [name, code] of [
+    ['no-tools', "ctx.webServer.register({kind:'exact',path:'/only',handler(){}})"],
+    ['no-ws', 'ctx.webServer.registerUpgrade({})'],
+    ['invalid-route', "ctx.webServer.register({path:'/only'})"],
+  ]) {
+    const draft = await stage(
+      await sample(
+        t,
+        name,
+        `
+      export const inject=['webServer']
+      export function apply(ctx) { ${code} }
+    `,
+      ),
+    )
+    await assert.rejects(install(draft, 'convert'), /网页路由|registerUpgrade/)
+  }
+  assert.equal(tools.size, 1)
+})
+
+test('directory-aware commands and tools resolve the same verified directory and respect cancellation', async (t) => {
+  const { c, stage, install, tools } = await setup(t)
+  const draft = await stage(
+    await sample(
+      t,
+      'directory-aware',
+      `
+    export const inject=['tools','workingDirectory','commands']
+    export function apply(ctx) {
+      async function where({agent, signal}) {
+        const cwd = await ctx.workingDirectory.ensure(agent, signal)
+        return [cwd, ctx.workingDirectory.get(agent.session), agent.session.header.cwd]
+      }
+      ctx.commands.register({name:'pwd',handler:where})
+      ctx.tools.register({name:'read_cwd', execute:(_, exec)=>where(exec)})
+      ctx.tools.register({name:'aborted', execute:(_, exec)=>ctx.workingDirectory.ensure(exec.agent,AbortSignal.abort())})
+    }
+  `,
+    ),
+  )
+  await install(draft)
+  const [a, b] = await Promise.all(['cmd_pwd', 'read_cwd'].map((id) => tools.get(id).execute({})))
+  assert.deepEqual(a, b)
+  assert.deepEqual(a, [a[0], a[0], a[0]])
+  assert(a[0].startsWith(join(c.root, 'work') + '/'))
+  await assert.rejects(tools.get('aborted').execute({}), /aborted/i)
+})
+
 test('reject traversal, symlinks and bundled dependencies', async (t) => {
   const dir = await temp(t)
   for (const s of ['../bad', '/tmp/file', 'a/../b', 'C:\\foo']) assert.throws(() => inside(dir, s))

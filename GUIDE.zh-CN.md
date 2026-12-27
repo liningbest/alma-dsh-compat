@@ -2,14 +2,14 @@
 
 本手册说明插件安装、会话授权、运行环境、状态恢复及卸载时的配置变更。全新安装时，第三方 DSH 插件列表为空。已有配置中的安装记录和启用状态会在启动时读取。
 
-[返回中文首页](README.md) · [English guide](README.en.md) · [v0.8.4 验收记录](docs/live-0.8.4.md) · [版本与校验值](STABLE.json)
+[返回中文首页](README.md) · [English guide](README.en.md) · [v0.8.5 验收记录](docs/live-0.8.5.md) · [版本与校验值](STABLE.json)
 
 ## 安装与访问
 
 | 操作 | 路径与说明 |
 | --- | --- |
 | URL 安装 | Alma「设置 → Plugins → ＋ 安装 → URL」填写 `https://github.com/liningbest/alma-dsh-compat`，确认安装并核对权限。 |
-| 本地安装 | 解压 [v0.8.4 安装包](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.4/alma-dsh-compat-0.8.4.zip)，在「安装 → 本地」选择包含 `manifest.json` 的插件目录。 |
+| 本地安装 | 解压 [v0.8.5 安装包](https://github.com/liningbest/alma-dsh-compat/releases/download/v0.8.5/alma-dsh-compat-0.8.5.zip)，在「安装 → 本地」选择包含 `manifest.json` 的插件目录。 |
 | 打开面板 | 启用中心后，使用会话工具栏的三层叠片图标或命令面板中的「打开 DSH 插件中心」。 |
 | 选择子插件 | 通过「插件市场 → 所选插件 → 安装」或「＋ 本地导入 → 检查插件」查看来源、版本与兼容模式。确认信任后选择「仅安装」或「安装并启用」。前者保留停用状态。 |
 
@@ -28,6 +28,12 @@
 - 「已安装 → 使用指南」列出工具、参数、技能和兼容限制。选择「在本会话使用」并确认后，插件中心将所选项加入当前会话，保留已有选择与共享授权。如果清单此后未变，可通过「撤销上次添加」恢复原选择。未识别当前会话时，在会话中打开面板并选择「重新检测」。
 - 在「技能」中查看中心托管技能的中文摘要、原始说明和示例，也可编辑摘要或「恢复原文」。中文说明采用离线词典和规则，技能正文保持原样。Alma 的 52 个内置技能可在这里用中文检索，原生选择器保留原名和原说明。
 
+#### 普通会话如何发现技能
+
+开启会话的 `Skill` 工具，并保留自动选择或勾选所需技能。中心会在本机把本轮问题与已启用技能的中英文说明做关键词匹配。匹配到相关技能时，中心会核对本会话允许的范围，给模型附上最多三个候选技能名。对于工具说明中列出的文件格式，也会提示模型优先考虑已选的专用读取工具。这些提示只随本轮请求发送，不修改聊天记录、勾选项或授权，不另调用模型。是否调用及调用哪一项由模型决定。专用 DSH Agent 使用自己的技能发现机制。
+
+中心会把插件包内技能目录的文档、脚本、模板等文件映射到 Alma 技能目录。跨技能和共享目录的相对路径会在映射副本中调整，原插件包保持不变。不会跟随符号链接，也不会下载远程资源。关闭插件或卸载时，中心只清理校验仍一致的托管文件。若自行编辑了映射文件，重新启用可能因同名目录存在而暂停，请先备份并移走保留的文件。
+
 ### 插件中心本体更新
 
 在会话内打开 DSH 插件中心，在标题下方点「检查更新」。中心直接查询本项目的 [GitHub 正式版](https://github.com/liningbest/alma-dsh-compat/releases/latest)。本地安装和 URL 安装均可使用。v0.8.3 及更早的发行包没有此入口，第一次需按[手动升级说明](README.md#语言与更新)升级。
@@ -37,11 +43,11 @@
 - 默认刷新 Alma 的所有插件，可能中断正在使用的工具。有任务在运行时建议稍后再升级。也可以取消立即刷新，更新文件后在下次重启 Alma 时生效。升级会保留子插件和配置，不迁移运行中的会话进程。
 - 旧程序目录保存在 Alma 插件目录内的隐藏文件夹 `.dsh-update-*/previous`。替换失败或立即刷新后确认新版启动报错时，会尝试恢复旧版。若宿主超时或重启后无法打开中心，退出 Alma，先备份当前目录，再将对应的 `previous` 恢复到原来的 `alma-dsh-compat` 位置。核对新版正常后可自行清理不再需要的旧程序备份。
 
-下图演示候选版升级到正式版时的操作。只有点「一键更新」才会下载安装包。
+下图演示从 v0.8.4 升级到 v0.8.5时的操作。只有点「一键更新」才会下载安装包。
 
 | 发现新版 | 确认版本和刷新方式 |
 | --- | --- |
-| ![插件中心顶部的新版提示](docs/v084-banner.png) | ![从候选版更新到正式版](docs/v084-update.png) |
+| ![插件中心顶部的新版提示](docs/v085-banner.png) | ![从 v0.8.4 更新到 v0.8.5](docs/v085-update.png) |
 
 ### 子插件定期检查更新
 
@@ -198,11 +204,13 @@ printf '%s' '<消息内容>' | node ~/.config/alma/plugins/alma-dsh-compat/send.
 
 | 模式 | 可用能力 | 使用条件 |
 | --- | --- | --- |
-| 原生兼容 | DSH 工具转换为 Alma 工具，技能转成按需读取的 SKILL.md | 无需安装 dsh。静态提示词也作为技能提供 |
+| 原生兼容 | DSH 工具转换为 Alma 工具，技能按需加载 SKILL.md 和包内资源 | 无需安装 dsh。静态提示词也作为技能提供 |
 | 转换兼容 | 加载有客户端依赖的插件后端，复用文本渲染，支持建议列表转换 | 不运行原有 DSH 页面、侧边栏和按钮 |
 | DSH Agent | 使用原生 DSH bundle、事件、提示词与会话机制 | 本机安装 dsh 并配置专用 ACP 提供方 |
 
-普通模式的命令只支持无需 Agent 上下文的文本处理器，名称带 `cmd_`。凭据解析仅支持环境变量。在「管理」中填写变量名，值需在启动 Alma 时已经存在。图片辅助接口仅保存本地文件，未实现会话附件绑定。配置优先取原包的简单插入项及默认值。需要额外服务、动态配置、构建步骤或未随包提供的依赖时，可能无法启用。
+部分插件在同一个入口注册网页面板和聊天工具。转换模式可以跳过 `webServer.register` 路由，保留独立工具和技能。兼容层不会启动原网页服务。依赖网页回调的功能仍不可用。
+
+普通模式的文本命令名称带 `cmd_`。工具和命令可通过 `workingDirectory.get`、`workingDirectory.ensure` 或 `agent.session.header.cwd` 读取当前会话的本地项目目录。无法确认可用项目时使用该插件的私有工作目录。不提供完整的 Agent 上下文。凭据解析仅支持环境变量。在「管理」中填写变量名，值需在启动 Alma 时已经存在。图片辅助接口仅保存本地文件，未实现会话附件绑定。配置优先取原包的简单插入项及默认值。需要额外服务、动态配置、构建步骤或未随包提供的依赖时，可能无法启用。
 
 ### 使用专用 Agent
 
@@ -214,7 +222,7 @@ printf '%s' '<消息内容>' | node ~/.config/alma/plugins/alma-dsh-compat/send.
 
 ## 来源与权限
 
-- 离线市场来自 [Awesome DSH Plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 的 2026-12-25 快照。17,549 条记录中有 1,541 个候选，包括原生 1,024、转换 148、Agent 369。筛选结果不代表安全或完整兼容。「已实测」只覆盖 [验收记录](docs/acceptance.md) 中的版本和用例。
+- 离线市场来自 [Awesome DSH Plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 的 2026-12-25 快照。v0.8.5 的 17,549 条记录中有 1,686 个候选，包括原生 1,041、转换 276、Agent 369。详见[新增 145 个版本的验证范围](docs/backend-coverage.md)。筛选结果不代表安全或完整兼容。「已实测」只覆盖 [验收记录](docs/acceptance.md) 中的版本和用例。
 - 安装候选时在线获取 npm 或 GitHub 归档，校验扫描时的 SHA-256。上游变更后校验失败会停止。仅收录的插件可看来源和未入选原因。目录不会自动同步上游。
 - 「本地导入」支持 .tgz、.tar.gz 或含 package.json 的已构建目录。不会执行安装脚本，也不安装任意依赖。目录导入排除 node_modules、.git、.env 等。导入目录时请先检查内容。
 - npm 插件可在「管理」中手动检查并确认替换，使用 npm 元数据中的 SHA-512 校验新包。新版本不沿用旧版实测标记。其他来源可再次本地导入同名包。普通模式启动失败会尝试恢复旧版本。Agent 配置写入成功后仍需验证实际启动。
@@ -231,9 +239,11 @@ npm ci
 npm test
 npm run test:market
 npm run package
-ALMA_DSH_ZIP=release/alma-dsh-compat-0.8.4.zip python3 test/accept.py
+ALMA_DSH_ZIP=release/alma-dsh-compat-0.8.5.zip python3 test/accept.py
 ```
 
 `npm run accept` 使用刚构建的目录。端到端脚本需要 macOS、/Applications/Alma.app、npm 全局布局的 dsh、Chrome、Python 3、curl 及 sandbox-exec。可通过 CHROME 指定 Chrome 的可执行文件。脚本校验真实包，在临时目录运行单独的服务端，使用回环模拟模型。首行是测试目录，原始日志可能含宿主提示词，不要对外分享。脚本不向真实模型发请求。
 
 `scripts/index.py` 接受 plugins.json 和上次扫描的 CSV 导出目录，可重建离线索引。以 v0.7.11 的目录为起点，使用同一快照运行 `python3 scripts/enrich-market.py plugins.json 全部插件.csv data/approved-0.8.0.json`，再执行 `python3 scripts/purposes.py` 补充用途标签。新增实测版本时同步更新 test/fixtures.json 和构建脚本的用例说明。
+
+构建时还会合并 `data/backend-registrations.json` 的注册记录。更换快照时需重新核对条目 ID、来源、版本和哈希，并复测注册与停用。仅通过注册检查的条目不加入「已实测」。

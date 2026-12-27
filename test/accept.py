@@ -622,10 +622,21 @@ def agent(tag):
         assert len(records) == (2 if enabled else 0)
         if enabled:
             report = c[-1]["messages"][-1]["content"]
-            ms = records[0]["elapsedMs"]
-            assert "本次 " + (
-                str(ms) + "ms" if ms < 1000 else "%.2fs" % (ms / 1000)
-            ) in report and report in str(m)
+            # dsh-answer-timing 1.0.1 changes precision at 1s, 10s and 60s.
+            ms = int(records[0]["elapsedMs"] + 0.5)
+            if ms < 1000:
+                duration = f"{ms}ms"
+            elif ms < 60000:
+                # Match JavaScript toFixed, including its rounding at ties.
+                from decimal import Decimal, ROUND_HALF_UP
+
+                precision = Decimal("0.1" if ms < 10000 else "1")
+                duration = str(Decimal(ms / 1000).quantize(precision, rounding=ROUND_HALF_UP)) + "s"
+            else:
+                minutes, rest = divmod(ms, 60000)
+                seconds = (rest + 500) // 1000
+                duration = f"{minutes}m" + (f"{seconds:02d}s" if seconds else "")
+            assert "本次 " + duration in report and report in str(m)
             print("agent ledger", report)
         else:
             assert not sent

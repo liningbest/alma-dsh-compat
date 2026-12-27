@@ -245,3 +245,25 @@ test('API turn notices are isolated, preserve original parts and never list remo
   row.tools = null
   assert.deepEqual(await send(), {})
 })
+
+test('a local selection timeout allows one fresh permission read, failing closed', async (t) => {
+  const { calls, event } = fixture(t)
+  const check = () => calls.resolve('counter', event('a').args, '')
+  let count = 0
+  let tools = ['plugin--alma-dsh-compat--counter']
+  calls.getApi = async () => async () => {
+    if (++count % 2 || !tools) throw new DOMException('timeout', 'TimeoutError')
+    return { id: 'a', tools }
+  }
+  assert.equal(await check(), 'a')
+  tools = []
+  await assert.rejects(check(), /未勾选/)
+  tools = null
+  await assert.rejects(check(), { name: 'TimeoutError' })
+  assert.equal(count, 6)
+  calls.getApi = async () => {
+    throw Error('unavailable ' + ++count)
+  }
+  await assert.rejects(check(), /unavailable 7/)
+  assert.equal(count, 7)
+})
